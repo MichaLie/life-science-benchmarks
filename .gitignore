@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.DS_Store
+node_modules/
+*.pyc
+*.pdf
+!workshop/paired-readings.pdf
+fulltext/
+*.env
+test-results/
+playwright-report/

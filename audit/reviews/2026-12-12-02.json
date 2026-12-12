@@ -1,0 +1,50 @@
+{
+  "version": "0.6.0",
+  "date": "2026-12-12",
+  "author": "Astra (AI)",
+  "reviewer": "Astra (AI editorial recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Public community preview 0.6.0. Checked release metadata, the approved terms, reader links and the scope of the editorial status.",
+  "limitations": "This check covers the release changes. Independent scientific review, persistent archiving and formal FAIR assessment remain open. No benchmark was rerun.",
+  "checks": {
+    "identity_and_version": "Version 0.6.0 distinguishes the public preview from 0.5.0. Compared catalogue and fieldwork inputs to the local drafts. All scientific records and UUIDs are unchanged.",
+    "sources_and_corrections": "Rechecked the release wording against the maintainer’s approval, the CC BY 4.0 link, the MIT text and the separately attributed EDAM extract. Scientific source dates are unchanged.",
+    "claims_and_limits": "Compared all readings, paired lessons, scoring routes and board snapshots with the previous edition. No new or altered performance claims. Independent review remains pending.",
+    "access_and_rights": "The maintainer approved CC BY 4.0 for original writing and metadata and MIT for code. Linked materials and the EDAM terms keep their own licences.",
+    "metadata_and_links": "Checked the public GitHub and Pages paths in the templates, licence URLs and version in CITATION.cff and the dataset headers. Canonical URLs, a sitemap and licence consistency are checked in the release build.",
+    "dependent_pages": "Checked the shared footer, reading credit, discussion sheets, download notes and feedback path. The release checks also cover the generated files, browser journeys and offline copy."
+  },
+  "records": {
+    "catalogue/description": {
+      "sha256": "b106d8af1d419478166b361f25221b4566c6378f0c312c027cacfaec324cb436",
+      "source": "data/catalog.json",
+      "identifier": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
+      "locator": "data/catalog.json and data/fieldwork.json headers, CITATION.cff, LICENSE-CONTENT.md and LICENSE-CODE. Public edition 0.6.0."
+    },
+    "page/about": {
+      "sha256": "151ee776990434112361f4c5c2eae51165cc88cc51d38c9a8555530eaa2e651e",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "templates/about.html, FAIR status, accessibility, reuse, EDAM attribution and changes section."
+    },
+    "page/base": {
+      "sha256": "d4ddf105b34930979edbbefa0c0afd48c3064664fe38770f097f8d3417d7745a",
+      "source": "templates/base.html",
+      "identifier": null,
+      "locator": "templates/base.html, shared footer. Community preview, scientific review status, content licence and correction link."
+    },
+    "page/compare": {
+      "sha256": "2f0b33947499d4c095a15639d87df97601a529359fa32a0e7d396d3a90c60148",
+      "source": "templates/compare.html",
+      "identifier": null,
+      "locator": "templates/compare.html, print credit. Guide version, author, licence and pending review."
+    },
+    "page/entry": {
+      "sha256": "b6e27aa6ea6337aec668b8254172455257664eb2d3e3b8a60c97bb97c6ad575a",
+      "source": "templates/entry.html",
+      "identifier": null,
+      "locator": "templates/entry.html, citation section. CC BY 4.0 applies to original text."
+    }
+  }
+}

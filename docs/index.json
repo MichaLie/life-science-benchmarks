@@ -1,0 +1,3033 @@
+{
+  "title": "Life Science Benchmarks",
+  "version": "0.6.0",
+  "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
+  "modified": "2026-12-12",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "identifier": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
+  "projects": [
+    {
+      "identifier": "urn:uuid:c5c3e0fa-2d82-5415-b055-a03846fe22ff",
+      "slug": "virtual-cell",
+      "name": "Virtual Cell Challenge",
+      "question": "How many of your ten genes will hold up?",
+      "domain": "Single-cell biology",
+      "stage": "Prediction",
+      "design": "Recurring challenge",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026,
+        2025
+      ],
+      "formats": [
+        "Guide",
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Worked table",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/benchmarks/virtual-cell-2026.html#comparison",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-virtual-cell",
+      "editions": [
+        "virtual-cell-2026",
+        "virtual-cell-2025"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/virtual-cell-2026.html",
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/virtual-cell-2025.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286",
+        "urn:uuid:3608d53d-3933-466a-abdb-872bb99f3abf"
+      ],
+      "sources": [
+        "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+        "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "guides"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:8481e2d7-785d-5b15-ae0c-5294e725e307",
+      "slug": "proteingym",
+      "name": "ProteinGym",
+      "question": "Which column matters for your enzyme?",
+      "domain": "Proteins",
+      "stage": "Prediction",
+      "design": "Benchmark study",
+      "uptake": "Multiple reuse studies",
+      "since": "0.1.0",
+      "report_years": [
+        2023
+      ],
+      "formats": [
+        "Guide"
+      ],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Method or server"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Worked table",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#proteins",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-proteingym",
+      "editions": [
+        "proteingym"
+      ],
+      "tests": [
+        "protein-gym"
+      ],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/proteingym.html"
+      ],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#protein-gym"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0078"
+      ],
+      "edam_labels": [
+        "Proteins"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f",
+        "urn:uuid:c2f3e8aa-9328-5232-aa54-df9e6c222594"
+      ],
+      "sources": [
+        "https://papers.nips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html",
+        "https://proteingym.org/download"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "guides",
+        "use"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:db8dfa38-f859-56e3-89d6-39edde659df8",
+      "slug": "cellbench",
+      "name": "CellBench",
+      "question": "Can a method find the right path and still put cells in the wrong order?",
+      "domain": "Single-cell biology",
+      "stage": "Measurement",
+      "design": "Benchmark study",
+      "uptake": "Multiple reuse studies",
+      "since": "0.1.0",
+      "report_years": [
+        2019
+      ],
+      "formats": [
+        "Guide"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Worked table",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/benchmarks/cellbench.html#comparison",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cellbench",
+      "editions": [
+        "cellbench"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/cellbench.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41592-019-0425-8"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "guides",
+        "use"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:0794a583-8556-5165-84af-a876e9b2d374",
+      "slug": "scib",
+      "name": "scIB",
+      "question": "Which differences should survive atlas integration?",
+      "domain": "Single-cell biology",
+      "stage": "Pipeline",
+      "design": "Benchmark study",
+      "uptake": "Multiple reuse studies",
+      "since": "0.1.0",
+      "report_years": [
+        2021
+      ],
+      "formats": [
+        "Guide"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Worked table",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/benchmarks/scib.html#comparison",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-scib",
+      "editions": [
+        "scib"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/scib.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41592-021-01336-8"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "guides",
+        "use"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:63696732-9398-5d19-b201-bf0ba86f11ff",
+      "slug": "scbench-long",
+      "name": "scBench-Long",
+      "question": "Could the same agent recover your result three times?",
+      "domain": "Single-cell biology",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Guide"
+      ],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "The paper covers 21 evaluations. The V1 board covers 22.",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Snapshot",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#long",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-scbench-long",
+      "editions": [
+        "scbench-long"
+      ],
+      "tests": [
+        "scbench-long"
+      ],
+      "board": "long",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/scbench-long.html"
+      ],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#scbench-long"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a",
+        "urn:uuid:6f23142f-92df-5b47-b1a0-75af933cf60c",
+        "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.26563v1",
+        "https://github.com/latchbio/scbench-long",
+        "https://benchmarks.bio/scbench-long"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "guides"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:f36ad60a-2a26-5cf4-b9af-1d227148f954",
+      "slug": "openadmet-expansionrx",
+      "name": "OpenADMET–ExpansionRx",
+      "question": "Can a model get the values right and the ranking wrong?",
+      "domain": "Drug discovery",
+      "stage": "Prediction",
+      "design": "Community comparison",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Guide"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Worked table",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/benchmarks/openadmet-expansionrx.html#comparison",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-openadmet-expansionrx",
+      "editions": [
+        "openadmet-expansionrx"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/openadmet-expansionrx.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3336"
+      ],
+      "edam_labels": [
+        "Drug discovery"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e"
+      ],
+      "sources": [
+        "https://doi.org/10.26434/chemrxiv.15009342/v2"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "guides"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:f9b35aa1-a946-52db-bfb1-62b7f5e5681a",
+      "slug": "open-problems",
+      "name": "Open Problems",
+      "question": "Will cell labels transfer to another batch?",
+      "domain": "Single-cell biology",
+      "stage": "Pipeline",
+      "design": "Living platform",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [],
+      "formats": [
+        "Brief"
+      ],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Method or server"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Snapshot",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#single-cell",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-open-problems",
+      "editions": [
+        "open-problems"
+      ],
+      "tests": [
+        "open-problems"
+      ],
+      "board": "single-cell",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/open-problems.html"
+      ],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#open-problems"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52",
+        "urn:uuid:7706012e-cbf2-5210-ad11-0aa0f68d6b72",
+        "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28"
+      ],
+      "sources": [
+        "https://www.openproblems.bio/benchmarks/label_projection/",
+        "https://openproblems.bio/documentation/create_component/add-a-method/"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:80c283fb-d75a-5efe-b571-d10e516b4339",
+      "slug": "liu-single-cell",
+      "name": "Liu et al.",
+      "question": "If an agent reproduces a script, has it recovered the biology?",
+      "domain": "Single-cell biology",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-liu-single-cell",
+      "editions": [
+        "liu-single-cell"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/liu-single-cell.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:baacf913-703c-4dd3-89d1-b2446fea2ae1"
+      ],
+      "sources": [
+        "https://doi.org/10.1186/s13059-026-03998-z"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:1b17b5d6-f575-5534-bb28-ed889ae16c5a",
+      "slug": "seqc",
+      "name": "SEQC",
+      "question": "Can several labs agree and still get RNA abundance wrong?",
+      "domain": "RNA & multi-omics",
+      "stage": "Measurement",
+      "design": "Multi-site study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2014
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-seqc",
+      "editions": [
+        "seqc"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/seqc.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3391"
+      ],
+      "edam_labels": [
+        "Omics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:04626da8-510e-4ef3-b0f1-030bb677c724"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/nbt.2957"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:d33a2c24-a69d-501e-bb33-a56f796f393d",
+      "slug": "pye",
+      "name": "PYE",
+      "question": "Which protein differences can labs measure consistently?",
+      "domain": "Proteomics",
+      "stage": "Measurement",
+      "design": "Multi-site study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2025
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-pye",
+      "editions": [
+        "pye"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/pye.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0121"
+      ],
+      "edam_labels": [
+        "Proteomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:ea11ad92-b1d9-40a3-8753-0f3b1f850643"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41467-025-64501-z"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:2f9010f4-952c-55a3-aa04-f94c0e56c189",
+      "slug": "quartet",
+      "name": "Quartet",
+      "question": "Did the samples cluster by biology or by laboratory batch?",
+      "domain": "RNA & multi-omics",
+      "stage": "Measurement",
+      "design": "Multi-site study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2023
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-quartet",
+      "editions": [
+        "quartet"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/quartet.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3391"
+      ],
+      "edam_labels": [
+        "Omics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:c979f08c-9c58-4bc6-b962-bd7e9a43205e"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41587-023-01934-1"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:021839e3-2c7c-5386-9e84-555193d00f02",
+      "slug": "giab",
+      "name": "Genome in a Bottle",
+      "question": "What counts as a matching variant call?",
+      "domain": "Genomics",
+      "stage": "Pipeline",
+      "design": "Reference consortium",
+      "uptake": "Reuse documented",
+      "since": "0.1.0",
+      "report_years": [
+        2019
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-giab",
+      "editions": [
+        "giab"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/giab.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0622"
+      ],
+      "edam_labels": [
+        "Genomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41587-019-0054-x"
+      ],
+      "lenses": [
+        "",
+        "use"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:aa2c9ace-9e3c-596c-9c58-f8e0d46eaf70",
+      "slug": "cami-ii",
+      "name": "CAMI II",
+      "question": "Does a good genus profile recover individual species?",
+      "domain": "Microbiome",
+      "stage": "Pipeline",
+      "design": "Recurring challenge",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2022
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cami-ii",
+      "editions": [
+        "cami-ii"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/cami-ii.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3174"
+      ],
+      "edam_labels": [
+        "Metagenomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:eb6a5ef1-d101-4364-96ec-f7f1f46d28c6"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41592-022-01431-4"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:d14738d0-9919-5580-a0f5-90f819fe1827",
+      "slug": "cell-tracking",
+      "name": "Cell Tracking Challenge",
+      "question": "Can a nearly perfect tracking score hide broken trajectories?",
+      "domain": "Bioimaging",
+      "stage": "Pipeline",
+      "design": "Recurring challenge",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2023
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [
+        "Self-score",
+        "Submit"
+      ],
+      "gates": [
+        "Public",
+        "Hosted"
+      ],
+      "tools": [
+        "Method or server",
+        "Method or server"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Practice · self-score",
+        "Official · submit"
+      ],
+      "result_kind": "Snapshot",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#imaging",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cell-tracking",
+      "editions": [
+        "cell-tracking"
+      ],
+      "tests": [
+        "cell-tracking",
+        "cell-tracking-official"
+      ],
+      "board": "imaging",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/cell-tracking.html"
+      ],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#cell-tracking",
+        "https://michalie.github.io/life-science-benchmarks/test.html#cell-tracking-official"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3383"
+      ],
+      "edam_labels": [
+        "Bioimaging"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:ffef7b43-8fcb-4228-9df9-67d253f4dcda",
+        "urn:uuid:64b6dfe2-9a5d-522c-a7ab-dce81fd22cbb",
+        "urn:uuid:09445139-91f9-5b61-bc09-136f7a20b653",
+        "urn:uuid:cb162d71-5162-5431-96f6-f66896446f82"
+      ],
+      "sources": [
+        "https://doi.org/10.1038/s41592-023-01879-y",
+        "https://celltrackingchallenge.net/evaluation-methodology/",
+        "https://celltrackingchallenge.net/registration/",
+        "https://celltrackingchallenge.net/latest-ctb-results/"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:384027b1-7e89-50c8-aad6-17ffea35659b",
+      "slug": "geneb",
+      "name": "GENEB",
+      "question": "Will the same DNA model lead when you have fewer labels?",
+      "domain": "Genomics",
+      "stage": "Prediction",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-geneb",
+      "editions": [
+        "geneb"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/geneb.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0622"
+      ],
+      "edam_labels": [
+        "Genomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/ledneva26b.html"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:8b801a91-3b7e-5845-af2e-59bbca7f6620",
+      "slug": "casp16",
+      "name": "CASP16",
+      "question": "Will the team recognise its best structure?",
+      "domain": "Proteins",
+      "stage": "Prediction",
+      "design": "Recurring challenge",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2025
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-casp16",
+      "editions": [
+        "casp16"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/casp16.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0078"
+      ],
+      "edam_labels": [
+        "Proteins"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:575a0a6a-be47-4a32-a63f-02234ada4a09"
+      ],
+      "sources": [
+        "https://doi.org/10.1002/prot.70031"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:0c00e53c-8b33-5711-b795-c81317ed26e7",
+      "slug": "cafa4",
+      "name": "CAFA4",
+      "question": "Are we predicting protein function or the next database update?",
+      "domain": "Proteins",
+      "stage": "Prediction",
+      "design": "Recurring challenge",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cafa4",
+      "editions": [
+        "cafa4"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/cafa4.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0078"
+      ],
+      "edam_labels": [
+        "Proteins"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:e5a0bba7-9b66-4e6e-b90f-eeab294470de"
+      ],
+      "sources": [
+        "https://doi.org/10.64898/2026.05.06.722942"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:c47a30db-644f-54fb-969c-742cfed8d5b7",
+      "slug": "iwildcam",
+      "name": "iWildCam",
+      "question": "What happens when the camera moves?",
+      "domain": "Biodiversity",
+      "stage": "Prediction",
+      "design": "Comparative study",
+      "uptake": "Reuse documented",
+      "since": "0.1.0",
+      "report_years": [
+        2021
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-iwildcam",
+      "editions": [
+        "iwildcam"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/iwildcam.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3050"
+      ],
+      "edam_labels": [
+        "Biodiversity"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:655396ee-deb0-4313-8f90-30f42b4b01b1"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v139/koh21a.html"
+      ],
+      "lenses": [
+        "",
+        "use"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:21a977c5-a198-5971-b76a-c91d82227b05",
+      "slug": "tdc-admet",
+      "name": "TDC ADMET",
+      "question": "What does a result on one molecular property tell you about the rest?",
+      "domain": "Drug discovery",
+      "stage": "Prediction",
+      "design": "Living platform",
+      "uptake": "Reuse documented",
+      "since": "0.1.0",
+      "report_years": [],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Board",
+      "result_url": "https://tdcommons.ai/benchmark/admet_group/overview/",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-tdc-admet",
+      "editions": [
+        "tdc-admet"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/tdc-admet.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3336"
+      ],
+      "edam_labels": [
+        "Drug discovery"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da"
+      ],
+      "sources": [
+        "https://tdcommons.ai/benchmark/admet_group/overview/"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "use"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:7c4e8968-7afd-56a3-ba66-fd3cbaebe5e9",
+      "slug": "cache-1",
+      "name": "CACHE Challenge 1",
+      "question": "What did the experimental follow-up actually confirm?",
+      "domain": "Drug discovery",
+      "stage": "Prediction",
+      "design": "Recurring challenge",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2024
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cache-1",
+      "editions": [
+        "cache-1"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/cache-1.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_3336"
+      ],
+      "edam_labels": [
+        "Drug discovery"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:cc33ceb2-28f2-4d62-878a-e89beae11f9a"
+      ],
+      "sources": [
+        "https://doi.org/10.1021/acs.jcim.4c01267"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:ced3250c-ec6b-5e44-938e-d5a63bf01266",
+      "slug": "lab-bench",
+      "name": "LAB-Bench",
+      "question": "Could a model answer without seeing the options?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Reuse documented",
+      "since": "0.1.0",
+      "report_years": [
+        2024
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "LABBench2 uses a different set of tasks.",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-lab-bench",
+      "editions": [
+        "lab-bench"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/lab-bench.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:81424adb-5ffc-4452-a606-a23f33060f31"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2407.10362v3"
+      ],
+      "lenses": [
+        "",
+        "use"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:05c06691-7516-54f0-aeaf-56cdf3309039",
+      "slug": "biobasicsbench",
+      "name": "BioBasicsBench",
+      "question": "Can an agent tell when the evidence runs out?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Provider",
+      "result_url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-biobasicsbench",
+      "editions": [
+        "biobasicsbench"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/biobasicsbench.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:050092a8-5375-4a05-ba10-91c004fe4869"
+      ],
+      "sources": [
+        "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/"
+      ],
+      "lenses": [
+        "",
+        "compare"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:1f440ebc-b8c0-5da4-8636-21da2207bebb",
+      "slug": "lifescibench",
+      "name": "LifeSciBench",
+      "question": "How often does an answer with partial credit actually pass?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-lifescibench",
+      "editions": [
+        "lifescibench"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/lifescibench.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:f094370d-1993-42e6-9828-2df9539bdd69"
+      ],
+      "sources": [
+        "https://doi.org/10.64898/2026.08.13.744657"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:e524cc77-3a96-50d6-a038-b689beac065f",
+      "slug": "bixbench",
+      "name": "BixBench",
+      "question": "Can an agent recover an answer from the data alone?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Multiple reuse studies",
+      "since": "0.1.0",
+      "report_years": [
+        2025
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "Paper v3 describes the original BixBench. BixBench3 is a separate test.",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-bixbench",
+      "editions": [
+        "bixbench"
+      ],
+      "tests": [
+        "bix-original"
+      ],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/bixbench.html"
+      ],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#bix-original"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:404b6486-eeb8-4b26-ae41-a3768983bbaa",
+        "urn:uuid:0363b138-35d3-5e39-86bc-793d33cb9933"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2503.00096v3",
+        "https://github.com/Future-House/BixBench/"
+      ],
+      "lenses": [
+        "",
+        "test",
+        "use"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:f12b0525-efb7-5a37-8973-9533a668961b",
+      "slug": "biomnibench-da",
+      "name": "BiomniBench-DA",
+      "question": "Did the model improve, or did its working environment change?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Sign-in"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "Paper v2 and dataset 2.0.0 have separate revision histories.",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/biomnibench-da-v2",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-biomnibench-da",
+      "editions": [
+        "biomnibench-da"
+      ],
+      "tests": [
+        "biomni"
+      ],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/biomnibench-da.html"
+      ],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#biomni"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:ab741517-af41-4bed-9293-d1a6742398d3",
+        "urn:uuid:3f13f89a-0c00-5621-9666-2f74f7966389"
+      ],
+      "sources": [
+        "https://doi.org/10.64898/2026.05.12.724604",
+        "https://huggingface.co/datasets/phylobio/BiomniBench-DA"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:0ce0a2fa-a07d-599b-a6a4-963c648588ba",
+      "slug": "bioresearchbench",
+      "name": "BioResearchBench",
+      "question": "Could a full-credit answer still worry an expert?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark study",
+      "uptake": "Uptake unassessed",
+      "since": "0.1.0",
+      "report_years": [
+        2026
+      ],
+      "formats": [
+        "Brief"
+      ],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioresearchbench",
+      "editions": [
+        "bioresearchbench"
+      ],
+      "tests": [],
+      "board": "",
+      "reading_urls": [
+        "https://michalie.github.io/life-science-benchmarks/benchmarks/bioresearchbench.html"
+      ],
+      "test_urls": [],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:79176279-3cb0-41f4-8e0d-fb9241ae43d7"
+      ],
+      "sources": [
+        "https://doi.org/10.64898/2026.10.28.762290"
+      ],
+      "lenses": [
+        ""
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:7cac7c1a-a903-52d7-88b0-b64263c35263",
+      "slug": "omics-michigan",
+      "name": "OmicsBench · Michigan & AfterQuery",
+      "question": "If a first answer is wrong, can the agent recover before the next question depends on it?",
+      "domain": "RNA & multi-omics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Study",
+      "result_url": "https://arxiv.org/html/2610.21074v1",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-omics-michigan",
+      "editions": [],
+      "tests": [
+        "omics-michigan"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#omics-michigan"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3391"
+      ],
+      "edam_labels": [
+        "Omics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:92d5872a-ddd0-586e-a9d3-4218a4ba0641"
+      ],
+      "sources": [
+        "https://huggingface.co/datasets/gideonshaked/OmicsBench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:cfa51df9-db7b-5141-b9c9-2beedcbef9a8",
+      "slug": "omicverse",
+      "name": "OmicBench · OmicVerse",
+      "question": "Does the final analysis object contain the right results, even if the write-up sounds convincing?",
+      "domain": "RNA & multi-omics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Sign-in"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-omicverse",
+      "editions": [],
+      "tests": [
+        "omicverse"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#omicverse"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3391"
+      ],
+      "edam_labels": [
+        "Omics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:e4c1d6ec-d3aa-5e15-9843-6d52947c8fd6"
+      ],
+      "sources": [
+        "https://huggingface.co/datasets/omicverse/OmicBench"
+      ],
+      "lenses": [
+        "",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:4415306a-9024-544e-a621-5b7d872b735d",
+      "slug": "omics-latch",
+      "name": "OmicsBench v1 · LatchBio",
+      "question": "How do agents fare across different kinds of molecular data?",
+      "domain": "RNA & multi-omics",
+      "stage": "Agent evaluation",
+      "design": "Collection",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Index"
+      ],
+      "gates": [
+        "Mixed"
+      ],
+      "tools": [
+        "Reference"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Collection"
+      ],
+      "result_kind": "Study",
+      "result_url": "https://latch.bio/omicsbench",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-omics-latch",
+      "editions": [],
+      "tests": [
+        "omics-latch"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#omics-latch"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3391"
+      ],
+      "edam_labels": [
+        "Omics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:e293ffa6-977e-5b69-81fe-00758884edc9"
+      ],
+      "sources": [
+        "https://blog.latch.bio/p/omicsbench-v1-a-latch-meta-benchmark"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:63b17c9e-9a9a-5bbf-9d54-50508b35a08f",
+      "slug": "omics-seed",
+      "name": "OmicsBench · SeedScientist",
+      "question": "Can the model justify an answer about molecular sequences?",
+      "domain": "Genomics",
+      "stage": "Model evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Model"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-omics-seed",
+      "editions": [],
+      "tests": [
+        "omics-seed"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#omics-seed"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0080"
+      ],
+      "edam_labels": [
+        "Sequence analysis"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:9c560612-9687-5280-a4aa-46e02a349531"
+      ],
+      "sources": [
+        "https://github.com/SeedScientist/OmicsBench"
+      ],
+      "lenses": [
+        "",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:0ee909b4-98ca-573a-99d6-0616c812f39f",
+      "slug": "mystery",
+      "name": "BioMysteryBench",
+      "question": "Can it recover the missing metadata from biological measurements?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Snapshot",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#investigation",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-mystery",
+      "editions": [],
+      "tests": [
+        "mystery"
+      ],
+      "board": "investigation",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#mystery"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
+        "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438"
+      ],
+      "sources": [
+        "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+        "https://www.vals.ai/benchmarks/biomysterybench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:02c8eaa4-bf56-5d2b-b5d5-479413820d5f",
+      "slug": "scbench",
+      "name": "scBench",
+      "question": "Can my agent make a defensible decision from a single-cell dataset?",
+      "domain": "Single-cell biology",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/scbench",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-scbench",
+      "editions": [],
+      "tests": [
+        "scbench"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#scbench"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_4028"
+      ],
+      "edam_labels": [
+        "Single-cell sequencing"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:f0756f77-c5f9-5b8a-836e-933ce2f705d0"
+      ],
+      "sources": [
+        "https://github.com/latchbio/scbench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:a3c67562-b305-5805-9b69-2bc06e754059",
+      "slug": "bix3",
+      "name": "BixBench3",
+      "question": "Can my agent reproduce a whole analysis when I choose the methods?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Sign-in"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "BixBench3 is separate from the original BixBench paper v3.",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Study",
+      "result_url": "https://arxiv.org/abs/2608.25286",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-bix3",
+      "editions": [],
+      "tests": [
+        "bix3"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#bix3"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:5d79b58f-236d-55fd-bf74-9690976940d2"
+      ],
+      "sources": [
+        "https://github.com/EdisonScientific/BixBench3"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:4205802e-5f0d-54f3-ad04-bf8c4062f032",
+      "slug": "bioxarena",
+      "name": "BioXArena",
+      "question": "Can an agent build a model that generalises to held-out biomedical data?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Submit"
+      ],
+      "gates": [
+        "Hosted"
+      ],
+      "tools": [
+        "ML coding agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Submit"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://mbzuai-ai4bio.github.io/BioXArena-ProjectPage/leaderboard.html",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioxarena",
+      "editions": [],
+      "tests": [
+        "bioxarena"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#bioxarena"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:1c4dacad-7665-5ce6-8c52-e8bebadb383f"
+      ],
+      "sources": [
+        "https://github.com/mbzuai-ai4bio/BioXArena"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:9ac649ad-5ad3-5ef2-a682-44b26049e20f",
+      "slug": "bioxpro",
+      "name": "BioXArena-Pro",
+      "question": "Does a pipeline generalise when a whole biological group is held out?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Submit"
+      ],
+      "gates": [
+        "Hosted"
+      ],
+      "tools": [
+        "ML coding agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Submit"
+      ],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioxpro",
+      "editions": [],
+      "tests": [
+        "bioxpro"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#bioxpro"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:b9c28ea1-1f36-5d84-968e-daba6f82a57d"
+      ],
+      "sources": [
+        "https://github.com/mbzuai-ai4bio/BioXArena-Pro"
+      ],
+      "lenses": [
+        "",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:461731ea-976a-541a-82e7-1f2f7e1f61d7",
+      "slug": "gpqa",
+      "name": "GPQA Diamond",
+      "question": "Does a high science score predict a working bioinformatics tool?",
+      "domain": "Mixed science",
+      "stage": "Model evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Sign-in"
+      ],
+      "tools": [
+        "Model"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Provider",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#provider-gpqa",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-gpqa",
+      "editions": [],
+      "tests": [
+        "gpqa"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#gpqa"
+      ],
+      "edam_uris": [],
+      "edam_labels": [],
+      "edam_note": "The overall score combines biology, chemistry and physics.",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:9422d5f9-32df-5d9a-9423-1d3c6d06afe5"
+      ],
+      "sources": [
+        "https://github.com/google-deepmind/gbench/blob/main/docs/evals/gpqa_diamond.md"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:702db1f1-9a7d-5b06-85eb-82d19a6368d8",
+      "slug": "labbench2",
+      "name": "LABBench2",
+      "question": "Can it find the right table, or only read one that I hand it?",
+      "domain": "Bioinformatics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Sign-in"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "These tasks differ from the original LAB-Bench.",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Provider",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#provider-labbench2",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-labbench2",
+      "editions": [],
+      "tests": [
+        "labbench2"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#labbench2"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0091"
+      ],
+      "edam_labels": [
+        "Bioinformatics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:b705c7de-c919-5ac7-b55b-db086103db54"
+      ],
+      "sources": [
+        "https://github.com/EdisonScientific/labbench2"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:66422c1d-8472-5655-944f-f3dccdbbde91",
+      "slug": "tbs",
+      "name": "Terminal-Bench-Science 0.1",
+      "question": "Can the agent produce a working scientific result in a terminal?",
+      "domain": "Mixed science",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Provider",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#provider-tbs",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-tbs",
+      "editions": [],
+      "tests": [
+        "tbs"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#tbs"
+      ],
+      "edam_uris": [],
+      "edam_labels": [],
+      "edam_note": "The terminal tasks span several sciences. The biology subset has a different scope.",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:4fff03e1-f76a-5a03-afa2-b5b401397539"
+      ],
+      "sources": [
+        "https://github.com/harbor-framework/terminal-bench-science/"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:f8b88372-072b-58b6-8ffb-45a0615f63b1",
+      "slug": "ai4sci",
+      "name": "AI4Sci-Bench",
+      "question": "Does the analysis still work when its code is run again?",
+      "domain": "Mixed science",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Sign-in"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Study",
+      "result_url": "https://arxiv.org/abs/2612.13502",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-ai4sci",
+      "editions": [],
+      "tests": [
+        "ai4sci"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#ai4sci"
+      ],
+      "edam_uris": [],
+      "edam_labels": [],
+      "edam_note": "The comparison pools several sciences. Life sciences account for part of the task set.",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:a5b124e5-527c-5534-908e-b5fc91106879"
+      ],
+      "sources": [
+        "https://github.com/scaleapi/ai4sci-benchmark-public"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:1649399f-6e49-5b0e-9f75-9e0aee3232f8",
+      "slug": "cameo",
+      "name": "CAMEO · fixed benchmarks",
+      "question": "How does my structure prediction method fare on an existing set of targets?",
+      "domain": "Proteins",
+      "stage": "Prediction",
+      "design": "Living platform",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Submit"
+      ],
+      "gates": [
+        "Hosted"
+      ],
+      "tools": [
+        "Method or server"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Submit"
+      ],
+      "result_kind": "",
+      "result_url": "",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cameo",
+      "editions": [],
+      "tests": [
+        "cameo"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#cameo"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0082"
+      ],
+      "edam_labels": [
+        "Structure prediction"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa"
+      ],
+      "sources": [
+        "https://cameo3d.org/benchmarks"
+      ],
+      "lenses": [
+        "",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:59f05be7-052e-5016-a2e1-7e2f8da4fdbf",
+      "slug": "muta",
+      "name": "MutaBench",
+      "question": "Does the conclusion about general models survive in my specific task?",
+      "domain": "Life sciences",
+      "stage": "Model evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Model"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Study",
+      "result_url": "https://arxiv.org/html/2612.07874v1",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-muta",
+      "editions": [],
+      "tests": [
+        "muta"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#muta"
+      ],
+      "edam_uris": [],
+      "edam_labels": [],
+      "edam_note": "The comparison spans eight categories. Protein variant effects are one component.",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:bb07ae37-85b7-578e-a387-c97de6a8acab"
+      ],
+      "sources": [
+        "https://github.com/kevinhyj/MutaBench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:097f1025-0b56-5e18-9d1e-350a1afd45f3",
+      "slug": "vials",
+      "name": "ATLAS · Visual Life Sciences (VIALS)",
+      "question": "Can it read the actual image in front of it?",
+      "domain": "Bioimaging",
+      "stage": "Model evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Model"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/vials",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-vials",
+      "editions": [],
+      "tests": [
+        "vials"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#vials"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3383"
+      ],
+      "edam_labels": [
+        "Bioimaging"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:4448725a-e00d-58e1-ad0e-88c5c13f9598"
+      ],
+      "sources": [
+        "https://github.com/Handshake-AI-Research/VIALS"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:0cb57e1a-5572-50ee-b9c9-8242dca6be5e",
+      "slug": "spatial",
+      "name": "SpatialBench",
+      "question": "Can a tool interpret a spatial transcriptomics analysis at a decision point?",
+      "domain": "Single-cell biology",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/spatial",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-spatial",
+      "editions": [],
+      "tests": [
+        "spatial"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#spatial"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3308"
+      ],
+      "edam_labels": [
+        "Transcriptomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:408a4a76-d3ac-5c70-b77f-16cca8a7b619"
+      ],
+      "sources": [
+        "https://github.com/latchbio/spatialbench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:32030c5e-8c89-5a87-925e-a9233e0ff8d7",
+      "slug": "spatial-long",
+      "name": "SpatialBench-Long",
+      "question": "Can an agent sustain a longer spatial analysis?",
+      "domain": "Single-cell biology",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/spatial-long",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-spatial-long",
+      "editions": [],
+      "tests": [
+        "spatial-long"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#spatial-long"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3308"
+      ],
+      "edam_labels": [
+        "Transcriptomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:01ca9021-f2b5-5937-be36-78d056e8d453"
+      ],
+      "sources": [
+        "https://github.com/latchbio/spatialbench-long"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:2b5e6418-fc76-5236-8204-0ba2c04474f5",
+      "slug": "epibench",
+      "name": "EpiBench",
+      "question": "What does the agent do when the analysis reaches an epigenomics decision?",
+      "domain": "Genomics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/epibench",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-epibench",
+      "editions": [],
+      "tests": [
+        "epibench"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#epibench"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3173"
+      ],
+      "edam_labels": [
+        "Epigenomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:036e67b3-1587-5bc2-b29a-a012bee14976"
+      ],
+      "sources": [
+        "https://github.com/latchbio/epibench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:7964e371-1490-5e7c-a678-539ea36536fa",
+      "slug": "variantbench",
+      "name": "VariantBench",
+      "question": "Can an agent interpret genetic variation in the supplied evidence?",
+      "domain": "Genomics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/variant",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-variantbench",
+      "editions": [],
+      "tests": [
+        "variantbench"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#variantbench"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0622"
+      ],
+      "edam_labels": [
+        "Genomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:20b7ca89-3f01-5a9c-b233-9363500118ac"
+      ],
+      "sources": [
+        "https://github.com/latchbio/variantbench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:f6e4404f-4b94-538f-9edb-045cd6790799",
+      "slug": "proteomics",
+      "name": "ProteomicsBench · Bottom-Up",
+      "question": "Does the tool notice when a plausible default analysis goes wrong?",
+      "domain": "Proteomics",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Subset"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Try a subset"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/proteomicsbench-bottom-up",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-proteomics",
+      "editions": [],
+      "tests": [
+        "proteomics"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#proteomics"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_0121"
+      ],
+      "edam_labels": [
+        "Proteomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:d26eb770-d6be-58d2-aff7-69d68c82e245"
+      ],
+      "sources": [
+        "https://github.com/latchbio/proteomicsbench-bottom-up"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": true
+    },
+    {
+      "identifier": "urn:uuid:dc37742d-14b7-5a5f-95b8-0053b73d7781",
+      "slug": "metagenomics",
+      "name": "MetagenomicsBench",
+      "question": "Can the agent support a claim about a microbial community?",
+      "domain": "Microbiome",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/metagenomics",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-metagenomics",
+      "editions": [],
+      "tests": [
+        "metagenomics"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#metagenomics"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3174"
+      ],
+      "edam_labels": [
+        "Metagenomics"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:c1a789a8-c38f-5901-b523-947d889679a3"
+      ],
+      "sources": [
+        "https://github.com/latchbio/metagenomicsbench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:87170f69-96ed-528b-b0cd-bb39506cb626",
+      "slug": "ivmicroscopy",
+      "name": "IVMicroscopyBench",
+      "question": "Can the agent follow an event in a microscopy video of living tissue?",
+      "domain": "Bioimaging",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/ivmicroscopy",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-ivmicroscopy",
+      "editions": [],
+      "tests": [
+        "ivmicroscopy"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#ivmicroscopy"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3383"
+      ],
+      "edam_labels": [
+        "Bioimaging"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:ceafe0e2-601d-53a3-baab-5a6dbe777663"
+      ],
+      "sources": [
+        "https://github.com/latchbio/iv-microscopy-bench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:98f66ec8-3ba4-59f3-aff3-cb92aaa521cd",
+      "slug": "screen",
+      "name": "ScreenBench",
+      "question": "Would the agent notice a bad record if nobody warned it?",
+      "domain": "Images & assays",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Request"
+      ],
+      "gates": [
+        "By request"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Request access"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://gamowlabs.com/benchmarks",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-screen",
+      "editions": [],
+      "tests": [
+        "screen"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#screen"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_3572"
+      ],
+      "edam_labels": [
+        "Data quality management"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:3ea66307-6503-5e23-9ce7-1c03edbb9c9f"
+      ],
+      "sources": [
+        "https://gamowlabs.com/screenbench-agents-miss-hidden-errors"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:e23069ca-0991-5192-b860-50af1ff43a2f",
+      "slug": "oncology",
+      "name": "OncologyBench",
+      "question": "Can an agent integrate several lines of evidence into one decision?",
+      "domain": "Oncology",
+      "stage": "Agent evaluation",
+      "design": "Benchmark",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [
+        "Examples"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Analysis agent"
+      ],
+      "edition_note": "",
+      "route_labels": [
+        "Examples"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://benchmarks.bio/oncology",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-oncology",
+      "editions": [],
+      "tests": [
+        "oncology"
+      ],
+      "board": "",
+      "reading_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#oncology"
+      ],
+      "edam_uris": [
+        "http://edamontology.org/topic_2640"
+      ],
+      "edam_labels": [
+        "Oncology"
+      ],
+      "edam_note": "",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:a82c6deb-3332-59b0-8d13-6538c127cf12"
+      ],
+      "sources": [
+        "https://github.com/latchbio/oncologybench"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "test",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:800ee75a-07ff-5d33-abb3-8465fb59e5cd",
+      "slug": "latch-capabilities",
+      "name": "LatchBio · Capabilities V1",
+      "question": "Which agents did well across biology?",
+      "domain": "Life sciences",
+      "stage": "Agent evaluation",
+      "design": "Aggregate index",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Snapshot",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#biology",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-latch-capabilities",
+      "editions": [],
+      "tests": [],
+      "board": "biology",
+      "reading_urls": [],
+      "test_urls": [],
+      "edam_uris": [],
+      "edam_labels": [],
+      "edam_note": "The overall index combines 13 capability benchmarks across biology.",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3"
+      ],
+      "sources": [
+        "https://benchmarks.bio/"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "recent"
+      ],
+      "scorable": false
+    },
+    {
+      "identifier": "urn:uuid:9510708a-ed7b-5489-a8d2-e9c991877e8f",
+      "slug": "vals-science",
+      "name": "Vals AI · Science Index",
+      "question": "What happens when the job gets broader?",
+      "domain": "Mixed science",
+      "stage": "Agent evaluation",
+      "design": "Aggregate index",
+      "uptake": "Uptake unassessed",
+      "since": "0.4.0",
+      "report_years": [],
+      "formats": [],
+      "access": [],
+      "gates": [],
+      "tools": [],
+      "edition_note": "",
+      "route_labels": [],
+      "result_kind": "Snapshot",
+      "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#science",
+      "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-vals-science",
+      "editions": [],
+      "tests": [],
+      "board": "science",
+      "reading_urls": [],
+      "test_urls": [],
+      "edam_uris": [],
+      "edam_labels": [],
+      "edam_note": "The combined score spans several sciences. Use the component for a biology-specific question.",
+      "edam_version": "1.25-20260626T1230Z",
+      "member_ids": [
+        "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a"
+      ],
+      "sources": [
+        "https://www.vals.ai/benchmarks/science_index"
+      ],
+      "lenses": [
+        "",
+        "compare",
+        "recent"
+      ],
+      "scorable": false
+    }
+  ]
+}

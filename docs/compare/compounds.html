@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can I trust the order of my compound shortlist? · Life Science Benchmarks</title>
+<meta name="description" content="The first comparison helps you identify a relevant task. The second shows how an average error can conceal a weak ordering. A scaffold split and a split by time challenge a model in different ways.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/compare/compounds.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:3dbfb040-d075-5930-892a-caa8a30738e6", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_3336", "@type": "DefinedTerm", "name": "Drug discovery"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "The first comparison helps you identify a relevant task. The second shows how an average error can conceal a weak ordering. A scaffold split and a split by time challenge a model in different ways.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:3dbfb040-d075-5930-892a-caa8a30738e6", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da"}, {"@id": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Discussion", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "Can I trust the order of my compound shortlist?", "teaches": "The first comparison helps you identify a relevant task. The second shows how an average error can conceal a weak ordering. A scaffold split and a split by time challenge a model in different ways.", "timeRequired": "PT5M", "url": "https://michalie.github.io/life-science-benchmarks/compare/compounds.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../questions.html">← All questions</a><button type="button" class="text-btn with-js" id="print">Print this discussion</button></div>
+<article class="sheet comparison">
+<div class="eyebrow">Drug discovery &nbsp; / &nbsp; Paired reading</div>
+<h1>Can I trust the order of my compound shortlist?</h1>
+<p class="duration">Allow 5 minutes · Discuss in pairs</p>
+<p class="intro">A paper reports a strong ADMET result. You have room on the shortlist for only a few compounds. Start by finding the property behind the headline.</p>
+<div class="duo">
+<section>
+<div class="eyebrow">TDC ADMET · Live page</div>
+<h2>Which property was tested?</h2>
+<p>Teams can submit results for selected endpoints. The benchmark group lists the split and metric for each task. Check which of those results actually appear in the paper.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/tdc-admet.html">Read TDC ADMET →</a>
+<a href="../benchmarks/tdc-admet.html#evidence" aria-label="Check the evidence for TDC ADMET Benchmark group">Check the evidence</a>
+<div class="small"><a href="https://tdcommons.ai/benchmark/admet_group/overview/" class="original" aria-label="Original source for TDC ADMET Benchmark group">Original source ↗</a> <span class="location">ADMET Benchmark Group and Benchmark Data Summary</span></div>
+</div></section>
+<section>
+<div class="eyebrow">OpenADMET–ExpansionRx · 2026</div>
+<h2>How well did the ranking travel?</h2>
+<p>The winner made similar average errors on two log scales but ranked LogD more reliably. Solubility covered a narrower range. Most values clustered above 200 µM or below 5 µM, and the model struggled to order the more soluble compounds.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/openadmet-expansionrx.html">Read OpenADMET–ExpansionRx →</a>
+<a href="../benchmarks/openadmet-expansionrx.html#evidence" aria-label="Check the evidence for OpenADMET–ExpansionRx 2025–26 · v2">Check the evidence</a>
+<div class="small"><a href="https://doi.org/10.26434/chemrxiv.15009342/v2" class="original" aria-label="Original source for OpenADMET–ExpansionRx 2025–26 · v2">Original source ↗</a> <span class="location">Assessment v2, PDF pages 14 and 23, Figure 3C–D</span></div>
+</div></section>
+</div>
+<div class="join"><h2>Putting the two together</h2><p>The first comparison helps you identify a relevant task. The second shows how an average error can conceal a weak ordering. A scaffold split and a split by time challenge a model in different ways.</p></div>
+<div class="trust"><h2>For discussion</h2><p>What would happen to your shortlist if the order were wrong only among the highest-ranked compounds?</p></div>
+<details class="facilitator"><summary>Facilitator note · what to listen for</summary><p>A model can separate high from low solubility and still miss the order among the most soluble compounds. The two ranges describe groups of measured values. The authors excluded measurements reported only as bounds.</p></details>
+<div class="paper-response" aria-hidden="true"><p>One claim I can defend</p><p>What I would still need to see</p></div>
+<p class="print-credit">Michaela Liegertová · Life Science Benchmarks · Community preview v0.6.0 · 12 Dec 2026 · CC BY 4.0 · Scientific review pending</p>
+</article>
+<div class="next"><a href="../questions.html">Choose another question →</a><a href="../reading.html">How to read a score →</a></div>
+</main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

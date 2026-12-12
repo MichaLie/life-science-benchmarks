@@ -1,0 +1,1311 @@
+{
+  "version": "0.6.0",
+  "modified": "2026-12-12",
+  "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "catalogue": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
+  "access": [
+    {
+      "id": "omics-michigan",
+      "name": "OmicsBench · Michigan & AfterQuery",
+      "org": "Shaked & Nagisetty · University of Michigan and AfterQuery",
+      "area": "Omics",
+      "access": "Subset",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "3 public tasks · 97 study-scale tasks in the paper",
+      "question": "If a first answer is wrong, can the agent recover before the next question depends on it?",
+      "check": "The October preprint links 662 subtasks into 97 longer tasks. Could your agent recover after a mistake? Compare runs with and without feedback. Note when a hint changes the next decision.",
+      "run": "The public package includes data, answer keys and deterministic graders. Its runner documents Python 3.13+, Docker and a model API key. The file listings total about 5.3 GB for the package and 23.6 GB for the identifier database. A custom agent may need an adapter. Report each task separately, with the feedback setting.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Public tasks",
+          "https://huggingface.co/datasets/gideonshaked/OmicsBench"
+        ],
+        [
+          "Runner guide",
+          "https://huggingface.co/datasets/gideonshaked/OmicsBench/raw/main/omicsbench_runner/README.md"
+        ],
+        [
+          "Grader database",
+          "https://huggingface.co/datasets/gideonshaked/OmicsBench-grader-databases"
+        ],
+        [
+          "Study",
+          "https://arxiv.org/html/2610.21074v1"
+        ],
+        [
+          "Interfaces & custom graders",
+          "https://huggingface.co/datasets/gideonshaked/OmicsBench/raw/main/omicsbench_runner/docs/README.md"
+        ],
+        [
+          "Database file listing",
+          "https://huggingface.co/datasets/gideonshaked/OmicsBench-grader-databases/tree/main"
+        ]
+      ],
+      "identifier": "urn:uuid:92d5872a-ddd0-586e-a9d3-4218a4ba0641",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "omicverse",
+      "name": "OmicBench · OmicVerse",
+      "org": "OmicVerse",
+      "area": "Omics",
+      "access": "Self-score",
+      "gate": "Sign-in",
+      "tool": "Analysis agent",
+      "scope": "44 specified tasks · 38 in the v1.0 comparison",
+      "question": "Does the final analysis object contain the right results, even if the write-up sounds convincing?",
+      "check": "The grader inspects saved AnnData or MuData objects. A task passes only when every required check succeeds. A tool could pass nearly all the checks and still fail the task.",
+      "run": "Accept the dataset conditions and check the runner’s noncommercial terms and upstream data licences. The specification includes fixtures and graders. Match the 38-task list for a v1.0 comparison.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Tasks & grading",
+          "https://huggingface.co/datasets/omicverse/OmicBench"
+        ],
+        [
+          "Runner & 38-task scope",
+          "https://github.com/omicverse/OmicVerse-OmicBench"
+        ]
+      ],
+      "identifier": "urn:uuid:e4c1d6ec-d3aa-5e15-9843-6d52947c8fd6",
+      "keywords": [
+        "bioinformatics",
+        "single-cell",
+        "scRNA-seq"
+      ]
+    },
+    {
+      "id": "open-problems",
+      "name": "Open Problems · Label projection",
+      "org": "Open Problems in Single-Cell Analysis",
+      "area": "Omics",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Method or server",
+      "scope": "Label projection v2.0.0 · method and metric interfaces",
+      "question": "Can a new annotation method transfer labels to a different batch?",
+      "check": "This task measures how well labels transfer between batches. A genuinely new cell type may have no matching reference label. Inspect errors for the cell types that matter to you.",
+      "run": "Follow the component guide to package a method and test it against the task’s input and output definitions. Use the matching metrics and data for a benchmark score. Passing the component test only checks the interface.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Method guide",
+          "https://openproblems.bio/documentation/create_component/add-a-method/"
+        ],
+        [
+          "Task & metrics",
+          "https://github.com/openproblems-bio/task_label_projection"
+        ],
+        [
+          "Results & releases",
+          "https://www.openproblems.bio/benchmarks/label_projection/"
+        ]
+      ],
+      "guide": "open-problems",
+      "identifier": "urn:uuid:7706012e-cbf2-5210-ad11-0aa0f68d6b72",
+      "keywords": [
+        "bioinformatics",
+        "single-cell",
+        "scRNA-seq"
+      ]
+    },
+    {
+      "id": "protein-gym",
+      "name": "ProteinGym",
+      "org": "ProteinGym consortium",
+      "area": "Proteins & molecules",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Method or server",
+      "scope": "Public measurements, splits and scoring code",
+      "question": "Can a predictor rank variants when the test hides whole positions?",
+      "check": "Use one phenotype and a fixed split to make the comparison meaningful. The guide covers the NeurIPS v1.0 paper. The project’s download page also serves other editions.",
+      "run": "Use the released measurements and scoring scripts for the chosen edition. Record the assay identifiers, split and metric. Re-scoring existing predictions can test the evaluation setup before generating new ones.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Data & splits",
+          "https://proteingym.org/download"
+        ],
+        [
+          "Code & evaluation",
+          "https://github.com/OATML-Markslab/ProteinGym"
+        ],
+        [
+          "Results",
+          "https://proteingym.org/benchmarks"
+        ]
+      ],
+      "guide": "proteingym",
+      "identifier": "urn:uuid:c2f3e8aa-9328-5232-aa54-df9e6c222594"
+    },
+    {
+      "id": "cell-tracking",
+      "name": "Cell Tracking Challenge · practice",
+      "org": "Cell Tracking Challenge community",
+      "area": "Bioimaging",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Method or server",
+      "scope": "Local development score · labelled training data only",
+      "question": "Can I check segmentation and tracking on labelled microscopy videos?",
+      "check": "Segmentation, detection and tracking answer different questions. A method can draw accurate masks while assigning the wrong identity as a cell moves.",
+      "run": "Use reference-labelled training examples with the public evaluation software for a local development score. Official submission requires registration. Keep training-set and blind results separate.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Evaluation software",
+          "https://celltrackingchallenge.net/evaluation-methodology/"
+        ],
+        [
+          "Data & challenge",
+          "https://celltrackingchallenge.net/"
+        ],
+        [
+          "Registration",
+          "https://celltrackingchallenge.net/registration/"
+        ]
+      ],
+      "guide": "cell-tracking",
+      "identifier": "urn:uuid:64b6dfe2-9a5d-522c-a7ab-dce81fd22cbb",
+      "keywords": [
+        "imaging",
+        "cell tracking",
+        "microscopy"
+      ]
+    },
+    {
+      "id": "cell-tracking-official",
+      "identifier": "urn:uuid:09445139-91f9-5b61-bc09-136f7a20b653",
+      "name": "Cell Tracking Challenge · official",
+      "org": "Cell Tracking Challenge community",
+      "area": "Bioimaging",
+      "access": "Submit",
+      "gate": "Hosted",
+      "tool": "Method or server",
+      "scope": "Registered submissions · monthly evaluation",
+      "question": "Which methods follow the same cell throughout a microscopy movie?",
+      "check": "For one dataset, compare the overall score with complete tracks. The first rewards both segmentation and tracking. The second asks how many trajectories survived from start to finish.",
+      "run": "Choose the tracking, segmentation or linking track. Read its submission rules and register with the organisers. Check whether the board covers one dataset or generalisation across several.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Registration",
+          "https://celltrackingchallenge.net/registration/"
+        ],
+        [
+          "Data & challenge",
+          "https://celltrackingchallenge.net/"
+        ],
+        [
+          "Results",
+          "https://celltrackingchallenge.net/latest-ctb-results/"
+        ],
+        [
+          "Regular submissions · workbook",
+          "https://public.celltrackingchallenge.net/documents/CellTrackingBenchmark.xlsx"
+        ],
+        [
+          "Evaluation software",
+          "https://celltrackingchallenge.net/evaluation-methodology/"
+        ]
+      ],
+      "keywords": [
+        "imaging",
+        "cell tracking",
+        "microscopy",
+        "blind"
+      ]
+    },
+    {
+      "id": "mystery",
+      "name": "BioMysteryBench",
+      "org": "Anthropic · independently evaluated by Vals AI",
+      "area": "Omics",
+      "access": "Subset",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "5 public problems · 99 in the original article",
+      "question": "Can it recover the missing metadata from biological measurements?",
+      "check": "The July preview changed two problems. Vals documented a suspected source-lookup shortcut on 9 December. Report how access to the original study was controlled.",
+      "run": "Use the five datasets and answer rubrics for a small pilot. Plan a separate reviewer or judge. The preview does not reproduce the private evaluation. Respect the source-lookup restriction.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Preview & rubric",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview"
+        ],
+        [
+          "Original study",
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
+        ],
+        [
+          "Vals evaluation",
+          "https://www.vals.ai/benchmarks/biomysterybench"
+        ],
+        [
+          "Incident note",
+          "https://www.vals.ai/incidents/vals-minimax-m4-biomysterybench-study-lookups"
+        ]
+      ],
+      "identifier": "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
+      "keywords": [
+        "bioinformatics",
+        "LLM",
+        "biological data analysis"
+      ]
+    },
+    {
+      "id": "scbench-long",
+      "name": "scBench-Long",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "4 examples · 21 in paper · 22 on V1 board",
+      "question": "Can an agent follow a single-cell investigation through several decisions?",
+      "check": "The June preprint reports 21 evaluations. On 11 December V1 lists 22, with a weight of 21 in the capabilities aggregate. The guide currently covers the June paper.",
+      "run": "The release lists four example evaluations, prompts, answer vocabularies and agent traces. Check the input data and grader for each before claiming a rerun.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Public examples",
+          "https://github.com/latchbio/scbench-long"
+        ],
+        [
+          "June paper",
+          "https://arxiv.org/abs/2606.26563v1"
+        ],
+        [
+          "V1 results",
+          "https://benchmarks.bio/scbench-long"
+        ],
+        [
+          "Weights",
+          "https://benchmarks.bio/"
+        ]
+      ],
+      "guide": "scbench-long",
+      "identifier": "urn:uuid:6f23142f-92df-5b47-b1a0-75af933cf60c",
+      "keywords": [
+        "bioinformatics",
+        "single-cell",
+        "scRNA-seq"
+      ]
+    },
+    {
+      "id": "scbench",
+      "name": "scBench",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Subset",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "6 examples · 195 V1 evaluations",
+      "question": "Can my agent make a defensible decision from a single-cell dataset?",
+      "check": "The original study used 394 evaluations. The V1 board uses 195. Match the release before comparing percentages.",
+      "run": "Six sample tasks come with validation, a runner and deterministic grading. Check that the selected data snapshot resolves and that your agent returns the expected answer structure. The full set is withheld.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Examples & runner",
+          "https://github.com/latchbio/scbench"
+        ],
+        [
+          "V1 results",
+          "https://benchmarks.bio/scbench"
+        ],
+        [
+          "Index weights",
+          "https://benchmarks.bio/"
+        ]
+      ],
+      "identifier": "urn:uuid:f0756f77-c5f9-5b8a-836e-933ce2f705d0",
+      "keywords": [
+        "bioinformatics",
+        "single-cell",
+        "scRNA-seq"
+      ]
+    },
+    {
+      "id": "bix3",
+      "name": "BixBench3",
+      "org": "Edison Scientific · Koch et al.",
+      "area": "Omics",
+      "access": "Self-score",
+      "gate": "Sign-in",
+      "tool": "Analysis agent",
+      "scope": "20 study-scale tasks · 138 outputs",
+      "question": "Can my agent reproduce a whole analysis when I choose the methods?",
+      "check": "The study compares files and other outputs with published reference artefacts. A scientist specifies the objective and high-level approach. This differs from the original question-answering BixBench, even when both are described as v3.",
+      "run": "The official runner and deterministic graders are public. The task manifest requires sign-in. The documented workflow uses a billed Google Cloud project, storage, VM quota and software dependencies. Check cost and credentials before starting.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Runner requirements",
+          "https://github.com/EdisonScientific/BixBench3"
+        ],
+        [
+          "Task release",
+          "https://huggingface.co/datasets/EdisonScientific/BixBench3"
+        ],
+        [
+          "Study",
+          "https://arxiv.org/abs/2608.25286"
+        ]
+      ],
+      "identifier": "urn:uuid:5d79b58f-236d-55fd-bf74-9690976940d2",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "bix-original",
+      "name": "BixBench · original family",
+      "org": "FutureHouse & ScienceMachine",
+      "area": "Omics",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "v1.5 evaluation scripts · distinct from BixBench3",
+      "question": "What would I find if I opened the notebook behind the answer?",
+      "check": "The original benchmark asks bioinformatics questions involving analysis in notebooks. An independent audit identified problems with both tasks and grading. Read a few incorrect runs before concluding a new tool cannot analyse the data.",
+      "run": "Public data, scripts and grading are available. The automated agentic comparison uses paid calls and repeated runs. Start with one defined configuration and record the judge, task IDs and dataset version.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Runner",
+          "https://github.com/Future-House/BixBench/"
+        ],
+        [
+          "Dataset",
+          "https://huggingface.co/datasets/futurehouse/BixBench"
+        ],
+        [
+          "Audit",
+          "https://generality.org/blog/posts/bixbench-broken-ceiling/"
+        ],
+        [
+          "Study",
+          "https://arxiv.org/abs/2503.00096"
+        ]
+      ],
+      "guide": "bixbench",
+      "identifier": "urn:uuid:0363b138-35d3-5e39-86bc-793d33cb9933",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "biomni",
+      "name": "BiomniBench-DA 2.0.0",
+      "org": "Phylo",
+      "area": "Omics",
+      "access": "Subset",
+      "gate": "Sign-in",
+      "tool": "Analysis agent",
+      "scope": "50 released · 100 on the full comparison",
+      "question": "Does the analysis that led to the answer deserve credit?",
+      "check": "Phylo revised 25 tasks and changed the recommended judge in release 2.0.0. The v2 paper and the dataset have separate version histories.",
+      "run": "After accepting the conditions, use the 50 Harbor tasks with their rubrics and model judge. Record judge, agent and missing scores. Compare only against results on the same half.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Tasks & changes",
+          "https://huggingface.co/datasets/phylobio/BiomniBench-DA"
+        ],
+        [
+          "Fireworks results",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/biomnibench-da-v2"
+        ],
+        [
+          "Paper",
+          "https://doi.org/10.64898/2026.05.12.724604"
+        ]
+      ],
+      "guide": "biomnibench-da",
+      "identifier": "urn:uuid:3f13f89a-0c00-5621-9666-2f74f7966389",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "bioxarena",
+      "name": "BioXArena",
+      "org": "MBZUAI AI4Bio and collaborators",
+      "area": "Research agents",
+      "access": "Submit",
+      "gate": "Hosted",
+      "tool": "ML coding agent",
+      "scope": "76 tasks · 9 domains · private test labels",
+      "question": "Can an agent build a model that generalises to held-out biomedical data?",
+      "check": "On 7 October the team documented corrections and reran all 18 configurations. Results in the earlier abstract belong to a different release.",
+      "run": "Use the public data and agent interface. Submit predictions to Codabench for official scoring. Test labels are private. Account, competition status and compute still need checking before scheduling a run.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Runner & revision log",
+          "https://github.com/mbzuai-ai4bio/BioXArena"
+        ],
+        [
+          "Current results",
+          "https://mbzuai-ai4bio.github.io/BioXArena-ProjectPage/leaderboard.html"
+        ],
+        [
+          "Earlier abstract",
+          "https://arxiv.org/abs/2605.15766"
+        ],
+        [
+          "Submission portal",
+          "https://www.codabench.org/competitions/18373/"
+        ]
+      ],
+      "identifier": "urn:uuid:1c4dacad-7665-5ce6-8c52-e8bebadb383f"
+    },
+    {
+      "id": "gpqa",
+      "name": "GPQA Diamond",
+      "org": "Rein et al. · reported by multiple model providers",
+      "area": "Mixed science",
+      "access": "Self-score",
+      "gate": "Sign-in",
+      "tool": "Model",
+      "scope": "198 questions · 19 biology items in NIST’s breakdown",
+      "question": "Does a high science score predict a working bioinformatics tool?",
+      "check": "The model chooses answers to hard science questions. Biology accounts for 19 of the 198 items in the NIST analysis. The overall score says little about handling files, detecting confounding or recovering from a failed analysis.",
+      "run": "Accept the dataset conditions and select the Diamond configuration. A public evaluator documents the exact revision and sampling rules. Preserve those settings and keep the questions out of reports.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Runner & revision",
+          "https://github.com/google-deepmind/gbench/blob/main/docs/evals/gpqa_diamond.md"
+        ],
+        [
+          "Dataset",
+          "https://huggingface.co/datasets/Idavidrein/gpqa"
+        ],
+        [
+          "NIST · p. 31",
+          "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf#page=31"
+        ],
+        [
+          "OpenAI report",
+          "https://openai.com/index/openai-o3-mini/"
+        ],
+        [
+          "Anthropic report",
+          "https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf#page=19"
+        ]
+      ],
+      "identifier": "urn:uuid:9422d5f9-32df-5d9a-9423-1d3c6d06afe5"
+    },
+    {
+      "id": "labbench2",
+      "name": "LABBench2",
+      "org": "Edison Scientific · Laurent et al.",
+      "area": "Research agents",
+      "access": "Self-score",
+      "gate": "Sign-in",
+      "tool": "Analysis agent",
+      "scope": "About 1,900 tasks · external agents supported",
+      "question": "Can it find the right table, or only read one that I hand it?",
+      "check": "Google and OpenAI both report results here. Match the retrieval conditions before comparing them. The original LAB-Bench has a different task set.",
+      "run": "The official harness accepts a custom runner. The task dataset requires sign-in and terms. Specify retrieval conditions, tools, task categories and revision when comparing scores.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Custom agent runner",
+          "https://github.com/EdisonScientific/labbench2"
+        ],
+        [
+          "Dataset",
+          "https://huggingface.co/datasets/EdisonScientific/labbench2"
+        ],
+        [
+          "Google evaluation",
+          "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf#page=5"
+        ],
+        [
+          "OpenAI report",
+          "https://openai.com/index/introducing-gpt-rosalind/"
+        ],
+        [
+          "Paper",
+          "https://arxiv.org/abs/2604.09554"
+        ]
+      ],
+      "guide": "lab-bench",
+      "identifier": "urn:uuid:b705c7de-c919-5ac7-b55b-db086103db54"
+    },
+    {
+      "id": "omics-latch",
+      "name": "OmicsBench v1 · LatchBio",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Index",
+      "gate": "Mixed",
+      "tool": "Reference",
+      "scope": "784 tasks pooled from 8 benchmarks",
+      "question": "How do agents fare across different kinds of molecular data?",
+      "check": "This collection reuses tasks from several LatchBio benchmarks. Counting its 784 again would inflate coverage. The separate Capabilities V1 index combines 13 benchmarks.",
+      "run": "Explore the component studies. Public examples exist for scBench. A complete package for replaying the pooled results was not identified.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Collection",
+          "https://blog.latch.bio/p/omicsbench-v1-a-latch-meta-benchmark"
+        ],
+        [
+          "Study",
+          "https://latch.bio/omicsbench"
+        ],
+        [
+          "scBench sample",
+          "https://github.com/latchbio/scbench"
+        ],
+        [
+          "Separate Capabilities V1 index",
+          "https://benchmarks.bio/"
+        ]
+      ],
+      "identifier": "urn:uuid:e293ffa6-977e-5b69-81fe-00758884edc9"
+    },
+    {
+      "id": "omics-seed",
+      "name": "OmicsBench · SeedScientist",
+      "org": "SeedScientist",
+      "area": "Omics",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Model",
+      "scope": "1,160 questions · 6 sequence tasks",
+      "question": "Can the model justify an answer about molecular sequences?",
+      "check": "These are prediction and explanation questions. An agent could answer them all and still get lost halfway through a multi-step analysis of a study.",
+      "run": "The authors point to a public dataset and include metric and model-judge scripts. Budget separately for judging explanations. Record which part you scored.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Evaluation code",
+          "https://github.com/SeedScientist/OmicsBench"
+        ],
+        [
+          "Dataset",
+          "https://huggingface.co/datasets/chenzihong/OmicsBench"
+        ]
+      ],
+      "identifier": "urn:uuid:9c560612-9687-5280-a4aa-46e02a349531"
+    },
+    {
+      "id": "cameo",
+      "name": "CAMEO · fixed benchmarks",
+      "org": "CAMEO structure prediction community",
+      "area": "Proteins & molecules",
+      "access": "Submit",
+      "gate": "Hosted",
+      "tool": "Method or server",
+      "scope": "Fixed target sets · prediction upload via API",
+      "question": "How does my structure prediction method fare on an existing set of targets?",
+      "check": "The archive describes a weekly blind service. A new score on a fixed set answers a different question from a prediction made before a structure was released.",
+      "run": "Choose a fixed benchmark, check its input and submission requirements and decide whether the results should be private or public. The service scores uploaded predictions.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Fixed sets",
+          "https://cameo3d.org/benchmarks"
+        ],
+        [
+          "Service terms",
+          "https://cameo3d.org/terms"
+        ],
+        [
+          "Archived weekly service",
+          "https://archive.cameo3d.org/"
+        ]
+      ],
+      "identifier": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa"
+    },
+    {
+      "id": "muta",
+      "name": "MutaBench",
+      "org": "Huang et al.",
+      "area": "Proteins & molecules",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Model",
+      "scope": "206 assays and endpoints · 40 in Core",
+      "question": "Does the conclusion about general models survive in my specific task?",
+      "check": "In the 4 December preprint, the best zero-shot general model beat the tested specialist baselines in seven of eight categories. Protein variant effects were the exception. That comparison spans categories and does not guarantee one winner across all assays.",
+      "run": "The repository includes a scoring example, a 40-assay Core cohort and full-cohort data links. Keep zero-shot, few-shot and feedback modes separate. Report the exact cohort and permitted inputs.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Scoring code",
+          "https://github.com/kevinhyj/MutaBench"
+        ],
+        [
+          "Preprint · Fig 1",
+          "https://arxiv.org/html/2612.07874v1"
+        ],
+        [
+          "Project",
+          "https://kevinhyj.github.io/MutaBench-web/"
+        ]
+      ],
+      "identifier": "urn:uuid:bb07ae37-85b7-578e-a387-c97de6a8acab"
+    },
+    {
+      "id": "vials",
+      "name": "ATLAS · Visual Life Sciences (VIALS)",
+      "org": "Handshake AI",
+      "area": "Bioimaging",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Model",
+      "scope": "161 image questions",
+      "question": "Can it read the actual image in front of it?",
+      "check": "Handshake and Fireworks both report results on this family. Match the model configuration, judge and task revision before interpreting any gap.",
+      "run": "The image dataset and pipeline are available. The protocol uses a model judge, which can add API costs. Record the dataset revision and judge. A single visual response says little about an agent’s ability to run a pipeline.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Pipeline",
+          "https://github.com/Handshake-AI-Research/VIALS"
+        ],
+        [
+          "Image dataset",
+          "https://huggingface.co/datasets/handshake-ai-research/VIALS"
+        ],
+        [
+          "Handshake",
+          "https://joinhandshake.com/research/benchmarks/"
+        ],
+        [
+          "Fireworks",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/vials"
+        ]
+      ],
+      "identifier": "urn:uuid:4448725a-e00d-58e1-ad0e-88c5c13f9598"
+    },
+    {
+      "id": "tbs",
+      "name": "Terminal-Bench-Science 0.1",
+      "org": "Stanford-led collaboration · Harbor",
+      "area": "Mixed science",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "19 life-science tasks · 70 in v0.1.0",
+      "question": "Can the agent produce a working scientific result in a terminal?",
+      "check": "The release contains 70 tasks across five domains. The published breakdown lists 19 life-science tasks. OpenAI uses this release in its GPT-6.1 Terra and GPT-6.2 reports. The full score includes the other 51.",
+      "run": "Run the versioned task package through Harbor with a compatible agent and isolated environments. Save task IDs, time limits and environment versions. Label a biology-only run as a separate slice.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Official runner",
+          "https://github.com/harbor-framework/terminal-bench-science/"
+        ],
+        [
+          "Pinned release",
+          "https://github.com/harbor-framework/terminal-bench-science/blob/main/release-notes-v0.1.0.md"
+        ],
+        [
+          "Domain counts",
+          "https://artificialanalysis.ai/evaluations/terminal-bench-science"
+        ],
+        [
+          "OpenAI report",
+          "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+        ],
+        [
+          "Second report",
+          "https://openai.com/index/introducing-gpt-6-1-terra/"
+        ]
+      ],
+      "identifier": "urn:uuid:4fff03e1-f76a-5a03-afa2-b5b401397539"
+    },
+    {
+      "id": "ai4sci",
+      "name": "AI4Sci-Bench",
+      "org": "Scale Labs & contributing researchers",
+      "area": "Mixed science",
+      "access": "Subset",
+      "gate": "Sign-in",
+      "tool": "Analysis agent",
+      "scope": "9 life-science tasks in 33 released · 27 in 100 evaluated",
+      "question": "Does the analysis still work when its code is run again?",
+      "check": "The December round includes clinical and neuroscience tasks in separate categories. An average across all 100 tasks cannot stand in for biology.",
+      "run": "The public repository describes 33 tasks, nine classed as life sciences. The verifiers require gated files. Harbor supports Docker or cloud environments. Some tasks need additional data preparation. Record whether you report one attempt or best of three.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Release & split",
+          "https://github.com/scaleapi/ai4sci-benchmark-public"
+        ],
+        [
+          "Gated files",
+          "https://huggingface.co/datasets/ScaleAI/AI4SCI-bench"
+        ],
+        [
+          "All 100 tasks",
+          "https://labs.scale.com/ai4science/tasks"
+        ],
+        [
+          "Paper summary",
+          "https://labs.scale.com/blog/ai4sci"
+        ],
+        [
+          "Study",
+          "https://arxiv.org/abs/2612.13502"
+        ]
+      ],
+      "identifier": "urn:uuid:a5b124e5-527c-5534-908e-b5fc91106879"
+    },
+    {
+      "id": "spatial",
+      "name": "SpatialBench",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Subset",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "Sample available · V1 board uses 115",
+      "question": "Can a tool interpret a spatial transcriptomics analysis at a decision point?",
+      "check": "The authors describe 146 evaluations in the original study, 159 in the revised repository and 115 on the current V1 board. These are different releases.",
+      "run": "The repository includes sample evaluations, a runner and graders. Cite the revision tested. The sample alone cannot reproduce a full board rank.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Sample & runner",
+          "https://github.com/latchbio/spatialbench"
+        ],
+        [
+          "Current scope",
+          "https://benchmarks.bio/spatial"
+        ],
+        [
+          "Study",
+          "https://arxiv.org/abs/2512.21907"
+        ]
+      ],
+      "identifier": "urn:uuid:408a4a76-d3ac-5c70-b77f-16cca8a7b619",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "spatial-long",
+      "name": "SpatialBench-Long",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "4 examples · 24 originally · 21 on V1 board",
+      "question": "Can an agent sustain a longer spatial analysis?",
+      "check": "The original study and V1 aggregate weight both use 24, while the V1 board scores 21 evaluations. Reconstructing the average requires the published weights.",
+      "run": "Four evaluations with prompts, answer vocabularies, trajectories and run results are public. Availability of a complete rerun for those four remains unverified.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Public repository",
+          "https://github.com/latchbio/spatialbench-long"
+        ],
+        [
+          "V1 results",
+          "https://benchmarks.bio/spatial-long"
+        ],
+        [
+          "Weights",
+          "https://benchmarks.bio/"
+        ]
+      ],
+      "identifier": "urn:uuid:01ca9021-f2b5-5937-be36-78d056e8d453",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "epibench",
+      "name": "EpiBench",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "7 examples · 106 V1 evaluations",
+      "question": "What does the agent do when the analysis reaches an epigenomics decision?",
+      "check": "The leaderboard grades structured answers to specific analysis questions. A correct endpoint alone cannot show whether every analytical choice was sound.",
+      "run": "Seven example configurations and utilities for retrieving manifest data are public. Check that the required files and grading rules are available before treating them as seven runnable tests.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Examples",
+          "https://github.com/latchbio/epibench"
+        ],
+        [
+          "V1 results",
+          "https://benchmarks.bio/epibench"
+        ]
+      ],
+      "identifier": "urn:uuid:036e67b3-1587-5bc2-b29a-a012bee14976",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "variantbench",
+      "name": "VariantBench",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "8 examples · 118 V1 evaluations",
+      "question": "Can an agent interpret genetic variation in the supplied evidence?",
+      "check": "The main set has 118 evaluations. The maintainers say two of the eight public tasks sit outside that set. An eight-task sample mean would have a different scope.",
+      "run": "The repository offers eight evaluations and 28 example trajectories. Track which items overlap the scored release. Full local scoring remains unverified.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Release notes",
+          "https://github.com/latchbio/variantbench"
+        ],
+        [
+          "V1 results",
+          "https://benchmarks.bio/variant"
+        ]
+      ],
+      "identifier": "urn:uuid:20b7ca89-3f01-5a9c-b233-9363500118ac",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "proteomics",
+      "name": "ProteomicsBench · Bottom-Up",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Subset",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "3 practice tasks outside the scored 49",
+      "question": "Does the tool notice when a plausible default analysis goes wrong?",
+      "check": "The 25 November report covers 49 evaluations from 42 public datasets. The public practice problems are deliberately excluded. Current V1 also excludes this board from the overall capabilities score.",
+      "run": "Three Harbor-format practice tasks are available. Use them to test the agent interface and inspect failure cases. Keep practice performance separate from any estimate on the 49.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Practice package",
+          "https://github.com/latchbio/proteomicsbench-bottom-up"
+        ],
+        [
+          "Study",
+          "https://blog.latch.bio/p/proteomicsbench-bottom-up-can-ai"
+        ],
+        [
+          "Board",
+          "https://benchmarks.bio/proteomicsbench-bottom-up"
+        ],
+        [
+          "Membership",
+          "https://benchmarks.bio/"
+        ]
+      ],
+      "identifier": "urn:uuid:d26eb770-d6be-58d2-aff7-69d68c82e245",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "metagenomics",
+      "name": "MetagenomicsBench",
+      "org": "LatchBio",
+      "area": "Omics",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "4 public examples · 100 V1 evaluations",
+      "question": "Can the agent support a claim about a microbial community?",
+      "check": "This track contributes to the capabilities index. It includes different data types, so the overall percentage cannot answer a question about one platform in isolation.",
+      "run": "Four examples, prompts, answer vocabularies and trajectories are public. Verify data and scoring dependencies separately before using these as a scored suite.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Examples",
+          "https://github.com/latchbio/metagenomicsbench"
+        ],
+        [
+          "V1 results",
+          "https://benchmarks.bio/metagenomics"
+        ]
+      ],
+      "identifier": "urn:uuid:c1a789a8-c38f-5901-b523-947d889679a3",
+      "keywords": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "ivmicroscopy",
+      "name": "IVMicroscopyBench",
+      "org": "LatchBio",
+      "area": "Bioimaging",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "5 public examples · 25 V1 evaluations",
+      "question": "Can the agent follow an event in a microscopy video of living tissue?",
+      "check": "LatchBio logged the import on 7 December. The evaluation adds time and motion to a question that a static-image test might miss.",
+      "run": "Five example tasks are available. They illustrate the format. Their exact overlap with the scored release and external grading route need verification.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Examples",
+          "https://github.com/latchbio/iv-microscopy-bench"
+        ],
+        [
+          "V1 board",
+          "https://benchmarks.bio/ivmicroscopy"
+        ],
+        [
+          "Change history",
+          "https://benchmarks.bio/"
+        ]
+      ],
+      "identifier": "urn:uuid:ceafe0e2-601d-53a3-baab-5a6dbe777663",
+      "keywords": [
+        "imaging",
+        "cell tracking",
+        "microscopy"
+      ]
+    },
+    {
+      "id": "bioxpro",
+      "name": "BioXArena-Pro",
+      "org": "MBZUAI AI4Bio and collaborators",
+      "area": "Research agents",
+      "access": "Submit",
+      "gate": "Hosted",
+      "tool": "ML coding agent",
+      "scope": "64 tasks · 8 domains",
+      "question": "Does a pipeline generalise when a whole biological group is held out?",
+      "check": "The team announced Pro on 11 November as a separate benchmark. Most tasks hold out groups of related samples. Keep it separate from the corrected 76-task BioXArena release.",
+      "run": "The public package includes data, grader code and agent interfaces. The official scores use private labels on Codabench. Verify submission availability, storage and compute first.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Runner & data links",
+          "https://github.com/mbzuai-ai4bio/BioXArena-Pro"
+        ],
+        [
+          "Submission portal",
+          "https://www.codabench.org/competitions/18583/"
+        ],
+        [
+          "Announcement",
+          "https://github.com/mbzuai-ai4bio/BioXArena"
+        ]
+      ],
+      "identifier": "urn:uuid:b9c28ea1-1f36-5d84-968e-daba6f82a57d"
+    },
+    {
+      "id": "screen",
+      "name": "ScreenBench",
+      "org": "Gamow Labs",
+      "area": "Images & assays",
+      "access": "Request",
+      "gate": "By request",
+      "tool": "Analysis agent",
+      "scope": "182 tasks · planted discrepancies",
+      "question": "Would the agent notice a bad record if nobody warned it?",
+      "check": "In the October comparison, warning agents about possible errors changed their scores dramatically. December’s expanded board is another snapshot.",
+      "run": "Gamow keeps tasks and answer keys private and invites access enquiries. The comparison tests the effect of an explicit warning. It cannot tell us how often these errors occur in routine lab records.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Study & access",
+          "https://gamowlabs.com/screenbench-agents-miss-hidden-errors"
+        ],
+        [
+          "December results",
+          "https://gamowlabs.com/benchmarks"
+        ]
+      ],
+      "identifier": "urn:uuid:3ea66307-6503-5e23-9ce7-1c03edbb9c9f"
+    },
+    {
+      "id": "oncology",
+      "name": "OncologyBench",
+      "org": "LatchBio",
+      "area": "Translation",
+      "access": "Examples",
+      "gate": "Public",
+      "tool": "Analysis agent",
+      "scope": "2 practice tasks outside the scored 25",
+      "question": "Can an agent integrate several lines of evidence into one decision?",
+      "check": "The strict score requires both the analysis and the final decision to clear the rubric. It is an evaluation of benchmark responses and gives no estimate of patient outcomes.",
+      "run": "The repository explicitly excludes both public examples from the scored set. Use them to understand the output contract. Calling them two of 25 would mislead.",
+      "checked": "2026-12-12",
+      "links": [
+        [
+          "Public examples",
+          "https://github.com/latchbio/oncologybench"
+        ],
+        [
+          "Strict results",
+          "https://benchmarks.bio/oncology"
+        ]
+      ],
+      "identifier": "urn:uuid:a82c6deb-3332-59b0-8d13-6538c127cf12"
+    }
+  ],
+  "boards": [
+    {
+      "id": "biology",
+      "area": "Life sciences",
+      "name": "LatchBio · Capabilities V1",
+      "question": "Which agents did well across biology?",
+      "operator": "LatchBio combines 13 capability benchmarks. Pi and Claude Code are the software running the model. LSVP marks a special evaluation variant exempt from Anthropic’s safety filters.",
+      "source": "https://benchmarks.bio/",
+      "updated": "2026-12-11",
+      "metric": "Weighted score",
+      "columns": [
+        "Model and agent software",
+        "Coverage",
+        "Score"
+      ],
+      "rows": [
+        [
+          "Claude Opus 5.5 · Pi · LSVP",
+          "13/13",
+          "58.0%"
+        ],
+        [
+          "Claude Opus 5.5 · Claude Code · LSVP",
+          "13/13",
+          "57.7%"
+        ],
+        [
+          "Claude Sonnet 5.5 · Pi · standard",
+          "12/13",
+          "52.5%"
+        ]
+      ],
+      "takeaway": "The highest standard run covers one fewer benchmark than the two LSVP runs. Which setup can your lab actually use?",
+      "limit": "We show the first two configurations and the highest one without that exemption. V1 weights observed scores by configured evaluation counts and allows up to two missing benchmarks. Missing scores drop out of the average. V0 used different rules. The 29 individual boards include tests outside this index.",
+      "route": "scbench",
+      "checked": "2026-12-12",
+      "identifier": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3"
+    },
+    {
+      "id": "investigation",
+      "area": "Bioinformatics",
+      "name": "Vals AI · BioMysteryBench",
+      "question": "Who could recover the missing metadata?",
+      "operator": "Anthropic designed the test and makes Claude. Vals AI ran each model with Terminus 2, the software that lets the model work with files and tools.",
+      "source": "https://www.vals.ai/benchmarks/biomysterybench",
+      "updated": "2026-12-09",
+      "metric": "Mean accuracy over three runs",
+      "columns": [
+        "Model",
+        "Time per test",
+        "Score"
+      ],
+      "rows": [
+        [
+          "Claude Fable 5.2",
+          "4m 08s",
+          "83.70%"
+        ],
+        [
+          "Claude Sonnet 5.5",
+          "18m 06s",
+          "81.11%"
+        ],
+        [
+          "GPT-6.2 Astra",
+          "8m 30s",
+          "80.74%"
+        ],
+        [
+          "GPT-6.3 Astra",
+          "13m 30s",
+          "79.26%"
+        ]
+      ],
+      "takeaway": "These agents investigate biological data. This comparison leaves open whether a specialist pipeline would do the job more reliably or cheaply.",
+      "limit": "We show the first three and the Science Index leader. Several configurations share 79.26% at the displayed precision. Vals averages three runs, using each model’s default reasoning effort. GPT-5.6 Terra judged the answers. The error bars use standard errors across task averages. Check them on the source board before interpreting small differences. The five public problems are only a preview.",
+      "route": "mystery",
+      "checked": "2026-12-12",
+      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438"
+    },
+    {
+      "id": "imaging",
+      "identifier": "urn:uuid:cb162d71-5162-5431-96f6-f66896446f82",
+      "area": "Bioimaging",
+      "name": "Cell Tracking Benchmark",
+      "question": "Did the software follow the same cell to the end?",
+      "operator": "The Cell Tracking Challenge evaluates submissions monthly. Here we compare three methods on one microscopy dataset, BF-C2DL-HSC, averaged over two videos.",
+      "source": "https://celltrackingchallenge.net/latest-ctb-results/",
+      "updated": "2026-08-08",
+      "metric": "Overall score and complete tracks",
+      "columns": [
+        "Method",
+        "Overall",
+        "Complete tracks"
+      ],
+      "rows": [
+        [
+          "LUH-GE",
+          "0.908",
+          "0.206"
+        ],
+        [
+          "KIT-GE (4)",
+          "0.906",
+          "0.059"
+        ],
+        [
+          "AC (7)",
+          "0.892",
+          "0.086"
+        ]
+      ],
+      "takeaway": "KIT-GE (4) placed second overall. If you need uninterrupted trajectories, look again. AC (7) finished fifth overall but recovered more complete tracks.",
+      "limit": "The overall score averages segmentation and tracking accuracy. A single break can spoil an entire track. We show the top two overall and the runner-up for complete tracks. In the regular submissions workbook, read column B on “Cell Tracking Benchmark” (rows 196, 188, 154) and “CT” (121, 113, 79). Values rounded to three decimals. The date is the workbook’s stated results date.",
+      "route": "cell-tracking-official",
+      "checked": "2026-12-12",
+      "evidence": [
+        [
+          "Regular submissions · workbook",
+          "https://public.celltrackingchallenge.net/documents/CellTrackingBenchmark.xlsx"
+        ],
+        [
+          "Evaluation software",
+          "https://celltrackingchallenge.net/evaluation-methodology/"
+        ],
+        [
+          "Data & challenge",
+          "https://celltrackingchallenge.net/"
+        ]
+      ]
+    },
+    {
+      "id": "single-cell",
+      "area": "Single-cell biology",
+      "name": "Open Problems · Label projection v2.0.0",
+      "question": "Which method can transfer my cell labels?",
+      "operator": "Open Problems compares annotation methods on held-out batches across six datasets. Its release lists 14 methods and three controls.",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/",
+      "updated": null,
+      "metric": "Selected checks on raw results",
+      "columns": [
+        "Method ID",
+        "Missing results"
+      ],
+      "rows": [
+        [
+          "geneformer",
+          "100%"
+        ],
+        [
+          "scgpt_finetuned",
+          "100%"
+        ],
+        [
+          "scgpt_zeroshot",
+          "33%"
+        ]
+      ],
+      "takeaway": "First compare methods on datasets they both completed. Then ask how often they recovered the cell type you care about. A missing result and a wrong label mean different things.",
+      "limit": "These three rows come from the quality-control table, which flags nine errors overall. We have left out a headline winner. Overall accuracy gives every cell one vote. Macro F1 gives each class equal weight when averaging its F1 score, but even that average can hide a particular rare type.",
+      "route": "open-problems",
+      "checked": "2026-12-12",
+      "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28"
+    },
+    {
+      "id": "long",
+      "area": "Single-cell agents",
+      "name": "LatchBio · scBench-Long V1",
+      "question": "Can an agent follow a whole investigation?",
+      "operator": "LatchBio reports 22 evaluations of multi-step single-cell work. Pi and Claude Code run the model. LSVP marks a special evaluation variant exempt from Anthropic’s safety filters.",
+      "source": "https://benchmarks.bio/scbench-long",
+      "updated": "2026-12-11",
+      "metric": "Task performance",
+      "columns": [
+        "Model and agent software",
+        "Cost per run",
+        "Score"
+      ],
+      "rows": [
+        [
+          "Claude Opus 5.5 · Pi · LSVP",
+          "$10.95",
+          "36.9%"
+        ],
+        [
+          "Claude Opus 5.5 · Claude Code · LSVP",
+          "$8.25",
+          "32.4%"
+        ],
+        [
+          "Claude Sonnet 5.5 · Claude Code · standard",
+          "$11.97",
+          "31.8%"
+        ],
+        [
+          "Claude Sonnet 5.5 · Pi · standard",
+          "$8.34",
+          "30.3%"
+        ]
+      ],
+      "takeaway": "The top two runs use a special LSVP variant. For the standard Sonnet runs, the higher score also came with a higher reported cost.",
+      "limit": "These are the first four configurations. The paper covers 21 evaluations, and the index still gives this test a weight of 21. Cite the V1 board for the 22-evaluation comparison. Costs are reported averages in US dollars.",
+      "route": "scbench-long",
+      "checked": "2026-12-12",
+      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b"
+    },
+    {
+      "id": "science",
+      "area": "Mixed science",
+      "name": "Vals AI · Science Index",
+      "question": "What happens when the job gets broader?",
+      "operator": "Vals AI gives equal weight to BioMysteryBench, MysteryMechanism and Terminal-Bench-Science.",
+      "source": "https://www.vals.ai/benchmarks/science_index",
+      "updated": "2026-12-09",
+      "metric": "Three-test average",
+      "columns": [
+        "Model",
+        "Score"
+      ],
+      "rows": [
+        [
+          "GPT-6.3 Astra",
+          "73.83%"
+        ],
+        [
+          "GPT-6.2 Astra",
+          "71.77%"
+        ],
+        [
+          "GPT-6 Astra",
+          "66.99%"
+        ],
+        [
+          "Claude Fable 5.2",
+          "65.17%"
+        ]
+      ],
+      "takeaway": "Compare GPT-6.3 Astra with Claude Fable 5.2 here and on BioMysteryBench. The order reverses. The biology result is already part of this average.",
+      "limit": "These are the first four rows. A mixed science index rewards breadth. Citing it alongside its biology component counts some of the same evidence twice.",
+      "route": "tbs",
+      "checked": "2026-12-12",
+      "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Cell Challenge · 2026 · Life Science Benchmarks</title>
+<meta name="description" content="How many of your ten genes will hold up? The winning model distinguished perturbations much better than it recovered lists of significant genes. Its normalised scores were 0.8313 and 0.0642 respectively.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/benchmarks/virtual-cell-2026.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286", "@type": "Article", "about": {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, "citation": [{"@id": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up", "@type": "CreativeWork", "description": "Primary comparison \u00b7 What we asked this year, The six metrics, Results (both tables), Where models fell short.", "name": "Virtual Cell Challenge 2026: Winners and Wrap-Up"}, {"@id": "https://doi.org/10.64898/2026.11.17.767214", "@type": "CreativeWork", "description": "Scoring methods \u00b7 \u00a7\u00a72.1\u20132.2, 3.2, 4.2 Fig. 4.2, \u00a7\u00a75.2\u20135.4, discussion pp. 14\u201315, Supplementary Notes 1\u20132.", "name": "Model evaluation metrics of Virtual Cell Challenge 2026"}, {"@id": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up", "@type": "CreativeWork", "description": "Context \u00b7 Sections 3\u20135, especially \u201cThe Generalist Prize\u201d and \u201cPDS Behaviors\u201d.", "name": "Virtual Cell Challenge 2025 Wrap-Up: Winners and Reflections"}], "creativeWorkStatus": "Editorial draft", "dateModified": "2026-12-12", "description": "The winning model distinguished perturbations much better than it recovered lists of significant genes. Its normalised scores were 0.8313 and 0.0642 respectively. The two references are the mean response and agreement between halves of the same experiment. The scores do not estimate the number of successful follow-ups in a shortlist.", "headline": "How many of your ten genes will hold up?", "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "http://www.w3.org/ns/prov#wasDerivedFrom": [{"@id": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up"}, {"@id": "https://doi.org/10.64898/2026.11.17.767214"}, {"@id": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up"}], "identifier": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286", "inLanguage": "en", "isPartOf": {"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, "keywords": ["VCC", "Arc Institute", "CRISPRi", "perturbation", "knockdown", "gene expression", "Jaccard", "PDS", "cell-eval2", "cell line transfer", "validation", "unseen cells", "external data", "differential expression", "zero shot", "scRNA-seq"], "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "Virtual Cell Challenge \u00b7 2026", "url": "https://michalie.github.io/life-science-benchmarks/benchmarks/virtual-cell-2026.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>Single-cell biology &nbsp; / &nbsp; Prediction</span></div>
+<article class="sheet">
+<div class="byline"><strong>Virtual Cell Challenge 2026</strong><span>Report · 2026</span><span>Guide</span></div>
+<h1>How many of your ten genes will hold up?</h1>
+<div class="layout">
+<div class="prose">
+<p class="intro">You can afford to follow up ten genes after a knockdown. “The winning model scored 0.44,” a colleague says. “Does that mean four or five of its picks will pan out?”</p>
+<p>The leaderboard can’t tell you that. The score averages six measures across three human cell lines. Two of them tell very different stories.</p>
+<table id="comparison" aria-describedby="caption">
+<thead><tr><th scope="col">What did the prediction get right?</th><th scope="col">Winner’s score</th></tr></thead>
+<tbody><tr><th scope="row">Matching the response to the right knockdown (PDS)</th><td>0.8313</td></tr>
+<tr><th scope="row">Matching the experiment’s list of significant genes (Jaccard)</th><td>0.0642</td></tr>
+</tbody>
+</table>
+<small id="caption">Zero means predicting the cell line’s average response. One is the average agreement between random halves of the same experiment.</small>
+<p>The teams predicted gene expression after 300 individual knockdowns. Public data already covered 299 targets in other cell lines. BioInsight AI Lab won by combining measurements across cell lines. Models recognised familiar responses but missed much of what made each line different.</p><div class="trust"><h2>Before trusting a score</h2><p>Ask for the model’s first ten picks in a similar case. How many showed the predicted change in a fresh experiment?</p></div>
+</div>
+<aside aria-labelledby="closer">
+<div class="eyebrow">A closer look · Real cells</div>
+<h2 id="closer">“It didn’t replicate.” Did it?</h2>
+<p>Split the cells at random. One gene’s expression rises in both halves. In one, the change falls just short of statistical significance.</p><p>On the plot you can see how close your gene came. On the list, it’s gone.</p><p>Arc ran that comparison across six cell lines.</p><dl><div><dt>93–95%</dt><dd>For genes significant in one half, how often did the other half agree on direction?</dd></div><div><dt>35–43%</dt><dd>Of the genes significant in either half, how many appeared on both lists?</dd></div></dl><p>The winning model flagged too many genes. On separate validation lines it called about 500 genes significant per target. Experimental medians ranged from 22 to 44.</p></aside>
+</div>
+<a class="paired" href="../compare/cell-lines.html"><span class="eyebrow">Read together · Virtual Cell Challenge 2025 &amp; 2026</span><b>Will a prediction travel to a new cell line? →</b></a><details id="evidence"><summary>Check the evidence <span class="summary-count">3 sources</span></summary>
+<div class="notes"><div><p>What teams saw. Arc supplied control cells and the targets for each line. “Zero-shot” describes what Arc released. Teams could use external data. An earlier public screen had even covered 21 targets in U-87MG, one of the three test lines. Teams predicted 400 cell profiles per knockdown. The scoring excluded the target gene itself.</p><p>FlowState took second place using public data. It scored slightly higher than the winner on PDS (0.8363) and just below the mean reference on Jaccard (−0.0018). The two teams used different methods, so their rankings cannot isolate the value of private data.</p><p>Which lines? AC16, MOLM13 and U-87MG determined the final ranking. The overprediction example comes from the separate validation lines Cal-33, HeLa and Jurkat. On those lines the ten leading entries also captured little of the response specific to each line. Arc reports slopes of 0.02–0.13 for that component, compared with 1.02 for a split-half reference.</p><p>Which numbers can I compare? BioInsight AI Lab scored 0.4399 overall. The two numbers in the table are normalised test scores. Neither is a percentage of genes recovered. The percentages in the sidebar describe the experimental data themselves across all six lines.</p><p>Arc used five random splits. Direction agreement counts calls where the other half had a defined, nonzero change. The raw Jaccard index divides the number of genes shared by the two lists by the number on either list, counting each gene once. The reported range covers the line averages. Testing a ranked shortlist in a new experiment is a suggested check. The conversation is illustrative.</p></div>
+<ol><li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">Virtual Cell Challenge 2026: Winners and Wrap-Up</a><small>Primary comparison</small><small>What we asked this year, The six metrics, Results (both tables), Where models fell short.</small></li><li><a href="https://doi.org/10.64898/2026.11.17.767214">Model evaluation metrics of Virtual Cell Challenge 2026</a><small>Scoring methods</small><small>§§2.1–2.2, 3.2, 4.2 Fig. 4.2, §§5.2–5.4, discussion pp. 14–15, Supplementary Notes 1–2.</small></li><li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up">Virtual Cell Challenge 2025 Wrap-Up: Winners and Reflections</a><small>Context</small><small>Sections 3–5, especially “The Generalist Prize” and “PDS Behaviors”.</small></li></ol></div>
+</details>
+<details id="use"><summary>Community use <span class="summary-count">Uptake unassessed</span></summary><p><b>Recurring challenge.</b> Arc ran challenges in 2025 and 2026. In 2026, 805 teams submitted final entries. The task and metrics changed between rounds.</p><p>We have not assessed reuse beyond the cited comparison. This leaves community uptake open. <a href="../about.html#use">How we describe use</a></p></details><details id="cite"><summary>Record, citation &amp; changes</summary>
+<p>Michaela Liegertová. Virtual Cell Challenge (2026). <em>Life Science Benchmarks</em>, v0.6.0. Community preview. 12 Dec 2026. Original text · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Record ID <code>urn:uuid:4a67d444-1598-4729-af32-12de21fbf286</code> · <a href="http://edamontology.org/topic_4028">Single-cell sequencing (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
+<p>12 Dec 2026 · v0.2.0 · Added searchable terms.</p><p>12 Dec 2026 · First local edition. Scientific sign-off pending.</p></details>
+<div class="review">Editorial check 12 Dec 2026 · Editorial draft <a href="../walkthrough.html#virtual-cell-2026">Single-cell walkthrough →</a></div>
+</article>
+<div class="next"><span>Read next</span><a href="virtual-cell-2025.html">Virtual Cell Challenge 2025 →</a><a href="cellbench.html">CellBench →</a><a href="scib.html">scIB →</a></div></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="back"><a href="../questions.html">← All questions</a><button type="button" class="text-btn with-js" id="print">Print this discussion</button></div>
+<article class="sheet comparison">
+<div class="eyebrow">{{pair.topic}} &nbsp; / &nbsp; Paired reading</div>
+<h1>{{pair.title}}</h1>
+<p class="duration">Allow {{minutes}} minutes · Discuss in pairs</p>
+<p class="intro">{{pair.hook}}</p>
+<div class="duo">
+{% for side in pair.sides %}{% set r=by[side.record] %}
+<section>
+<div class="eyebrow">{{r.name}} · {{r.report_year or 'Live page'}}</div>
+<h2>{{side.heading}}</h2>
+<p>{{side.note}}</p>
+<div class="trail">
+<a class="read-entry" href="../{{link(r.slug)}}">Read {{r.name}}{% if r.name=='Virtual Cell Challenge' %} {{r.edition}}{% endif %} →</a>
+<a href="../{{link(r.slug)}}#evidence" aria-label="Check the evidence for {{r.name}} {{r.edition}}">Check the evidence</a>
+<div class="small"><a href="{{r.sources[0].url}}" class="original" aria-label="Original source for {{r.name}} {{r.edition}}">Original source ↗</a> <span class="location">{{side.where}}</span></div>
+</div></section>
+{% endfor %}
+</div>
+<div class="join"><h2>Putting the two together</h2><p>{{pair.bridge}}</p></div>
+<div class="trust"><h2>For discussion</h2><p>{{pair.ask}}</p></div>
+<details class="facilitator"><summary>Facilitator note · what to listen for</summary><p>{{pair.facilitator}}</p></details>
+<div class="paper-response" aria-hidden="true"><p>One claim I can defend</p><p>What I would still need to see</p></div>
+{% if pair.slug=='rare-cells' %}<a class="extended" href="../walkthrough.html">Follow the rare cells through four research decisions →</a>{% endif %}
+<p class="print-credit">{{c.steward}} · {{c.title}} · {{c.status}} v{{c.version}} · {{c.modified|nice}} · CC BY 4.0 · Scientific review pending</p>
+</article>
+<div class="next"><a href="../questions.html">Choose another question →</a><a href="../reading.html">How to read a score →</a></div>
+{% endblock %}

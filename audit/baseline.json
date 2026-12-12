@@ -1,0 +1,693 @@
+{
+  "version": "0.4.0",
+  "commit": "df130880d25dadb985d390d73b1b1248575e2f5c",
+  "catalogue": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
+  "scope": "Frozen local drafts at adoption. Prior editorial work only. No human scientific sign-off or claim of current source access.",
+  "records": {
+    "reading/virtual-cell-2026": {
+      "sha256": "de1999646e57c2a5f578ae59f19698907c1a7d527740ac82588c0da28caa2e94",
+      "source": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+      "identifier": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286"
+    },
+    "reading/proteingym": {
+      "sha256": "48166a1211830cb8166611f89ecc92e9d9ab8cd6f318c1ee69dcf15ed59e6deb",
+      "source": "https://papers.nips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html",
+      "identifier": "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f"
+    },
+    "reading/cellbench": {
+      "sha256": "7f4a11c910666d53c884e6db5b77cac07b5f405a3b3f170f603911489d6f1d82",
+      "source": "https://doi.org/10.1038/s41592-019-0425-8",
+      "identifier": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064"
+    },
+    "reading/scib": {
+      "sha256": "001fde30aca4c65e4a881f394952b04776286bdfb8aba2690d280f1b1d4d518f",
+      "source": "https://doi.org/10.1038/s41592-021-01336-8",
+      "identifier": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8"
+    },
+    "reading/scbench-long": {
+      "sha256": "478972ae1fa232dcec4188888aec0b013d50414f8d003990fdefd2c8a27d00cb",
+      "source": "https://arxiv.org/abs/2606.26563v1",
+      "identifier": "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a"
+    },
+    "reading/openadmet-expansionrx": {
+      "sha256": "9c500ffd6019d4d8eef3a9ce8d022657c079e70eda4b5d6f552b2bba16c13166",
+      "source": "https://doi.org/10.26434/chemrxiv.15009342/v2",
+      "identifier": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e"
+    },
+    "reading/open-problems": {
+      "sha256": "9a7fe191f33b13efcda6b3dcb4c53e0fd61237d9f148bdf03a2ebfcec50c5359",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/",
+      "identifier": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52"
+    },
+    "reading/liu-single-cell": {
+      "sha256": "2a1d1ca51f664a8b88a69df8cb9a41aa822d1d8ceb522f52ad29db0a39b3b741",
+      "source": "https://doi.org/10.1186/s13059-026-03998-z",
+      "identifier": "urn:uuid:baacf913-703c-4dd3-89d1-b2446fea2ae1"
+    },
+    "reading/seqc": {
+      "sha256": "d894700c04dea847ec814039674d0879b3c4d476ac6d38118b712b5614f58c61",
+      "source": "https://doi.org/10.1038/nbt.2957",
+      "identifier": "urn:uuid:04626da8-510e-4ef3-b0f1-030bb677c724"
+    },
+    "reading/pye": {
+      "sha256": "d685c44ea7d2da6c3e6ae7ba8ae8ab7414b908e6f4f9a462f0125ab3507eb736",
+      "source": "https://doi.org/10.1038/s41467-025-64501-z",
+      "identifier": "urn:uuid:ea11ad92-b1d9-40a3-8753-0f3b1f850643"
+    },
+    "reading/quartet": {
+      "sha256": "fa65399d79d35228d95ffbe4f1f752562b61c6ab9e1d7ededf0f925b4c785dc8",
+      "source": "https://doi.org/10.1038/s41587-023-01934-1",
+      "identifier": "urn:uuid:c979f08c-9c58-4bc6-b962-bd7e9a43205e"
+    },
+    "reading/giab": {
+      "sha256": "f2e9affc971b76c0c589fc29e000dbd14bf76b9f5cf97e3d6482b6cc60e8cdf2",
+      "source": "https://doi.org/10.1038/s41587-019-0054-x",
+      "identifier": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5"
+    },
+    "reading/cami-ii": {
+      "sha256": "e0f36211f019932cc4bfb74eb088e92d29851eb84fbd8965ae316c110982db68",
+      "source": "https://doi.org/10.1038/s41592-022-01431-4",
+      "identifier": "urn:uuid:eb6a5ef1-d101-4364-96ec-f7f1f46d28c6"
+    },
+    "reading/cell-tracking": {
+      "sha256": "2205ef738519460536845e990f4650f23a32b12a8e0e8cb190464d1e553067cb",
+      "source": "https://doi.org/10.1038/s41592-023-01879-y",
+      "identifier": "urn:uuid:ffef7b43-8fcb-4228-9df9-67d253f4dcda"
+    },
+    "reading/geneb": {
+      "sha256": "9ca01e37bf25a16d05c7de39fbc20d57a3158be80f35c493a27e9bae00a72b63",
+      "source": "https://proceedings.mlr.press/v306/ledneva26b.html",
+      "identifier": "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415"
+    },
+    "reading/casp16": {
+      "sha256": "836d3bbe2b91e11e85dea189ad683e25dd41cc4f02feea72420a3797117b737d",
+      "source": "https://doi.org/10.1002/prot.70031",
+      "identifier": "urn:uuid:575a0a6a-be47-4a32-a63f-02234ada4a09"
+    },
+    "reading/cafa4": {
+      "sha256": "cc773d83634cda97d1a0eb1fcf0fd85841197f99a18d7faf882e666feaaf3f33",
+      "source": "https://doi.org/10.64898/2026.05.06.722942",
+      "identifier": "urn:uuid:e5a0bba7-9b66-4e6e-b90f-eeab294470de"
+    },
+    "reading/virtual-cell-2025": {
+      "sha256": "07afe2ba590db0da70b3e5d0c582e7d3c20135824426ba84ee367d8c00ae4c3c",
+      "source": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+      "identifier": "urn:uuid:3608d53d-3933-466a-abdb-872bb99f3abf"
+    },
+    "reading/iwildcam": {
+      "sha256": "403f74e1d2aaf8a4e4a2a914fb871949fed23bddfce2d20907bd2f0be49359ab",
+      "source": "https://proceedings.mlr.press/v139/koh21a.html",
+      "identifier": "urn:uuid:655396ee-deb0-4313-8f90-30f42b4b01b1"
+    },
+    "reading/tdc-admet": {
+      "sha256": "3228d566fc618e26748ef8b0e8497e171d63709aeb7b95c9840efc94485f9841",
+      "source": "https://tdcommons.ai/benchmark/admet_group/overview/",
+      "identifier": "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da"
+    },
+    "reading/cache-1": {
+      "sha256": "965dbba3a68faf38089c386ffa291ab72025903057174febc10053adc7a3394b",
+      "source": "https://doi.org/10.1021/acs.jcim.4c01267",
+      "identifier": "urn:uuid:cc33ceb2-28f2-4d62-878a-e89beae11f9a"
+    },
+    "reading/lab-bench": {
+      "sha256": "178f79c4c83bce1d68d2bd50bad5ea0a07f6ac385db862df0095e5a2bf5c7995",
+      "source": "https://arxiv.org/abs/2407.10362v3",
+      "identifier": "urn:uuid:81424adb-5ffc-4452-a606-a23f33060f31"
+    },
+    "reading/biobasicsbench": {
+      "sha256": "ed4eb1501daaa2486bbf467afd59628bc7a2ee22c020544012203cb84fef07fa",
+      "source": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+      "identifier": "urn:uuid:050092a8-5375-4a05-ba10-91c004fe4869"
+    },
+    "reading/lifescibench": {
+      "sha256": "a6bbeb72e6a30cfd1b1b8a4c6c2fa6501973cde7c62ab90aa5f4d9cdb4d54f49",
+      "source": "https://doi.org/10.64898/2026.08.13.744657",
+      "identifier": "urn:uuid:f094370d-1993-42e6-9828-2df9539bdd69"
+    },
+    "reading/bixbench": {
+      "sha256": "dcf5eb24deb701ffeb56ddef7ac82d039b57d9d4df8b5678f0b0c8ae70e2db6b",
+      "source": "https://arxiv.org/abs/2503.00096v3",
+      "identifier": "urn:uuid:404b6486-eeb8-4b26-ae41-a3768983bbaa"
+    },
+    "reading/biomnibench-da": {
+      "sha256": "abf7477409c69c49f6675dc8b14577c9865df8653b796399f6ac30e7078546b7",
+      "source": "https://doi.org/10.64898/2026.05.12.724604",
+      "identifier": "urn:uuid:ab741517-af41-4bed-9293-d1a6742398d3"
+    },
+    "reading/bioresearchbench": {
+      "sha256": "7afbbe17f18c600b7fc8f684b1e280873b0378cafb38176e744c735a214e8a8a",
+      "source": "https://doi.org/10.64898/2026.10.28.762290",
+      "identifier": "urn:uuid:79176279-3cb0-41f4-8e0d-fb9241ae43d7"
+    },
+    "route/omics-michigan": {
+      "sha256": "f4779fb0d6acc5ad301982594c44b5920d8845325449be3b24f91f38f85274e1",
+      "source": "https://huggingface.co/datasets/gideonshaked/OmicsBench",
+      "identifier": "urn:uuid:92d5872a-ddd0-586e-a9d3-4218a4ba0641"
+    },
+    "route/omicverse": {
+      "sha256": "c5f70a5a822c7ee9f5610afa35e6c2493f8a885a6ce2a7f4aaf58cd050671ed7",
+      "source": "https://huggingface.co/datasets/omicverse/OmicBench",
+      "identifier": "urn:uuid:e4c1d6ec-d3aa-5e15-9843-6d52947c8fd6"
+    },
+    "route/open-problems": {
+      "sha256": "7c0ad7f8977ed5d4e9dccaf4e1a8876bf2df007a1782b3f0906d29336c2e773c",
+      "source": "https://openproblems.bio/documentation/create_component/add-a-method/",
+      "identifier": "urn:uuid:7706012e-cbf2-5210-ad11-0aa0f68d6b72"
+    },
+    "route/protein-gym": {
+      "sha256": "e0c53928840729df778e617632aa5d4c8bc8558b4211320f64923a2ebaa712ed",
+      "source": "https://proteingym.org/download",
+      "identifier": "urn:uuid:c2f3e8aa-9328-5232-aa54-df9e6c222594"
+    },
+    "route/cell-tracking": {
+      "sha256": "c3efc826d8f74823fe045ae487a0f888ae3f195a995805c95d9f42e87e3d9ee4",
+      "source": "https://celltrackingchallenge.net/evaluation-methodology/",
+      "identifier": "urn:uuid:64b6dfe2-9a5d-522c-a7ab-dce81fd22cbb"
+    },
+    "route/cell-tracking-official": {
+      "sha256": "b5c76b73693b19c6e126dc432c06cd99fb8950e1ab23051ab5dac103fe5d1a06",
+      "source": "https://celltrackingchallenge.net/registration/",
+      "identifier": "urn:uuid:09445139-91f9-5b61-bc09-136f7a20b653"
+    },
+    "route/mystery": {
+      "sha256": "3464c684523a5a6465e66106dd9d63c42597ce4a3b9a7ea29297e9b87ea7d3f5",
+      "source": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "identifier": "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9"
+    },
+    "route/scbench-long": {
+      "sha256": "7c2dc77edbb72f38c85052a39e722ede8c26243eb1194f9ac0539be29bf202c0",
+      "source": "https://github.com/latchbio/scbench-long",
+      "identifier": "urn:uuid:6f23142f-92df-5b47-b1a0-75af933cf60c"
+    },
+    "route/scbench": {
+      "sha256": "ac5dee8c4e59ee18781679be634bbe8437e90d73228df7be9c6d287989c78b2c",
+      "source": "https://github.com/latchbio/scbench",
+      "identifier": "urn:uuid:f0756f77-c5f9-5b8a-836e-933ce2f705d0"
+    },
+    "route/bix3": {
+      "sha256": "59b3b355671b29133b06af32c151efb68bd568480fecca89894cf1717357174b",
+      "source": "https://github.com/EdisonScientific/BixBench3",
+      "identifier": "urn:uuid:5d79b58f-236d-55fd-bf74-9690976940d2"
+    },
+    "route/bix-original": {
+      "sha256": "ddddba0edf936ef64987b12e6f64883e269c2819db2b2be6649228b4a7d6ff20",
+      "source": "https://github.com/Future-House/BixBench/",
+      "identifier": "urn:uuid:0363b138-35d3-5e39-86bc-793d33cb9933"
+    },
+    "route/biomni": {
+      "sha256": "2f7cccc0aebf7b3c34727538012ec2cdc49fcf8cb523a8e2dda8853d7b188032",
+      "source": "https://huggingface.co/datasets/phylobio/BiomniBench-DA",
+      "identifier": "urn:uuid:3f13f89a-0c00-5621-9666-2f74f7966389"
+    },
+    "route/bioxarena": {
+      "sha256": "ba713ecc6dbbb869244c748e62f64f113d1e3fbbe22e0cddfabafcd99f44c716",
+      "source": "https://github.com/mbzuai-ai4bio/BioXArena",
+      "identifier": "urn:uuid:1c4dacad-7665-5ce6-8c52-e8bebadb383f"
+    },
+    "route/gpqa": {
+      "sha256": "d864adf7d6c957e2ee0706dcd8359ba7454e1eb62e86fd2185d3c758eb4550f2",
+      "source": "https://github.com/google-deepmind/gbench/blob/main/docs/evals/gpqa_diamond.md",
+      "identifier": "urn:uuid:9422d5f9-32df-5d9a-9423-1d3c6d06afe5"
+    },
+    "route/labbench2": {
+      "sha256": "5eeb5a4ed3ee9683a74355e917190e34d3feea6ffb5ec5ad049a0bd893c85e4e",
+      "source": "https://github.com/EdisonScientific/labbench2",
+      "identifier": "urn:uuid:b705c7de-c919-5ac7-b55b-db086103db54"
+    },
+    "route/omics-latch": {
+      "sha256": "2f5989f1447c7592f847e94a168986d7f9f402cd0af79096e4ac01919c955747",
+      "source": "https://blog.latch.bio/p/omicsbench-v1-a-latch-meta-benchmark",
+      "identifier": "urn:uuid:e293ffa6-977e-5b69-81fe-00758884edc9"
+    },
+    "route/omics-seed": {
+      "sha256": "99ec31ffa9e323a14fdc334a7cbc856c0248bb55039984aa952c2ee9588a2dd6",
+      "source": "https://github.com/SeedScientist/OmicsBench",
+      "identifier": "urn:uuid:9c560612-9687-5280-a4aa-46e02a349531"
+    },
+    "route/cameo": {
+      "sha256": "85dfaea691977f3fde9cd622f8086e888c9ec29ea79e83b5dbb348a856901d51",
+      "source": "https://cameo3d.org/benchmarks",
+      "identifier": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa"
+    },
+    "route/muta": {
+      "sha256": "15414539284de5a519c92714d2eeafb490d19f7299c5a3269567ca76bd8804c9",
+      "source": "https://github.com/kevinhyj/MutaBench",
+      "identifier": "urn:uuid:bb07ae37-85b7-578e-a387-c97de6a8acab"
+    },
+    "route/vials": {
+      "sha256": "0059a87e5fe0039462f1a14b4fdba3872a864cafdb337751b3d8b90152e9dd8b",
+      "source": "https://github.com/Handshake-AI-Research/VIALS",
+      "identifier": "urn:uuid:4448725a-e00d-58e1-ad0e-88c5c13f9598"
+    },
+    "route/tbs": {
+      "sha256": "95eb5dee318ee6ab1e0266ae1317aca4841cf7960ce6073d13362a6ac26b50a2",
+      "source": "https://github.com/harbor-framework/terminal-bench-science/",
+      "identifier": "urn:uuid:4fff03e1-f76a-5a03-afa2-b5b401397539"
+    },
+    "route/ai4sci": {
+      "sha256": "3a47124a0bd921af8c20af2e121ae78fbfc2035e455fd6d4ab5e8ac1612e742f",
+      "source": "https://github.com/scaleapi/ai4sci-benchmark-public",
+      "identifier": "urn:uuid:a5b124e5-527c-5534-908e-b5fc91106879"
+    },
+    "route/spatial": {
+      "sha256": "fa7b67dca5286aad0a9a511c34b27c01f4fb83a78eb1c1b5eae69dbc554ee140",
+      "source": "https://github.com/latchbio/spatialbench",
+      "identifier": "urn:uuid:408a4a76-d3ac-5c70-b77f-16cca8a7b619"
+    },
+    "route/spatial-long": {
+      "sha256": "546e4274ea6e3340771b021aed711202047e6b67082b352ffae476e9ef7d6679",
+      "source": "https://github.com/latchbio/spatialbench-long",
+      "identifier": "urn:uuid:01ca9021-f2b5-5937-be36-78d056e8d453"
+    },
+    "route/epibench": {
+      "sha256": "7dfc95600412af82f389c4ded994b7b0e165331379b9507960efb23327e68ea8",
+      "source": "https://github.com/latchbio/epibench",
+      "identifier": "urn:uuid:036e67b3-1587-5bc2-b29a-a012bee14976"
+    },
+    "route/variantbench": {
+      "sha256": "c03dbfdfeb3a66b4e3ae19ba2c182dab93a18e7075204b55252d3c75091d909b",
+      "source": "https://github.com/latchbio/variantbench",
+      "identifier": "urn:uuid:20b7ca89-3f01-5a9c-b233-9363500118ac"
+    },
+    "route/proteomics": {
+      "sha256": "97a7db43d618091068cb7d74293a01c4d311d5b469ac3698ac63828b4acfa89b",
+      "source": "https://github.com/latchbio/proteomicsbench-bottom-up",
+      "identifier": "urn:uuid:d26eb770-d6be-58d2-aff7-69d68c82e245"
+    },
+    "route/metagenomics": {
+      "sha256": "0aecf0432f5352a83da987660c856c0230756b75a00944619b91620ab5821202",
+      "source": "https://github.com/latchbio/metagenomicsbench",
+      "identifier": "urn:uuid:c1a789a8-c38f-5901-b523-947d889679a3"
+    },
+    "route/ivmicroscopy": {
+      "sha256": "cfcda1520ec071c9fe24d2caaf61551d3e8101e8acfaa55e8932248e3bebc623",
+      "source": "https://github.com/latchbio/iv-microscopy-bench",
+      "identifier": "urn:uuid:ceafe0e2-601d-53a3-baab-5a6dbe777663"
+    },
+    "route/bioxpro": {
+      "sha256": "ee1ef82fb4cd1120118ad570298fa4a32773d4ae43d9ea469977f906b27e3268",
+      "source": "https://github.com/mbzuai-ai4bio/BioXArena-Pro",
+      "identifier": "urn:uuid:b9c28ea1-1f36-5d84-968e-daba6f82a57d"
+    },
+    "route/screen": {
+      "sha256": "934a79338f672687359af6c13cb7016f05d84ec9a0c2c2b6caa4c3e565cc4e95",
+      "source": "https://gamowlabs.com/screenbench-agents-miss-hidden-errors",
+      "identifier": "urn:uuid:3ea66307-6503-5e23-9ce7-1c03edbb9c9f"
+    },
+    "route/oncology": {
+      "sha256": "818fd78470d69660117e370f65e3c41b7c1ccb31a3a1609d525a7095dbad5541",
+      "source": "https://github.com/latchbio/oncologybench",
+      "identifier": "urn:uuid:a82c6deb-3332-59b0-8d13-6538c127cf12"
+    },
+    "board/biology": {
+      "sha256": "1fa25db9f80e23e92adb5efef3a78138710ac26ffd1fa5a17f019361a83ffd9e",
+      "source": "https://benchmarks.bio/",
+      "identifier": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3"
+    },
+    "board/investigation": {
+      "sha256": "dd7cb3cd78d238c98371af1850d8c4d3d77e5fa0bd08f565bf613dd2dc05f912",
+      "source": "https://www.vals.ai/benchmarks/biomysterybench",
+      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438"
+    },
+    "board/imaging": {
+      "sha256": "a92167859a941b2ebc3410f1f6e86c75714193515d0bdd8fd8b7743c6832c822",
+      "source": "https://celltrackingchallenge.net/latest-ctb-results/",
+      "identifier": "urn:uuid:cb162d71-5162-5431-96f6-f66896446f82"
+    },
+    "board/single-cell": {
+      "sha256": "197074ea9a7c1928ad4c805ba71e9b2fcee631b391b4a316638f9ecc83fed3fe",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/",
+      "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28"
+    },
+    "board/long": {
+      "sha256": "22de34b7d35b234295d8aad9e95a595951445ef9ecb39d02bd839cff2a753997",
+      "source": "https://benchmarks.bio/scbench-long",
+      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b"
+    },
+    "board/science": {
+      "sha256": "83b43861761379f47bf34d22bffd74b6c1d1e48ff4a728ff7a37a31bc3eb387e",
+      "source": "https://www.vals.ai/benchmarks/science_index",
+      "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a"
+    },
+    "pair/cell-lines": {
+      "sha256": "3d778d7839a744ebabf23ca63c2c3753129e462169127b4c6752a87a54763102",
+      "source": "data/catalog.json",
+      "identifier": null
+    },
+    "pair/rare-cells": {
+      "sha256": "fcfd7d47a1eed4c4f2c7e4c025c255a5251e348d4157de505c248f220c13805c",
+      "source": "data/catalog.json",
+      "identifier": null
+    },
+    "pair/enzyme": {
+      "sha256": "061b75b7d0b3516262bbb50f8a370d0c090ab8d8f5d5ea60353b1de368ab33e1",
+      "source": "data/catalog.json",
+      "identifier": null
+    },
+    "pair/agent": {
+      "sha256": "c0ae352736d97d9725cb5de11744f8a04844ec9f50c6189896cd914e6a590aa8",
+      "source": "data/catalog.json",
+      "identifier": null
+    },
+    "pair/compounds": {
+      "sha256": "1b7d93b23b8d9949c940381051ffeeafc1ff9255a8ba5f2f7d315331207d73d2",
+      "source": "data/catalog.json",
+      "identifier": null
+    },
+    "pair/mixtures": {
+      "sha256": "9f3590720050204a244606ef342ba8d1385fbe324c81bb5a9035ed90fc4a9aa2",
+      "source": "data/catalog.json",
+      "identifier": null
+    },
+    "project/virtual-cell": {
+      "sha256": "7b65cd6fe8ec6bcf4e275999515ac508e3ddfd000083d8354cfc33b5d46326e8",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/proteingym": {
+      "sha256": "ad344cbf37d2f875053ecc06069377955130f74166101094a94b225bb9f6db11",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/cellbench": {
+      "sha256": "b030292ede13bb64809e69f5baa5bd4d5a1d9ee9c5604ae3488e3c4e37ecd0e9",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/scib": {
+      "sha256": "fdeac3dba27fbe2ce67de10accb6028789a1910744ad8d872540d5cf6c75c9d8",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/scbench-long": {
+      "sha256": "a0eefae4a93f4f842e0e598cf96590c94bdcdc9c3faa23f9c2ff29e46a82ceef",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/openadmet-expansionrx": {
+      "sha256": "8f392a3e87f3142fbb25999d87894e13abfbfef3a3b9d9be9836d5857f435428",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/open-problems": {
+      "sha256": "2c61109d9e21755d2c85534f845026d273b3d4661a448976c445a90e5dcd9bfe",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/liu-single-cell": {
+      "sha256": "6e60e0ced69f80791846b00db0e4627dbd6e80c5ca53266ee615d84e0f698194",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/seqc": {
+      "sha256": "8220f031e99566da37427523352f38ec49dd6689906691d051e63223b8e4fb4c",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/pye": {
+      "sha256": "56fa2200159098bb70184b472200feb9320f81a72b1545ae6f12d3031e851a99",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/quartet": {
+      "sha256": "1f453c927731380778b04e813ee703bafc0c988bbb053ec4fd35d10caa2eb281",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/giab": {
+      "sha256": "111dd06b88a01c799094e543ba2cd6c17ae6d70fbaf24786f225a722f9d1c958",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/cami-ii": {
+      "sha256": "71725aa716d4bfe1ab8b8e709ebb90e65ef4da302eda5fe52600c79e3def06f7",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/cell-tracking": {
+      "sha256": "e5df3bf96dfc2be6b3459dad3df678982b34911c646448f538f1a7949aca9a44",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/geneb": {
+      "sha256": "296edc9a0bf867756bbe20f2e4d67e66d3fd4233b8c5379edce4dd2e578e812f",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/casp16": {
+      "sha256": "b9617712d65b24c6726b7c07b901602c76b8059f80412a05a4bf2fe69ebbdc10",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/cafa4": {
+      "sha256": "af1e5c47aaae9a5eb0bd1d8d35cabeabecc7ea856442aabc3005ad34c3d49fca",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/iwildcam": {
+      "sha256": "1f32f397b89a543e558947cdb04bbe2dd44930f4d6538d10b5824df7c2f7c298",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/tdc-admet": {
+      "sha256": "82e218d683cb5594ca03d15b04fdb688edee700272abc09197f614f87c5e1832",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/cache-1": {
+      "sha256": "3eb0996c6f9b46fea936dc24f626c3f9387d3d308c1f03f7af8a6a58e4b8c5b4",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/lab-bench": {
+      "sha256": "d6c22e8b9865fe247842ded7b01ba4708c377367e2df975dd79f93d8e51274d3",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/biobasicsbench": {
+      "sha256": "ee3a9524d060ecdd3db94ac79ed2dc5745e53bf736c38b9dafabd63771e9013c",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/lifescibench": {
+      "sha256": "95fdba037378e0d73d9dc2c425b8e38528d490099758d646ccbe475bd02110a4",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/bixbench": {
+      "sha256": "3442c46d85fe0a1c1f39d62b3d67f42648bf6ca2106eb530019507add61c36f8",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/biomnibench-da": {
+      "sha256": "33fec839b986657d6b4c458a3279d8122559a83a2ad69196e3d583d6ebbabcaf",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/bioresearchbench": {
+      "sha256": "cb470e0252e0a81858e1c00e5ea33509f94717bbf43b02a3c8bba8fbc16f9f2f",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/omics-michigan": {
+      "sha256": "8decd6eef4561104ea5d212e55db140b5dca3fc6fdfc6e13809ee6ff0c6a83c4",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/omicverse": {
+      "sha256": "2fae4b8107c2387639e78ac682e9c8e6d41217213f8cc6e67ec85f33735cd2f3",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/omics-latch": {
+      "sha256": "9294ee272f8266fb83e8ce274a2ab8b0163f27a80905887e8c6c4e4a3e7d4fe0",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/omics-seed": {
+      "sha256": "c91441261accb7d9914086a85030332fe9a63441a2f7f0092d3d1671792d5e4c",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/mystery": {
+      "sha256": "721b92469c3d409d62a02562c763ecd1c01cbcefe2552dff9074a421038fcffd",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/scbench": {
+      "sha256": "bbe977b65e68357e1e87a01ec3f3f0ec05c74099b4899dab7f4e78182aa2ac1a",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/bix3": {
+      "sha256": "fd97313d2993c8f78eeecb29198acc7e134be801c1bc7a80054e2a677200b2d7",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/bioxarena": {
+      "sha256": "8964426fa6ac8e5974468ceb133a03b947da1121c01187db9d62d3d61c2a5a5b",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/bioxpro": {
+      "sha256": "e4e2fa74f597d83dbf2832db3ac49c4bec5a81e6b362c0e8d1fadaa7ee30feae",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/gpqa": {
+      "sha256": "915f7953bbcef5f8af0459b9682e1c59d6d8f245fc44f495d0d9cdb76ab73b67",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/labbench2": {
+      "sha256": "50f0edbbf45a7976ed19e45694a4eda856260e91ee3a4922ef8a6573348fcdf6",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/tbs": {
+      "sha256": "b97d270e8463bb814582f21b743218e4c7a6dc3bf283a8fd0beb9b7bf0791683",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/ai4sci": {
+      "sha256": "c9f2bac7c2184f6b55983e4b49574fc2e477d42e3f6c0faa15e460e58a1d2a14",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/cameo": {
+      "sha256": "68b5615545deb3a01a412d976eac86588becbcc0ba41bdde52338689f8a19227",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/muta": {
+      "sha256": "65180cd770eb92b9234b6568056ae88be29994442d7ee104ed009aca92e82dcd",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/vials": {
+      "sha256": "e092252422ad451338450e83f691f582bbf61b38ae6997b2867d352181d66de5",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/spatial": {
+      "sha256": "2db9f971815bb3bff860a57791b16c846ec431727fe43a58a155348cd4aaa5ba",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/spatial-long": {
+      "sha256": "7a855416691c58d04e4e7e23fa57a461475899f9efaa4fe9a181ddb87ca8b3f7",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/epibench": {
+      "sha256": "1cbe44c0b73c5dc9f73d8dd3b42eb1a8be5480a51462ae787b1fe020c15d3e39",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/variantbench": {
+      "sha256": "e868b4a4cd89d6de2b4bfdc3b8c64c4bf17f55b02492442cae25f972d0e0b189",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/proteomics": {
+      "sha256": "d3993b487e59c7b8616c279d77a2a4114c03dd46f5af74009b568e13c474ca28",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/metagenomics": {
+      "sha256": "3ac9e9ffb14becd9f93b20d767794872a407281d87c0a0ea309c1cd8d1b99bd0",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/ivmicroscopy": {
+      "sha256": "e9300122d9ec65676ca66ffba3ebb00499e895359f7bf62561f15f366ad44b61",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/screen": {
+      "sha256": "51a78aa21883e72409a16ed19713afa137ae8aa668d8ac3f511c1bb3f450c326",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/oncology": {
+      "sha256": "770527eaa7f0170b8390def11a1575c232e262609adf6f39ca2bd594996640a9",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/latch-capabilities": {
+      "sha256": "e13e3a6195681f660f44600707d832bb8e57b701e084f454dd34503a84cb631f",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "project/vals-science": {
+      "sha256": "ac960b966de000dc3767958d41d6d02897b9aa1270f63231e9e2403e15ef4b6c",
+      "source": "data/projects.json",
+      "identifier": null
+    },
+    "page/about": {
+      "sha256": "7c6b64efaa0e5419d3c0775f80e0742886dfa49f6ce97fc2f4000cc9d5205ab4",
+      "source": "templates/about.html",
+      "identifier": null
+    },
+    "page/base": {
+      "sha256": "8da921f7e8f366c3b4517128ba13e9374c9942c2ebcf895ed971d9f0c61d57c5",
+      "source": "templates/base.html",
+      "identifier": null
+    },
+    "page/basics": {
+      "sha256": "ac73782ed76fd75bf13757c2acee1c8866e239c7640874c62dabec05bdb9d63d",
+      "source": "templates/basics.html",
+      "identifier": null
+    },
+    "page/compare": {
+      "sha256": "eaf1aaccb2b0b60c18afe896e609c228854b91304f16fcf3cdf19bcd73fc2449",
+      "source": "templates/compare.html",
+      "identifier": null
+    },
+    "page/entry": {
+      "sha256": "6d4b6cc04e7873781fb2b6af2929f5a050e4166f285ba9208d1034692e532f91",
+      "source": "templates/entry.html",
+      "identifier": null
+    },
+    "page/front": {
+      "sha256": "90162ddd50c2f8a9e77c21c65640e530c20f5d745bf03606e4e596788b4e3749",
+      "source": "templates/front.html",
+      "identifier": null
+    },
+    "page/index": {
+      "sha256": "83d5a84674e3e0ea5ff56d628ec1f3063fe8a798f52b30dfc9b69cf83b343ed6",
+      "source": "templates/index.html",
+      "identifier": null
+    },
+    "page/questions": {
+      "sha256": "a272147bdc695971c2096bf36bac4bf77c2aac786538e4039fc925984f730d4f",
+      "source": "templates/questions.html",
+      "identifier": null
+    },
+    "page/rare": {
+      "sha256": "9b6f3be241e1ca5306f23d601f2e38db2569fc615ca7d0e12050cc00460d5c30",
+      "source": "templates/rare.html",
+      "identifier": null
+    },
+    "page/reading": {
+      "sha256": "7c216ec1dd83f7376150f3de41a583c0d7f59c8618b9f5ab4bae8ee05d27862a",
+      "source": "templates/reading.html",
+      "identifier": null
+    },
+    "page/results": {
+      "sha256": "c363e6dc48f0cb4250bb4992dfa3bce845505748af31f5a9d6ea951ed82f8565",
+      "source": "templates/results.html",
+      "identifier": null
+    },
+    "page/test": {
+      "sha256": "ce94a5f5a3f237ab9fc482fb9b0858b87b1feedc2005f397e1423ebddb24d58d",
+      "source": "templates/test.html",
+      "identifier": null
+    },
+    "page/walkthrough": {
+      "sha256": "7227509d9ad5fd5813d010262addc4214db74dff91aafeca837e43b7fd8e8880",
+      "source": "templates/walkthrough.html",
+      "identifier": null
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<section id="rare" class="rare">
+<div class="eyebrow">One minute &nbsp; / &nbsp; Invented example</div>
+<h2>99% accurate. Did it find any rare cells?</h2>
+<p>There are 990 common cells and 10 rare ones. Two methods each label 990 cells correctly. You want to study the rare cells. Would you be equally happy with either method?</p>
+<fieldset>
+<legend>Choose a method to see its mistakes</legend>
+<div class="switch">
+<input id="rare-a" type="radio" name="rare" checked><label for="rare-a">Method A · 99%</label>
+<input id="rare-b" type="radio" name="rare"><label for="rare-b">Method B · 99%</label>
+{% for found in [0,10] %}
+<div class="demo rare-{{loop.index}}">
+<div class="rare-dots" aria-hidden="true">{% for i in range(10) %}<i>{{'✓' if found else '×'}}</i>{% endfor %}</div>
+<strong>{{found}} of 10 rare cells found</strong>
+<p>{% if found %}Method B finds all ten. It also labels ten common cells as rare. Half of the twenty cells on your shortlist belong there.{% else %}Method A calls every cell common. Every rare cell disappears from your shortlist.{% endif %}</p>
+</div>{% endfor %}
+</div></fieldset>
+<p>Now you can name the difference. <b>Recall</b> asks what fraction of the real rare cells you found. It jumps from 0% to 100%. <b>Precision</b> asks what fraction of the cells you called rare really were rare. For B it’s 50%. A made no rare calls, so its precision for that class is undefined.</p>
+<div class="bridges"><a href="results.html#single-cell">See a real annotation comparison →</a><a href="test.html#open-problems">Test my annotation method →</a></div>
+</section>

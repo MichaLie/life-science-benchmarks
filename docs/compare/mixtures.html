@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>If the samples are in order, is the size of the change right? · Life Science Benchmarks</title>
+<meta name="description" content="Both studies use mixtures, but the first asks about positions along a trajectory and the second about RNA abundance. Knowing that one sample comes before another leaves the distance between them open.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/compare/mixtures.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:02cc3b1d-ed33-5142-b72a-cb947cca2b60", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, {"@id": "http://edamontology.org/topic_3391", "@type": "DefinedTerm", "name": "Omics"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "Both studies use mixtures, but the first asks about positions along a trajectory and the second about RNA abundance. Knowing that one sample comes before another leaves the distance between them open.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:02cc3b1d-ed33-5142-b72a-cb947cca2b60", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064"}, {"@id": "urn:uuid:04626da8-510e-4ef3-b0f1-030bb677c724"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Discussion", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "If the samples are in order, is the size of the change right?", "teaches": "Both studies use mixtures, but the first asks about positions along a trajectory and the second about RNA abundance. Knowing that one sample comes before another leaves the distance between them open.", "timeRequired": "PT5M", "url": "https://michalie.github.io/life-science-benchmarks/compare/mixtures.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../questions.html">← All questions</a><button type="button" class="text-btn with-js" id="print">Print this discussion</button></div>
+<article class="sheet comparison">
+<div class="eyebrow">RNA measurements &nbsp; / &nbsp; Paired reading</div>
+<h1>If the samples are in order, is the size of the change right?</h1>
+<p class="duration">Allow 5 minutes · Discuss in pairs</p>
+<p class="intro">A series of mixtures gives you an answer key. The question is how much of that key the analysis recovered.</p>
+<div class="duo">
+<section>
+<div class="eyebrow">CellBench · 2019</div>
+<h2>Recovering a sequence</h2>
+<p>SLICER placed samples on the right paths while struggling with their order. Monocle2 recovered the order well but crowded samples near the ends of an evenly spaced series.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/cellbench.html">Read CellBench →</a>
+<a href="../benchmarks/cellbench.html#evidence" aria-label="Check the evidence for CellBench Mixture controls">Check the evidence</a>
+<div class="small"><a href="https://doi.org/10.1038/s41592-019-0425-8" class="original" aria-label="Original source for CellBench Mixture controls">Original source ↗</a> <span class="location">Figure 4a–c</span></div>
+</div></section>
+<section>
+<div class="eyebrow">SEQC · 2014</div>
+<h2>Recovering the amount</h2>
+<p>In the RNA-seq comparison, workflows could put mixtures in the correct order while missing the size of the change. Filtering also changed which genes counted.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/seqc.html">Read SEQC →</a>
+<a href="../benchmarks/seqc.html#evidence" aria-label="Check the evidence for SEQC RNA-seq study">Check the evidence</a>
+<div class="small"><a href="https://doi.org/10.1038/nbt.2957" class="original" aria-label="Original source for SEQC RNA-seq study">Original source ↗</a> <span class="location">Figures 3–5</span></div>
+</div></section>
+</div>
+<div class="join"><h2>Putting the two together</h2><p>Both studies use mixtures, but the first asks about positions along a trajectory and the second about RNA abundance. Knowing that one sample comes before another leaves the distance between them open.</p></div>
+<div class="trust"><h2>For discussion</h2><p>Which conclusion in your study would change if every sample stayed in order but the gaps were wrong?</p></div>
+<details class="facilitator"><summary>Facilitator note · what to listen for</summary><p>Ask someone to put 1, 2, 3 beside 1, 2, 10. The order is identical. The distances differ. In the two studies the distances refer to different quantities.</p></details>
+<div class="paper-response" aria-hidden="true"><p>One claim I can defend</p><p>What I would still need to see</p></div>
+<p class="print-credit">Michaela Liegertová · Life Science Benchmarks · Community preview v0.6.0 · 12 Dec 2026 · CC BY 4.0 · Scientific review pending</p>
+</article>
+<div class="next"><a href="../questions.html">Choose another question →</a><a href="../reading.html">How to read a score →</a></div>
+</main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

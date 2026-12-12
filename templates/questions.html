@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<article class="paths">
+<div class="eyebrow">Paired readings</div>
+<h1>What are you trying to decide?</h1>
+<p class="intro">Pick a question from the lab. Each five-minute discussion pairs two comparisons and ends with a note for the facilitator.</p>
+<ol class="path-list">
+{% for pair in c.comparisons %}
+<li><a href="compare/{{pair.slug}}.html">
+<span class="eyebrow">{{pair.topic}}</span>
+<h2>{{pair.title}}</h2>
+<span class="path-names">{% for side in pair.sides %}{% set item=by[side.record] %}{{item.name}}{% if item.name=='Virtual Cell Challenge' %} {{item.edition}}{% endif %}{% if not loop.last %} <span aria-hidden="true">·</span> {% endif %}{% endfor %}</span>
+<span aria-hidden="true" class="arrow">→</span>
+</a></li>
+{% endfor %}
+</ol>
+<div class="next"><a href="index.html#catalogue">Explore all {{projects|length}} entries →</a><a href="about.html#resources">Look beyond this catalogue →</a></div>
+</article>{% endblock %}

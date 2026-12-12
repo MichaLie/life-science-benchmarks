@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uuid:1e95fa1e-393a-4b2a-8be3-4f18363a218e",
+  "title": "Life Science Benchmarks catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^urn:uuid:[a-f0-9-]{36}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "modified": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "steward": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      },
+      "minItems": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Licence for the original writing and metadata. Third-party resources retain their own terms."
+    },
+    "rights": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Current rights statement for this edition."
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/comparison"
+      },
+      "description": "Paired readings linked to two records and their primary evidence."
+    }
+  },
+  "required": [
+    "title",
+    "identifier",
+    "version",
+    "modified",
+    "status",
+    "steward",
+    "records",
+    "rights",
+    "license",
+    "comparisons"
+  ],
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^urn:uuid:[a-f0-9-]{36}$",
+          "description": "Stable URN for this editorial record, distinct from a paper DOI."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Permanent page key. Preserve during title changes."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Benchmark family or identifying study name."
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific round, version or assessment covered."
+        },
+        "report_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1900,
+          "description": "Public year of the cited report or null for a changing page."
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "Study",
+            "Proceedings",
+            "Preprint",
+            "Report",
+            "Living resource"
+          ],
+          "description": "Form of the main evidence, independent of uptake."
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Biological navigation category."
+        },
+        "edam": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uri": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri",
+              "pattern": "^http://edamontology.org/topic_[0-9]{4}$"
+            }
+          },
+          "required": [
+            "label",
+            "uri"
+          ],
+          "description": "Related EDAM topic and its controlled identifier."
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "Measurement",
+            "Pipeline",
+            "Prediction",
+            "Agent evaluation"
+          ],
+          "description": "Part of the research process evaluated."
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Research decision or interpretive question."
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "description": "Aliases, concepts, metrics and common search terms."
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the sources establish about uptake."
+        },
+        "finding": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Evidence-backed result for this edition."
+        },
+        "limit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where that interpretation stops."
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A question to ask before using the score."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1,
+          "description": "First source is primary. Each entry has a role, URL and evidence location."
+        },
+        "reviewed": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date",
+          "description": "Date of the latest editorial check, separate from domain sign-off."
+        },
+        "review": {
+          "type": "string",
+          "enum": [
+            "Editorial draft",
+            "Domain reviewed"
+          ],
+          "description": "Scientific review state."
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "date",
+              "note"
+            ]
+          },
+          "minItems": 1,
+          "description": "Oldest to newest dated editorial notes."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "Guide",
+            "Brief"
+          ],
+          "description": "Brief or extended guide."
+        },
+        "guide": {
+          "$ref": "#/$defs/guide",
+          "description": "Extended article including table and optional interactive comparison."
+        },
+        "uptake": {
+          "type": "string",
+          "enum": [
+            "Multiple reuse studies",
+            "Reuse documented",
+            "Uptake unassessed"
+          ],
+          "description": "Count category for cited downstream applications, including preprints. It does not assess consensus."
+        },
+        "design": {
+          "type": "string",
+          "enum": [
+            "Benchmark study",
+            "Recurring challenge",
+            "Multi-site study",
+            "Community comparison",
+            "Reference consortium",
+            "Living platform",
+            "Comparative study"
+          ],
+          "description": "Form of the comparison, separate from uptake."
+        },
+        "event": {
+          "type": "string",
+          "enum": [
+            "Benchmark introduction",
+            "Challenge edition",
+            "Assessment",
+            "Live page"
+          ],
+          "description": "What the selected source reports, independent of the year of this catalogue."
+        },
+        "design_note": {
+          "type": "string",
+          "description": "Specific context for the comparison or platform, if applicable."
+        },
+        "reference_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1900,
+          "description": "Year of the companion paper for a live resource, otherwise null."
+        }
+      },
+      "required": [
+        "identifier",
+        "slug",
+        "name",
+        "edition",
+        "report_year",
+        "source_type",
+        "domain",
+        "edam",
+        "stage",
+        "question",
+        "keywords",
+        "basis",
+        "finding",
+        "limit",
+        "check",
+        "sources",
+        "reviewed",
+        "review",
+        "changes",
+        "format",
+        "design",
+        "design_note",
+        "uptake",
+        "event",
+        "reference_year"
+      ],
+      "if": {
+        "properties": {
+          "format": {
+            "const": "Guide"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "guide"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "guide"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Primary comparison",
+            "Context",
+            "Scoring methods",
+            "Reuse example",
+            "Correction",
+            "Resource development"
+          ]
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900,
+          "description": "Year of the linked application or development report."
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What was used or extended."
+        },
+        "author_overlap": {
+          "enum": [
+            "Shared authors",
+            "Unassessed"
+          ],
+          "description": "Documented overlap with the original benchmark paper. An unassessed link makes no claim of independence."
+        }
+      },
+      "required": [
+        "title",
+        "url",
+        "locator",
+        "role"
+      ],
+      "if": {
+        "properties": {
+          "role": {
+            "enum": [
+              "Reuse example",
+              "Resource development"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "year",
+          "component",
+          "author_overlap"
+        ]
+      }
+    },
+    "guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lead": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "table": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 2
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 2
+              },
+              "minItems": 1
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "columns",
+            "rows",
+            "caption"
+          ]
+        },
+        "interpretation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "aside": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "intro": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 0
+            },
+            "closing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "demo": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "label",
+                  "explanation"
+                ]
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "tag",
+            "title",
+            "intro",
+            "items",
+            "closing"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "title",
+        "lead",
+        "context",
+        "table",
+        "interpretation",
+        "aside",
+        "notes"
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Permanent page key. Preserve during title changes."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hook": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sides": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "record": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Slug of the entry supplying the primary source."
+              },
+              "heading": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "where": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Section, table or figure in the primary source."
+              }
+            },
+            "required": [
+              "record",
+              "heading",
+              "note",
+              "where"
+            ]
+          }
+        },
+        "bridge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facilitator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Teaching note with a distinction to listen for during discussion."
+        }
+      },
+      "required": [
+        "slug",
+        "topic",
+        "title",
+        "hook",
+        "sides",
+        "bridge",
+        "ask",
+        "facilitator"
+      ]
+    }
+  }
+}

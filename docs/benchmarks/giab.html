@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genome in a Bottle · GA4GH comparison · Life Science Benchmarks</title>
+<meta name="description" content="What counts as a matching variant call? Two precisionFDA submissions swapped places on false-positive indels when the comparison relaxed the genotype matching rule.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/benchmarks/giab.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5", "@type": "Article", "about": {"@id": "http://edamontology.org/topic_0622", "@type": "DefinedTerm", "name": "Genomics"}, "citation": [{"@id": "https://doi.org/10.1038/s41587-019-0054-x", "@type": "CreativeWork", "description": "Primary comparison \u00b7 Results, Lessons from PrecisionFDA Challenges. Fig. 4, Table 1, Methods, Benchmarking metrics report, Box 1.", "name": "Best practices for benchmarking germline small-variant calls in human genomes"}, {"@id": "https://doi.org/10.1038/s41587-019-0108-0", "@type": "CreativeWork", "description": "Correction \u00b7 Correction text, 21 March 2019.", "name": "Author Correction: Best practices for benchmarking germline small-variant calls in human genomes"}, {"@id": "https://doi.org/10.1016/j.xgen.2022.100128", "@type": "CreativeWork", "description": "Context \u00b7 Manuscript pp. 8\u201310, New benchmark regions are enriched for false negatives. Fig. 1, Fig. 5 and Tables 1\u20132.", "name": "Benchmarking challenging small variants with linked and long reads"}, {"@id": "https://www.nist.gov/programs-projects/genome-bottle", "@type": "CreativeWork", "description": "Context \u00b7 New benchmarks for difficult variants and regions. Publications by GIAB.", "name": "Genome in a Bottle"}, {"@id": "https://doi.org/10.1186/s12864-022-08365-3", "@type": "CreativeWork", "description": "Reuse example \u00b7 Figs. 1c, 4 and 5, Tables 3 and 4, Discussion pp. 13\u201314 and Methods pp. 14\u201316.", "name": "GIAB coding sequence benchmark"}, {"@id": "https://doi.org/10.1038/s41467-024-53260-y", "@type": "CreativeWork", "description": "Resource development \u00b7 Tables 1\u20132, pp. 4\u20137 Fig. 4A\u2013D, pp. 7\u20139 Fig. 5f, Methods pp. 10\u201311.", "name": "GIAB stratifications / 2024"}], "creativeWorkStatus": "Editorial draft", "dateModified": "2026-12-12", "description": "Two precisionFDA submissions swapped places on false-positive indels when the comparison relaxed the genotype matching rule. A local match can still have the wrong genotype. The reference leaves calls outside evaluated regions unresolved. The linked correction concerns Table 4.", "headline": "What counts as a matching variant call?", "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "http://www.w3.org/ns/prov#wasDerivedFrom": [{"@id": "https://doi.org/10.1038/s41587-019-0054-x"}, {"@id": "https://doi.org/10.1038/s41587-019-0108-0"}, {"@id": "https://doi.org/10.1016/j.xgen.2022.100128"}, {"@id": "https://www.nist.gov/programs-projects/genome-bottle"}, {"@id": "https://doi.org/10.1186/s12864-022-08365-3"}, {"@id": "https://doi.org/10.1038/s41467-024-53260-y"}], "identifier": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5", "inLanguage": "en", "isPartOf": {"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, "keywords": ["GIAB", "NIST", "reference genome", "variant calling", "genotype", "precisionFDA", "indels", "GA4GH", "genotype matching", "false positive", "false negative", "regions"], "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "Genome in a Bottle \u00b7 GA4GH comparison", "url": "https://michalie.github.io/life-science-benchmarks/benchmarks/giab.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>Genomics &nbsp; / &nbsp; Pipeline</span></div>
+<article class="sheet short">
+<div class="byline"><strong>Genome in a Bottle</strong><span>GA4GH comparison</span><span>Study · 2019</span><span>Brief</span></div>
+<h1>What counts as a matching variant call?</h1>
+<div class="layout">
+<div class="prose"><h2>What the comparison showed</h2><p>Two precisionFDA submissions swapped places on false-positive indels when the comparison relaxed the genotype matching rule.</p>
+<h2>Where the evidence stops</h2><p>A local match can still have the wrong genotype. The reference leaves calls outside evaluated regions unresolved. The linked correction concerns Table 4.</p>
+<div class="trust"><h2>Before trusting a score</h2><p>Which reference version, genomic regions and genotype matching rules did the comparison use?</p></div></div>
+<aside><div class="eyebrow">Community use</div><h2>Reuse documented</h2><p><b>Reference consortium.</b> NIST coordinates the reference consortium. The linked comparison describes precisionFDA submissions and GA4GH practice.</p><p>A coding-region study used GIAB reference data. The 2024 paper extends the GIAB resource itself. We list that paper separately so the development of a resource cannot inflate our count of later applications.</p><a class="small" href="../about.html#use">What these labels mean ↗</a></aside>
+</div>
+<details id="evidence" open><summary>Check the evidence <span class="summary-count">6 sources</span></summary>
+<div class="notes"><div><p><b>Assessment</b></p><p>Genome in a Bottle · GA4GH comparison. The linked material can change. Check the cited edition before reusing a result.</p></div>
+<ol><li><a href="https://doi.org/10.1038/s41587-019-0054-x">Best practices for benchmarking germline small-variant calls in human genomes</a><small>Primary comparison</small><small>Results, Lessons from PrecisionFDA Challenges. Fig. 4, Table 1, Methods, Benchmarking metrics report, Box 1.</small></li><li><a href="https://doi.org/10.1038/s41587-019-0108-0">Author Correction: Best practices for benchmarking germline small-variant calls in human genomes</a><small>Correction</small><small>Correction text, 21 March 2019.</small></li><li><a href="https://doi.org/10.1016/j.xgen.2022.100128">Benchmarking challenging small variants with linked and long reads</a><small>Context</small><small>Manuscript pp. 8–10, New benchmark regions are enriched for false negatives. Fig. 1, Fig. 5 and Tables 1–2.</small></li><li><a href="https://www.nist.gov/programs-projects/genome-bottle">Genome in a Bottle</a><small>Context</small><small>New benchmarks for difficult variants and regions. Publications by GIAB.</small></li><li><a href="https://doi.org/10.1186/s12864-022-08365-3">GIAB coding sequence benchmark</a><small>Reuse example · 2022 · Reference data</small><small>Figs. 1c, 4 and 5, Tables 3 and 4, Discussion pp. 13–14 and Methods pp. 14–16.</small></li><li><a href="https://doi.org/10.1038/s41467-024-53260-y">GIAB stratifications / 2024</a><small>Resource development · 2024 · Resource development · Shares authors with the original paper</small><small>Tables 1–2, pp. 4–7 Fig. 4A–D, pp. 7–9 Fig. 5f, Methods pp. 10–11.</small></li></ol></div>
+</details>
+<details id="cite"><summary>Record, citation &amp; changes</summary>
+<p>Michaela Liegertová. Genome in a Bottle (GA4GH comparison). <em>Life Science Benchmarks</em>, v0.6.0. Community preview. 12 Dec 2026. Original text · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Record ID <code>urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5</code> · <a href="http://edamontology.org/topic_0622">Genomics (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
+<p>12 Dec 2026 · v0.2.0 · Separated development of the GIAB resource from one later application. The reuse count changed from two to one.</p><p>12 Dec 2026 · First local edition. Scientific sign-off pending.</p></details>
+<div class="review">Editorial check 12 Dec 2026 · Editorial draft</div>
+</article>
+<div class="next"><span>Read next</span><a href="geneb.html">GENEB →</a></div></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

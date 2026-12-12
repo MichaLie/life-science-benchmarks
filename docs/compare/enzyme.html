@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a convincing fold tell me which variants will work? · Life Science Benchmarks</title>
+<meta name="description" content="Even a correct overall fold can leave local geometry uncertain. To judge a ranking for catalytic activity, look for measured activity and check which residue positions the model had already seen. These studies tested different predictions.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/compare/enzyme.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:311755f9-e183-5a46-8b01-b604c340c01d", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_0078", "@type": "DefinedTerm", "name": "Proteins"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "Even a correct overall fold can leave local geometry uncertain. To judge a ranking for catalytic activity, look for measured activity and check which residue positions the model had already seen. These studies tested different predictions.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:311755f9-e183-5a46-8b01-b604c340c01d", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:575a0a6a-be47-4a32-a63f-02234ada4a09"}, {"@id": "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Discussion", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "Does a convincing fold tell me which variants will work?", "teaches": "Even a correct overall fold can leave local geometry uncertain. To judge a ranking for catalytic activity, look for measured activity and check which residue positions the model had already seen. These studies tested different predictions.", "timeRequired": "PT5M", "url": "https://michalie.github.io/life-science-benchmarks/compare/enzyme.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../questions.html">← All questions</a><button type="button" class="text-btn with-js" id="print">Print this discussion</button></div>
+<article class="sheet comparison">
+<div class="eyebrow">Proteins &nbsp; / &nbsp; Paired reading</div>
+<h1>Does a convincing fold tell me which variants will work?</h1>
+<p class="duration">Allow 5 minutes · Discuss in pairs</p>
+<p class="intro">The structure on the slide looks plausible. The next slide ranks variants of your enzyme. Which result supports that ordering?</p>
+<div class="duo">
+<section>
+<div class="eyebrow">CASP16 · 2025</div>
+<h2>Choosing a structure</h2>
+<p>The monomer assessment compared predicted structures. Even a team that submitted a good fold could struggle to pick its best model.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/casp16.html">Read CASP16 →</a>
+<a href="../benchmarks/casp16.html#evidence" aria-label="Check the evidence for CASP16 Monomer assessment">Check the evidence</a>
+<div class="small"><a href="https://doi.org/10.1002/prot.70031" class="original" aria-label="Original source for CASP16 Monomer assessment">Original source ↗</a> <span class="location">Section 2.6 and Figure 6C–D</span></div>
+</div></section>
+<section>
+<div class="eyebrow">ProteinGym · 2023</div>
+<h2>Ranking variants</h2>
+<p>The comparison changes with the property. ProteinMPNN ranked variants better than GEMME on average for stability. GEMME came out ahead for activity in a different group of assays.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/proteingym.html">Read ProteinGym →</a>
+<a href="../benchmarks/proteingym.html#evidence" aria-label="Check the evidence for ProteinGym v1.0 · NeurIPS">Check the evidence</a>
+<div class="small"><a href="https://papers.nips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html" class="original" aria-label="Original source for ProteinGym v1.0 · NeurIPS">Original source ↗</a> <span class="location">Table A7, page 40</span></div>
+</div></section>
+</div>
+<div class="join"><h2>Putting the two together</h2><p>Even a correct overall fold can leave local geometry uncertain. To judge a ranking for catalytic activity, look for measured activity and check which residue positions the model had already seen. These studies tested different predictions.</p></div>
+<div class="trust"><h2>For discussion</h2><p>If the paper showed only a stability column, what evidence would you still need for activity?</p></div>
+<details class="facilitator"><summary>Facilitator note · what to listen for</summary><p>Listen for two checks. Was activity measured for relevant variants? Did training include other substitutions at the same positions? The stability and activity columns average different groups of assays.</p></details>
+<div class="paper-response" aria-hidden="true"><p>One claim I can defend</p><p>What I would still need to see</p></div>
+<p class="print-credit">Michaela Liegertová · Life Science Benchmarks · Community preview v0.6.0 · 12 Dec 2026 · CC BY 4.0 · Scientific review pending</p>
+</article>
+<div class="next"><a href="../questions.html">Choose another question →</a><a href="../reading.html">How to read a score →</a></div>
+</main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

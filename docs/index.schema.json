@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Life Science Benchmarks unified index",
+  "description": "Each project joins readings, access routes and snapshots in member_ids order. Access, gate, tool, label and URL arrays share route order. An empty topic list requires an explanation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "version",
+    "rights",
+    "modified",
+    "license",
+    "identifier",
+    "projects"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "rights": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modified": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "license": {
+      "$ref": "#/$defs/source"
+    },
+    "identifier": {
+      "$ref": "#/$defs/id"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^urn:uuid:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$",
+      "format": "uri"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri-reference"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "gate": {
+      "enum": [
+        "Public",
+        "Sign-in",
+        "Hosted",
+        "By request",
+        "Mixed"
+      ]
+    },
+    "tool": {
+      "enum": [
+        "Method or server",
+        "Analysis agent",
+        "ML coding agent",
+        "Model",
+        "Reference"
+      ]
+    },
+    "access": {
+      "enum": [
+        "Self-score",
+        "Submit",
+        "Subset",
+        "Examples",
+        "Request",
+        "Index"
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "slug",
+        "name",
+        "question",
+        "domain",
+        "stage",
+        "design",
+        "uptake",
+        "since",
+        "report_years",
+        "formats",
+        "edition_note",
+        "access",
+        "gates",
+        "tools",
+        "route_labels",
+        "result_kind",
+        "result_url",
+        "record",
+        "editions",
+        "tests",
+        "board",
+        "reading_urls",
+        "test_urls",
+        "edam_uris",
+        "edam_labels",
+        "edam_version",
+        "edam_note",
+        "member_ids",
+        "sources",
+        "lenses",
+        "scorable"
+      ],
+      "properties": {
+        "identifier": {
+          "$ref": "#/$defs/id"
+        },
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "enum": [
+            "Agent evaluation",
+            "Model evaluation",
+            "Measurement",
+            "Pipeline",
+            "Prediction"
+          ]
+        },
+        "design": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uptake": {
+          "enum": [
+            "Multiple reuse studies",
+            "Reuse documented",
+            "Uptake unassessed"
+          ]
+        },
+        "since": {
+          "$ref": "#/$defs/version"
+        },
+        "report_years": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1900
+          },
+          "minItems": 0
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Guide",
+              "Brief"
+            ]
+          },
+          "minItems": 0
+        },
+        "edition_note": {
+          "type": "string"
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/access"
+          },
+          "minItems": 0
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate"
+          },
+          "minItems": 0
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool"
+          },
+          "minItems": 0
+        },
+        "route_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "result_kind": {
+          "enum": [
+            "",
+            "Board",
+            "Study",
+            "Provider",
+            "Snapshot",
+            "Worked table"
+          ]
+        },
+        "result_url": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "record": {
+          "$ref": "#/$defs/url"
+        },
+        "editions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "board": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/slug"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "reading_urls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/url"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "test_urls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/url"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "edam_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^http://edamontology\\.org/topic_[0-9]{4}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "edam_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "edam_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edam_note": {
+          "type": "string"
+        },
+        "member_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "lenses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "",
+              "compare",
+              "test",
+              "guides",
+              "use",
+              "recent"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scorable": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "edam_uris": {
+                "maxItems": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "edam_note": {
+                "minLength": 20
+              },
+              "edam_labels": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "edam_note": {
+                "const": ""
+              },
+              "edam_labels": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result_kind": {
+                "const": ""
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result_url": {
+                "const": ""
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "result_url": {
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

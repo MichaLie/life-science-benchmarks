@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the rare cells go? · Life Science Benchmarks</title>
+<meta name="description" content="Look for the cells twice. Did their neighbours change when you combined the studies? If they still sit together, was there a label that could have distinguished them? These are two possible explanations to investigate in your data.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/compare/rare-cells.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:7fa539d9-28a3-5d72-a019-7d73ed9ca64b", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "Look for the cells twice. Did their neighbours change when you combined the studies? If they still sit together, was there a label that could have distinguished them? These are two possible explanations to investigate in your data.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:7fa539d9-28a3-5d72-a019-7d73ed9ca64b", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8"}, {"@id": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Discussion", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "Where did the rare cells go?", "teaches": "Look for the cells twice. Did their neighbours change when you combined the studies? If they still sit together, was there a label that could have distinguished them? These are two possible explanations to investigate in your data.", "timeRequired": "PT5M", "url": "https://michalie.github.io/life-science-benchmarks/compare/rare-cells.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../questions.html">← All questions</a><button type="button" class="text-btn with-js" id="print">Print this discussion</button></div>
+<article class="sheet comparison">
+<div class="eyebrow">Single-cell biology &nbsp; / &nbsp; Paired reading</div>
+<h1>Where did the rare cells go?</h1>
+<p class="duration">Allow 5 minutes · Discuss in pairs</p>
+<p class="intro">One lab sees a small population. Once two studies share a map and a set of labels, the population has disappeared. There are two places to look.</p>
+<div class="duo">
+<section>
+<div class="eyebrow">scIB · 2021</div>
+<h2>Check the map</h2>
+<p>The integration step changes which cells look like neighbours. In one immune atlas comparison, a highly ranked method merged distinct populations found in just one study.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/scib.html">Read scIB →</a>
+<a href="../benchmarks/scib.html#evidence" aria-label="Check the evidence for scIB Atlas integration">Check the evidence</a>
+<div class="small"><a href="https://doi.org/10.1038/s41592-021-01336-8" class="original" aria-label="Original source for scIB Atlas integration">Original source ↗</a> <span class="location">Table 1 and Figures 2–3</span></div>
+</div></section>
+<section>
+<div class="eyebrow">Open Problems · Live page</div>
+<h2>Check the labels</h2>
+<p>Open Problems tests how well labels transfer between batches annotated with matching cell types. If your rare state has no label of its own in that list, the score cannot tell you whether the method would recognise it as new.</p>
+<div class="trail">
+<a class="read-entry" href="../benchmarks/open-problems.html">Read Open Problems →</a>
+<a href="../benchmarks/open-problems.html#evidence" aria-label="Check the evidence for Open Problems Label projection">Check the evidence</a>
+<div class="small"><a href="https://www.openproblems.bio/benchmarks/label_projection/" class="original" aria-label="Original source for Open Problems Label projection">Original source ↗</a> <span class="location">Label Projection, task description and metric definitions</span></div>
+</div></section>
+</div>
+<div class="join"><h2>Putting the two together</h2><p>Look for the cells twice. Did their neighbours change when you combined the studies? If they still sit together, was there a label that could have distinguished them? These are two possible explanations to investigate in your data.</p></div>
+<div class="trust"><h2>For discussion</h2><p>Can you still pick out those cells in the original study, on the joint map and in the final labels?</p></div>
+<details class="facilitator"><summary>Facilitator note · what to listen for</summary><p>Ask whether the state was represented in the reference at all. Giving each known class equal weight can expose poor performance on rare classes. It cannot create a missing class.</p></details>
+<div class="paper-response" aria-hidden="true"><p>One claim I can defend</p><p>What I would still need to see</p></div>
+<a class="extended" href="../walkthrough.html">Follow the rare cells through four research decisions →</a><p class="print-credit">Michaela Liegertová · Life Science Benchmarks · Community preview v0.6.0 · 12 Dec 2026 · CC BY 4.0 · Scientific review pending</p>
+</article>
+<div class="next"><a href="../questions.html">Choose another question →</a><a href="../reading.html">How to read a score →</a></div>
+</main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How benchmarks work · Life Science Benchmarks</title>
+<meta name="description" content="Distinguish a benchmark from a leaderboard, recognise exposure to test questions and ask what remains hidden.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" href="index.json" type="application/json">
+<link rel="describedby" href="metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/basics.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:4fdf8eac-fd40-5ec4-bbef-b5d1bf2cacce", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, {"@id": "http://edamontology.org/topic_3383", "@type": "DefinedTerm", "name": "Bioimaging"}, {"@id": "http://edamontology.org/topic_0078", "@type": "DefinedTerm", "name": "Proteins"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "Distinguish a benchmark from a leaderboard, recognise exposure to test questions and ask what remains hidden.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:4fdf8eac-fd40-5ec4-bbef-b5d1bf2cacce", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52"}, {"@id": "urn:uuid:ffef7b43-8fcb-4228-9df9-67d253f4dcda"}, {"@id": "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Tutorial", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "How benchmarks work", "teaches": "Distinguish a benchmark from a leaderboard, recognise exposure to test questions and ask what remains hidden.", "timeRequired": "PT4M", "url": "https://michalie.github.io/life-science-benchmarks/basics.html", "version": "0.6.0"}</script><script defer src="assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="index.html#catalogue">Search index</a>
+<a href="results.html">Compare</a>
+<a href="test.html">Test a tool</a>
+<a href="reading.html">Check a claim</a>
+<a href="basics.html" aria-current="page">How it works</a>
+<a href="about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><article class="feature">
+<div class="eyebrow">How benchmarks work</div>
+<h1>Someone says their tool won. What did it win?</h1>
+<p class="duration">4 minutes · A first guide to the vocabulary</p>
+<p class="intro">You have a cell atlas from one lab and new samples from another. Could a method trained on the atlas label your new cells correctly?</p>
+<p>Give several methods the same job. Set aside the new cells’ labels, ask each method for its predictions and agree how to count mistakes. You’ve just sketched a <b>benchmark</b>.</p>
+<h2>Six words you’ll meet</h2>
+<dl class="dictionary">
+<div><dt>Reference</dt><dd>The answer you compare against. Here it’s the labels assigned by the annotators. Even careful annotators may disagree.</dd></div>
+<div><dt>Benchmark</dt><dd>The job, data, allowed information and scoring rules. <a href="test.html#open-problems">Open Problems label projection</a> is one example.</dd></div>
+<div><dt>Benchmark study</dt><dd>One comparison under stated conditions. Its authors might publish a paper and never update the table.</dd></div>
+<div><dt>Leaderboard</dt><dd>A table of runs. A new model can reach the top tomorrow even if the tasks are years old. <a href="results.html#single-cell">Check which runs finished.</a></dd></div>
+<div><dt>Challenge</dt><dd>An organised round of testing with entry rules. The <a href="test.html#cell-tracking">Cell Tracking Challenge</a> lets you practise with labels before submitting predictions.</dd></div>
+<div><dt>Index</dt><dd>A combined score. The <a href="results.html#biology">LatchBio index</a> weights several benchmarks. Check which ones counted for each model.</dd></div>
+</dl>
+<p>One project can publish a paper, run a challenge and keep a leaderboard. When someone calls it “live”, ask what changed last time. Did a new team submit, did the grader change, or did everyone face fresh cases?</p>
+<h2 id="open">Open or closed? Ask what was visible, and when.</h2>
+<p>A developer spends a month fixing every failure on three public tasks. By Friday her agent passes all three. She can tell you exactly what she fixed. Will it work on your study on Monday?</p>
+<dl class="dictionary">
+<div><dt>Public tasks and answers</dt><dd>You can audit the grading or try your own predictor on released <a href="test.html#protein-gym">ProteinGym</a> measurements. Check which data were already available during development.</dd></div>
+<div><dt>Public sample</dt><dd><a href="test.html#omics-michigan">Michigan and AfterQuery’s OmicsBench</a> releases three tasks with graders. The paper covers 97. Use the three to trace errors and recovery.</dd></div>
+<div><dt>Hidden labels</dt><dd>With <a href="test.html#bioxarena">BioXArena</a> you can see inputs and submit predictions. The organiser keeps the test labels and returns scores.</dd></div>
+<div><dt>Private tasks</dt><dd><a href="test.html#screen">ScreenBench</a> invites enquiries. Ask who inspected the cases, how errors were corrected and who can repeat the comparison.</dd></div>
+</dl>
+<p>Access today tells you little about what a team saw before it submitted. A challenge might release its answers after the deadline. A login tells you who can download a file. Its licence tells you what you may do with it.</p>
+<h2 id="benchmaxxing">What people mean by “benchmaxxing”</h2>
+<p>Imagine the score keeps climbing while the next lab sees no improvement. One explanation is tuning the system to the quirks of a familiar test. People sometimes call that <em>benchmaxxing</em>. Two other explanations deserve separate checks.</p>
+<p><b>Training exposure.</b> A model may have encountered a test item while learning. Publication alone cannot establish that it did. Look for an overlap audit. If exposure is unknown, say so.</p>
+<p><b>A shortcut during the test.</b> An agent might recover the original paper’s answer instead of inferring it from the supplied data. Read <a href="https://www.vals.ai/incidents/vals-minimax-m4-biomysterybench-study-lookups">the suspected lookup case documented by Vals</a> and ask how the evaluation handled it.</p>
+<p>Even a private test can become familiar through <a href="https://proceedings.mlr.press/v37/blum15.html">repeated feedback on submissions</a>. Open tests also let other researchers spot broken questions and grading mistakes.</p>
+<div class="trust"><h2>Before trusting a score</h2><p>What could the developers see? What could I check myself? What stayed independent until the final run?</p></div>
+<p><a href="reading.html#rare">Try the rare-cell puzzle →</a> · <a href="results.html#providers">Read a provider’s claim →</a></p>
+</article></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="about.html#fair">FAIR status · preview</a><a href="index.json">Index JSON</a><a href="index.csv">Index CSV</a><a href="about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

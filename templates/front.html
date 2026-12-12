@@ -1,0 +1,22 @@
+<section class="hero">
+<div>
+<div class="eyebrow">A field guide for life scientists</div>
+<h1>“Best in biology.” <em>Best at what?</em></h1>
+<p>You need to spot a rare cell type. Your colleague wants an agent to analyse a whole study. A <strong>benchmark</strong> sets the task and the scoring rules. A <strong>leaderboard</strong> shows who did well under those rules.</p>
+</div>
+<a class="puzzle" href="reading.html#rare">
+<img src="assets/clusters.svg" width="425" height="178" alt="Illustration of 990 common cells and a small cluster of ten rare cells.">
+<span><b>99% accurate.</b> Did it find any rare cells?&nbsp;<i aria-hidden="true">→</i></span>
+</a></section>
+<section class="doors" aria-label="What would you like to do?">
+{% for page,title,copy in [
+('results','Compare models & methods','See how systems performed on a specific task and when the board was updated.'),
+('test','Test my own tool','Find a test you can score, a sample to try or a place to submit your results.'),
+('reading','Check a claim','Try a one-minute example and take the questions to your next lab meeting.')] %}
+<a href="{{page}}.html">
+<h2>{{title}} <span aria-hidden="true">→</span></h2>
+<p>{{copy}}</p></a>
+{% endfor %}
+</section>
+<div class="shelf"><div><a class="question-link" href="questions.html">Six research questions</a><a href="walkthrough.html">Single-cell walkthrough</a><a href="basics.html#open">Open or hidden tests?</a></div>
+<a class="fair-label" href="about.html#fair">FAIR status <span>· preview</span></a></div>

@@ -1,0 +1,2224 @@
+{
+  "title": "Life Science Benchmarks",
+  "identifier": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
+  "version": "0.6.0",
+  "modified": "2026-12-12",
+  "status": "Community preview",
+  "steward": "Michaela Liegertová",
+  "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "records": [
+    {
+      "slug": "virtual-cell-2026",
+      "identifier": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286",
+      "name": "Virtual Cell Challenge",
+      "edition": "2026",
+      "report_year": 2026,
+      "source_type": "Report",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Prediction",
+      "question": "How many of your ten genes will hold up?",
+      "keywords": [
+        "VCC",
+        "Arc Institute",
+        "CRISPRi",
+        "perturbation",
+        "knockdown",
+        "gene expression",
+        "Jaccard",
+        "PDS",
+        "cell-eval2",
+        "cell line transfer",
+        "validation",
+        "unseen cells",
+        "external data",
+        "differential expression",
+        "zero shot",
+        "scRNA-seq"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "The winning model distinguished perturbations much better than it recovered lists of significant genes. Its normalised scores were 0.8313 and 0.0642 respectively.",
+      "limit": "The two references are the mean response and agreement between halves of the same experiment. The scores do not estimate the number of successful follow-ups in a shortlist.",
+      "check": "Ask for the model’s first ten picks in a similar case. How many showed the predicted change in a fresh experiment?",
+      "sources": [
+        {
+          "title": "Virtual Cell Challenge 2026: Winners and Wrap-Up",
+          "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+          "locator": "What we asked this year, The six metrics, Results (both tables), Where models fell short.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Model evaluation metrics of Virtual Cell Challenge 2026",
+          "url": "https://doi.org/10.64898/2026.11.17.767214",
+          "locator": "§§2.1–2.2, 3.2, 4.2 Fig. 4.2, §§5.2–5.4, discussion pp. 14–15, Supplementary Notes 1–2.",
+          "role": "Scoring methods"
+        },
+        {
+          "title": "Virtual Cell Challenge 2025 Wrap-Up: Winners and Reflections",
+          "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+          "locator": "Sections 3–5, especially “The Generalist Prize” and “PDS Behaviors”.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "guide": {
+        "title": "How many of your ten genes will hold up?",
+        "lead": "You can afford to follow up ten genes after a knockdown. “The winning model scored 0.44,” a colleague says. “Does that mean four or five of its picks will pan out?”",
+        "context": "The leaderboard can’t tell you that. The score averages six measures across three human cell lines. Two of them tell very different stories.",
+        "table": {
+          "columns": [
+            "What did the prediction get right?",
+            "Winner’s score"
+          ],
+          "rows": [
+            [
+              "Matching the response to the right knockdown (PDS)",
+              "0.8313"
+            ],
+            [
+              "Matching the experiment’s list of significant genes (Jaccard)",
+              "0.0642"
+            ]
+          ],
+          "caption": "Zero means predicting the cell line’s average response. One is the average agreement between random halves of the same experiment."
+        },
+        "interpretation": [
+          "The teams predicted gene expression after 300 individual knockdowns. Public data already covered 299 targets in other cell lines. BioInsight AI Lab won by combining measurements across cell lines. Models recognised familiar responses but missed much of what made each line different."
+        ],
+        "aside": {
+          "tag": "Real cells",
+          "title": "“It didn’t replicate.” Did it?",
+          "intro": [
+            "Split the cells at random. One gene’s expression rises in both halves. In one, the change falls just short of statistical significance.",
+            "On the plot you can see how close your gene came. On the list, it’s gone.",
+            "Arc ran that comparison across six cell lines."
+          ],
+          "items": [
+            [
+              "93–95%",
+              "For genes significant in one half, how often did the other half agree on direction?"
+            ],
+            [
+              "35–43%",
+              "Of the genes significant in either half, how many appeared on both lists?"
+            ]
+          ],
+          "closing": "The winning model flagged too many genes. On separate validation lines it called about 500 genes significant per target. Experimental medians ranged from 22 to 44."
+        },
+        "notes": [
+          "What teams saw. Arc supplied control cells and the targets for each line. “Zero-shot” describes what Arc released. Teams could use external data. An earlier public screen had even covered 21 targets in U-87MG, one of the three test lines. Teams predicted 400 cell profiles per knockdown. The scoring excluded the target gene itself.",
+          "FlowState took second place using public data. It scored slightly higher than the winner on PDS (0.8363) and just below the mean reference on Jaccard (−0.0018). The two teams used different methods, so their rankings cannot isolate the value of private data.",
+          "Which lines? AC16, MOLM13 and U-87MG determined the final ranking. The overprediction example comes from the separate validation lines Cal-33, HeLa and Jurkat. On those lines the ten leading entries also captured little of the response specific to each line. Arc reports slopes of 0.02–0.13 for that component, compared with 1.02 for a split-half reference.",
+          "Which numbers can I compare? BioInsight AI Lab scored 0.4399 overall. The two numbers in the table are normalised test scores. Neither is a percentage of genes recovered. The percentages in the sidebar describe the experimental data themselves across all six lines.",
+          "Arc used five random splits. Direction agreement counts calls where the other half had a defined, nonzero change. The raw Jaccard index divides the number of genes shared by the two lists by the number on either list, counting each gene once. The reported range covers the line averages. Testing a ranked shortlist in a new experiment is a suggested check. The conversation is illustrative."
+        ]
+      },
+      "format": "Guide",
+      "design": "Recurring challenge",
+      "design_note": "Arc ran challenges in 2025 and 2026. In 2026, 805 teams submitted final entries. The task and metrics changed between rounds.",
+      "event": "Challenge edition",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "proteingym",
+      "identifier": "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f",
+      "name": "ProteinGym",
+      "edition": "v1.0 · NeurIPS",
+      "report_year": 2023,
+      "source_type": "Proceedings",
+      "domain": "Proteins",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0078",
+        "label": "Proteins"
+      },
+      "stage": "Prediction",
+      "question": "Which column matters for your enzyme?",
+      "keywords": [
+        "DMS",
+        "protein engineering",
+        "mutational scanning",
+        "enzyme",
+        "Spearman",
+        "stability",
+        "activity",
+        "zero-shot",
+        "GEMME",
+        "ProteinMPNN",
+        "TranceptEVE",
+        "fitness",
+        "biotechnology",
+        "leakage",
+        "data split",
+        "mutations",
+        "mutation",
+        "enzyme variants",
+        "residue positions",
+        "protein fitness"
+      ],
+      "basis": "Two later studies used ProteinGym to evaluate SPIRED-Fitness and VESM. They illustrate reuse of the benchmark family. Assay selections differ.",
+      "finding": "ProteinMPNN ranked variants better than GEMME on average in stability assays. GEMME came out ahead in activity assays.",
+      "limit": "The columns represent different assay groups. They cannot tell us which method would work better for both properties of a particular enzyme.",
+      "check": "Check the benchmark version and the property measured. If a model trained on experimental data, had it seen other substitutions at the sites you want to change?",
+      "sources": [
+        {
+          "title": "ProteinGym: Large-Scale Benchmarks for Protein Fitness Prediction and Design",
+          "url": "https://papers.nips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html",
+          "locator": "Tables 1 and 3, pp. 6 and 9. Table A7, p. 40. Assay selection, categories and split rules on pp. 29–30 and 34.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Full proceedings paper · Table A7",
+          "url": "https://papers.nips.cc/paper_files/paper/2023/file/cac723e5ff29f65e3fcbb0739ae91bee-Paper-Datasets_and_Benchmarks.pdf#page=40",
+          "locator": "Compare the ProteinMPNN and GEMME rows, Stability and Activity.",
+          "role": "Context"
+        },
+        {
+          "title": "SPIRED-Fitness evaluation",
+          "url": "https://doi.org/10.1038/s41467-024-51776-x",
+          "locator": "Results on the ProteinGym benchmark.",
+          "role": "Reuse example",
+          "year": 2024,
+          "component": "Fitness assays",
+          "author_overlap": "Unassessed"
+        },
+        {
+          "title": "VESM evaluation",
+          "url": "https://doi.org/10.1038/s41592-026-03050-9",
+          "locator": "Methods, Performance evaluation on DMS data.",
+          "role": "Reuse example",
+          "year": 2026,
+          "component": "Fitness assays",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "guide": {
+        "title": "Your colleague cropped the table",
+        "lead": "“Let’s use ProteinMPNN,” your colleague writes. The screenshot puts it ahead of GEMME, 0.566 to 0.519. You’re looking for a more active enzyme. She’s sent you the column for stability.",
+        "context": "Put the activity column back.",
+        "table": {
+          "columns": [
+            "Model",
+            "Stability",
+            "Activity"
+          ],
+          "rows": [
+            [
+              "ProteinMPNN",
+              "0.566",
+              "0.197"
+            ],
+            [
+              "GEMME",
+              "0.519",
+              "0.482"
+            ]
+          ],
+          "caption": "Higher scores mean the model ranked variants more like the experiments did. Each column gives the average Spearman rank correlation for a different group of assays."
+        },
+        "interpretation": [
+          "ProteinGym tests how well models predict the effects of changing a protein’s sequence. The 2023 release included 217 substitution assays, 66 insertion or deletion assays and a collection of clinical variants.",
+          "In the comparison above, both models ranked variants without training on results from the assay being scored. That’s what zero-shot means here.",
+          "GEMME came out ahead on activity. The two columns cover different experiments, so we still don’t know which model would rank variants of your enzyme better."
+        ],
+        "aside": {
+          "tag": "Supervised prediction",
+          "title": "Where are the blanks?",
+          "intro": [
+            "Now suppose you already have some measurements. Imagine a spreadsheet with one row per position in the protein and one column per possible replacement amino acid."
+          ],
+          "items": [],
+          "closing": "Illustrative grid. Table 3 reports average Spearman correlations across five assay categories for single amino acid substitutions.",
+          "demo": [
+            {
+              "label": "Scattered cells",
+              "explanation": "Hide scattered cells. Other substitutions at that position can still be in the training data. A simple model scores 0.579. Give it a prediction from TranceptEVE as well and the score slips to 0.550."
+            },
+            {
+              "label": "Whole rows",
+              "explanation": "Hide a stretch of rows. The model has no measurements from this assay at those positions. Now the same simple model scores 0.064. With TranceptEVE it reaches 0.441."
+            }
+          ]
+        },
+        "notes": [
+          "The activity group contains 43 substitution assays and the stability group 66. This comparison selects two models from Table A7. The difference in their averages alone cannot establish significance. The screenshot is fictional.",
+          "Why the sample matters. One study supplied 65 of the 66 stability assays. For that study, the authors filtered out datasets where none of the tested evolutionary models had a Spearman correlation above 0.2. That selection affects which proteins the comparison represents. See Appendix pp. 29–30 and Table A2.",
+          "In Table 3, compare the one-hot regression rows None and TranceptEVE. Spearman correlations give each functional group equal weight. The test asks about other variants of a protein with some measurements already available. Transfer to a new protein family remains open.",
+          "A random split may leave examples at the same residue position in training and testing. This is allowed by that design. It becomes misleading if the result is presented as evidence for unseen positions. Actual data leakage would require evidence that information crossed a boundary the test was meant to enforce."
+        ]
+      },
+      "format": "Guide",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Multiple reuse studies"
+    },
+    {
+      "slug": "cellbench",
+      "identifier": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064",
+      "name": "CellBench",
+      "edition": "Mixture controls",
+      "report_year": 2019,
+      "source_type": "Study",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Measurement",
+      "question": "Can a method find the right path and still put cells in the wrong order?",
+      "keywords": [
+        "trajectory",
+        "pseudotime",
+        "ground truth",
+        "RNA mixtures",
+        "single cell",
+        "scRNA-seq",
+        "Tian",
+        "measurement",
+        "SLICER",
+        "Monocle2",
+        "control",
+        "cell trajectory",
+        "cell order",
+        "mixture controls"
+      ],
+      "basis": "Later studies compared UMI workflows and dimension reduction using CellBench data. The UMI study shares authors with the original study.",
+      "finding": "SLICER found the correct paths in a mixture control comparison while misordering samples along them.",
+      "limit": "Mixture proportions supply a known order. They cannot establish how fast a cell changes state in living tissue.",
+      "check": "Look at the answer key. Which features did the researchers know in advance, and which did they infer?",
+      "sources": [
+        {
+          "title": "Benchmarking single cell RNA-sequencing analysis pipelines using mixture control experiments",
+          "url": "https://doi.org/10.1038/s41592-019-0425-8",
+          "locator": "Fig. 1d, Figs. 2–3, Fig. 4a–c, Fig. 5c–d, Fig. 6 and pp. 485–486. Methods, Trajectory analysis through Performance summary, reporting summary pp. 1–2.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Benchmarking UMI-based single cell RNA-sequencing preprocessing workflows",
+          "url": "https://doi.org/10.1101/2021.06.17.448895",
+          "locator": "pp. 3, 8–9, 12–16, Figs. 4–5 and 7e.",
+          "role": "Reuse example",
+          "year": 2021,
+          "component": "Mixture data",
+          "author_overlap": "Shared authors"
+        },
+        {
+          "title": "Correspondence analysis for dimension reduction, batch integration, and visualization of single-cell RNA-seq data",
+          "url": "https://doi.org/10.1038/s41598-022-26434-1",
+          "locator": "Synthetic mRNA mixture from the CellBench package, eight groups.",
+          "role": "Reuse example",
+          "year": 2023,
+          "component": "Mixture data",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "guide": {
+        "title": "You found the right branch. Which way does it go?",
+        "lead": "The cells fall into two beautifully distinct branches. You’re ready to label the early and late states. How would you know if the cells along each branch were scrambled?",
+        "context": "Tian and colleagues used a clever stand-in for a biological time course. They mixed cells or RNA in known proportions. Now they had an answer key for the path each sample belonged to and where it should sit.",
+        "table": {
+          "columns": [
+            "What did the researchers check?",
+            "What happened in the comparison?"
+          ],
+          "rows": [
+            [
+              "Did samples land on the right path?",
+              "SLICER placed all of them on the correct path in the illustrated comparison."
+            ],
+            [
+              "Did they appear in the right order?",
+              "SLICER struggled to recover the sequence of mixtures."
+            ],
+            [
+              "Which methods handled both path and order well?",
+              "Slingshot and Monocle2 performed well on both measures."
+            ],
+            [
+              "Did the gaps reflect the design?",
+              "Monocle2 bunched samples near the ends of an evenly spaced series."
+            ]
+          ],
+          "caption": "The study compared five trajectory methods across 683 combinations of analysis choices and datasets. The illustrations show selected combinations."
+        },
+        "interpretation": [
+          "If you want to separate branches, the first test is useful. If you want to say which change came first, you need the second. Even a perfect order leaves the timing open."
+        ],
+        "aside": {
+          "tag": "Mixture controls",
+          "title": "A clock made of mixtures",
+          "intro": [
+            "Imagine five samples containing increasing proportions of the same RNA source."
+          ],
+          "items": [
+            [
+              "Known",
+              "The order in which the proportions increase."
+            ],
+            [
+              "Open",
+              "How quickly a cell would move through a real biological transition."
+            ]
+          ],
+          "closing": "A method can recover the order of the tubes without telling you how much time passes between cell states."
+        },
+        "notes": [
+          "The researchers evaluated 683 combinations of normalisation, imputation and trajectory analysis across datasets. Figure 4 includes the best combinations selected for each method and dataset.",
+          "The analysis used an assigned root and matched inferred branches to known paths. The five-sample example illustrates the idea."
+        ]
+      },
+      "format": "Guide",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Multiple reuse studies"
+    },
+    {
+      "slug": "scib",
+      "identifier": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8",
+      "name": "scIB",
+      "edition": "Atlas integration",
+      "report_year": 2021,
+      "source_type": "Study",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Pipeline",
+      "question": "Which differences should survive atlas integration?",
+      "keywords": [
+        "Luecken",
+        "scRNA-seq",
+        "batch effects",
+        "scaling",
+        "atlas",
+        "batch correction",
+        "integration",
+        "Harmony",
+        "integrate",
+        "rare cell state",
+        "rare cells",
+        "rare population",
+        "merging single cell data",
+        "atlas integration"
+      ],
+      "basis": "Two later studies used scIB metrics on their own data. The population-level study shares authors with the original comparison. CAMEX evaluated integration across species.",
+      "finding": "Across paired comparisons, scaling improved batch removal in 79% and reduced biological conservation in 72%.",
+      "limit": "The two percentages describe separate outcomes. They do not measure the percentage of cells lost.",
+      "check": "Name the cell populations you need to keep apart. Look at their markers and their neighbours before and after integration.",
+      "sources": [
+        {
+          "title": "Benchmarking atlas-level data integration in single-cell genomics",
+          "url": "https://doi.org/10.1038/s41592-021-01336-8",
+          "locator": "pp. 42–45, Table 1, Figs. 2–3, p. 49, Methods “Ranking and metric aggregation”, supplement pp. 6–7.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Population-level integration of single-cell datasets enables multi-scale analysis across samples",
+          "url": "https://doi.org/10.1038/s41592-023-02035-2",
+          "locator": "Methods, integration evaluation using scIB v1.0.0.",
+          "role": "Reuse example",
+          "year": 2023,
+          "component": "Integration metrics",
+          "author_overlap": "Shared authors"
+        },
+        {
+          "title": "CAMEX multi-species integration",
+          "url": "https://doi.org/10.1038/s41467-026-69696-3",
+          "locator": "Methods, integration metrics implemented with scIB.",
+          "role": "Reuse example",
+          "year": 2026,
+          "component": "Integration metrics",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "guide": {
+        "title": "The batches finally mix. Where did the rare cells go?",
+        "lead": "Your two studies now sit neatly on top of each other. The small population seen in just one study has disappeared. Did you remove a technical artefact or the population you came to study?",
+        "context": "The scIB team compared 68 combinations of methods and preprocessing across 13 atlas integration tasks. A familiar choice, scaling the input features, pushed two goals in different directions.",
+        "table": {
+          "columns": [
+            "After scaling",
+            "Share of comparisons"
+          ],
+          "rows": [
+            [
+              "Better batch removal",
+              "79%"
+            ],
+            [
+              "Lower conservation of biology",
+              "72%"
+            ]
+          ],
+          "caption": "These percentages count comparisons. Each row asks a separate question, and the same comparison can contribute to both."
+        },
+        "interpretation": [
+          "In the human immune task, Harmony ranked among the leaders while bringing together distinct populations that appeared in only one study. A high overall score can coexist with the loss of a distinction that matters to you."
+        ],
+        "aside": {
+          "tag": "Atlas integration",
+          "title": "A confounded comparison",
+          "intro": [
+            "Imagine all treated samples came from one lab and every control came from another."
+          ],
+          "items": [
+            [
+              "Mixing",
+              "Can you still tell which lab produced each cell?"
+            ],
+            [
+              "Biology",
+              "Can you still distinguish the states you expected to find?"
+            ]
+          ],
+          "closing": "With treatment and laboratory perfectly aligned, the data alone cannot tell you which difference you removed."
+        },
+        "notes": [
+          "The comparison included gene expression, chromatin accessibility and simulated data. The authors report the scaling percentages alongside Figure 3b. The paired comparisons vary by preprocessing and method.",
+          "The laboratory example illustrates confounding. It is separate from the human immune atlas result. The paper appeared online in 2021 and in the January 2022 issue."
+        ]
+      },
+      "format": "Guide",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Multiple reuse studies"
+    },
+    {
+      "slug": "scbench-long",
+      "identifier": "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a",
+      "name": "scBench-Long",
+      "edition": "v1 · June",
+      "report_year": 2026,
+      "source_type": "Preprint",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Agent evaluation",
+      "question": "Could the same agent recover your result three times?",
+      "keywords": [
+        "AI",
+        "agents",
+        "reproducibility",
+        "single cell",
+        "Claude Code",
+        "endpoint",
+        "reliability",
+        "LLM",
+        "trust",
+        "repeated analysis",
+        "reproduce",
+        "replication",
+        "repeatability",
+        "AI agent"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "The leading model and software pairing passed 16 of 63 runs. It solved 8 of 21 tasks at least once and 2 of 21 on all three attempts.",
+      "limit": "Attempts share tasks and studies. A fraction of runs cannot tell you how many new studies an agent could analyse reliably.",
+      "check": "Check how many attempts were allowed. If someone kept the best one, how did they recognise it without the answer key?",
+      "sources": [
+        {
+          "title": "scBench-Long: Verifiable Benchmarking of Long-Horizon Single-Cell Biology",
+          "url": "https://arxiv.org/abs/2606.26563v1",
+          "locator": "Table 1 p. 5, Table 2 p. 6, §4.2.2, Figs. 5–6, Methods pp. 11–12.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "scBench-Long leaderboard: long-horizon single-cell analysis agents (V1) | benchmarks.bio",
+          "url": "https://benchmarks.bio/scbench-long",
+          "locator": "Opening summary, Original study and current evaluation set, ranks 3–4 and resource columns, Methodology and provenance.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "guide": {
+        "title": "You got the right answer on Friday. Can you get it again on Monday?",
+        "lead": "The agent has recovered the conclusion of a published single-cell study. You rerun the analysis twice. What if only the first answer was right?",
+        "context": "The scBench-Long team set 21 tasks drawn from five study systems. Each system under test got three attempts per task. Here are three ways to report the performance of the leading combination, Claude Opus 4.8 with Claude Code.",
+        "table": {
+          "columns": [
+            "What counts as success?",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Individual runs that passed",
+              "16 / 63"
+            ],
+            [
+              "Tasks solved at least once",
+              "8 / 21"
+            ],
+            [
+              "Tasks solved on all three attempts",
+              "2 / 21"
+            ]
+          ],
+          "caption": "The same 63 runs underlie all three results. The last two rows count tasks."
+        },
+        "interpretation": [
+          "For a demonstration, one good run may be enough. For a service that colleagues will use repeatedly, the third row is the one I’d show them. Even then, three attempts give us a limited view of reliability."
+        ],
+        "aside": {
+          "tag": "Grading",
+          "title": "Did the analysis look convincing?",
+          "intro": [
+            "The authors also graded the work along the way. Across systems, they looked at the 106 runs in the top tenth by rubric score."
+          ],
+          "items": [
+            [
+              "47 / 106",
+              "Runs in that group that passed the final test."
+            ]
+          ],
+          "closing": "A promising analysis can still miss the requested result. A fixed answer key can also miss a valid alternative interpretation."
+        },
+        "notes": [
+          "The June 2026 v1 preprint groups 21 tasks into five study systems. Estimates based on individual attempts cannot tell us how widely results would vary across new studies.",
+          "The table counts passes under the authors’ endpoint rules. Task coverage and repeated success are distinct from an independent reproduction of the science."
+        ]
+      },
+      "format": "Guide",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "openadmet-expansionrx",
+      "identifier": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e",
+      "name": "OpenADMET–ExpansionRx",
+      "edition": "2025–26 · v2",
+      "report_year": 2026,
+      "source_type": "Preprint",
+      "domain": "Drug discovery",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3336",
+        "label": "Drug discovery"
+      },
+      "stage": "Prediction",
+      "question": "Can a model get the values right and the ranking wrong?",
+      "keywords": [
+        "ADMET",
+        "small molecules",
+        "time split",
+        "LogD",
+        "KSOL",
+        "kinetic solubility",
+        "error",
+        "Kendall",
+        "drug discovery",
+        "biotechnology",
+        "ranking",
+        "molecular properties",
+        "compound",
+        "shortlisting compounds"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "The winning team made similar average errors on two log scales, yet ranked molecules much more consistently for LogD than for kinetic solubility.",
+      "limit": "The properties have different scales and distributions. A single time split captures changes in both chemistry and measurement coverage.",
+      "check": "Find the property and concentration range that will decide your shortlist. Check ranking performance inside that range as well as overall error.",
+      "sources": [
+        {
+          "title": "Assessing the state of the art in ADMET prediction: Lessons from the OpenADMET-ExpansionRx community blind challenge",
+          "url": "https://doi.org/10.26434/chemrxiv.15009342/v2",
+          "locator": "PDF pp. 10, 13–19 (§§2.1, 3.1–3.4, Tables 1–2 and Fig. 2), 20–24 (Table 3, Fig. 3C–D), 32–34 (§§5–6), 37 (ref. 13). Printed pages are four lower.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "The OpenADMET - ExpansionRx Blind Challenge has Come to an End",
+          "url": "https://doi.org/10.5281/zenodo.21784497",
+          "locator": "The challenge reflected real-world data complexity, Our evaluation strategy, The Final Leaderboard incl. row 4, Important Notes",
+          "role": "Context"
+        },
+        {
+          "title": "Peak Performance or Just Noise?",
+          "url": "https://doi.org/10.5281/zenodo.21785420",
+          "locator": "Manufacturing evidence, Fig. 1, Head-to-head bootstrap comparisons Fig. 3, top-12 comparison tables, endnotes 1–4",
+          "role": "Context"
+        },
+        {
+          "title": "Operational insights from the front lines of OpenADMET: lessons from our blind challenges",
+          "url": "https://doi.org/10.26434/chemrxiv.15009105/v2",
+          "locator": "PDF pp. 3–8 (challenge designs and Fig. 1), 12–18 (metrics, uncertainty, Figs. 2–3), 23 (live and official standings), 27–29 (participation and conclusions), 33 (ref. 42).",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Distinguished solubility clusters from the bounds excluded before scoring."
+        }
+      ],
+      "guide": {
+        "title": "Similar errors. Can you trust the ranking?",
+        "lead": "You only have room on the shortlist for a few compounds. Your colleague shows you two reassuringly small average errors. Can the model put the best candidates first?",
+        "context": "The OpenADMET–ExpansionRx challenge asked teams to predict later measurements from an earlier set of compounds. Look at two properties from the winning submission.",
+        "table": {
+          "columns": [
+            "Property",
+            "Mean absolute error",
+            "Kendall’s τ"
+          ],
+          "rows": [
+            [
+              "Distribution coefficient (LogD)",
+              "0.28",
+              "0.80"
+            ],
+            [
+              "Kinetic solubility (log scale)",
+              "0.27",
+              "0.47"
+            ]
+          ],
+          "caption": "Error measures distance from the observed value on each property’s own log scale. Kendall’s τ measures how well pairs of compounds are ordered. Higher τ means closer agreement."
+        },
+        "interpretation": [
+          "The scales cover different ranges. A similar numerical error can matter much more on a narrower scale. Here, many solubility measurements sat above 200 µM or below 5 µM. The model often separated high from low but struggled to order the more soluble compounds."
+        ],
+        "aside": {
+          "tag": "Rank uncertainty",
+          "title": "How secure was second place?",
+          "intro": [
+            "The organisers revisited the results by resampling test compounds and comparing teams on the same draws."
+          ],
+          "items": [
+            [
+              "211 / 1,000",
+              "Resamples in which the third-place entry beat the second."
+            ]
+          ],
+          "closing": "The revised analysis could not resolve the gap between those teams. It leaves the point ranking intact."
+        },
+        "notes": [
+          "See the assessment preprint v2, Figure 3C–D and accompanying text. LogD and solubility have different units, distributions and measurement ranges. Similar numerical errors do not establish equal practical value. Figure 3 shows R² values of 0.86 for LogD and 0.59 for log kinetic solubility.",
+          "The assessment describes two clusters of measured values. The boundaries used to describe them are not censoring thresholds. On PDF page 14, the authors say they excluded all 617 measurements reported only as bounds from training and testing, including 125 kinetic solubility measurements.",
+          "For uncertainty, use the paired reanalysis and §3.4. The grouping letters in Table 3 still separate second and third. Resampling test compounds leaves the fitted models fixed."
+        ]
+      },
+      "format": "Guide",
+      "design": "Community comparison",
+      "design_note": "Multiple teams submitted predictions to the blind round. The public and final tables use different scoring sets.",
+      "event": "Challenge edition",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "open-problems",
+      "identifier": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52",
+      "name": "Open Problems",
+      "edition": "Label projection",
+      "report_year": null,
+      "source_type": "Living resource",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Pipeline",
+      "question": "Will cell labels transfer to another batch?",
+      "keywords": [
+        "single cell",
+        "label transfer",
+        "annotation",
+        "macro F1",
+        "cell type",
+        "cell type annotation",
+        "scRNA-seq",
+        "batch transfer",
+        "missing results",
+        "label projection"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "On the six-dataset page we checked, 23% of results were missing for each metric. Three configurations had no results at all.",
+      "limit": "Methods can cover different datasets. This task starts with matching labels across batches. It leaves discovery of a cell state absent from the reference untested.",
+      "check": "Which datasets have results for every method you want to compare?",
+      "sources": [
+        {
+          "title": "Label Projection · task and quality indicators",
+          "url": "https://www.openproblems.bio/benchmarks/label_projection/",
+          "locator": "Task description, QC Indicator table (9 errors, 11 warnings), Metric info, Dataset info.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Defining and benchmarking open problems in single-cell analysis",
+          "url": "https://doi.org/10.1038/s41587-025-02694-w",
+          "locator": "Main pp. 1–4, Supplementary Methods pp. 5–6, Note 1.2 pp. 15–19 and Fig. S4 on PDF p. 54.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Clarified which labels the task can assess."
+        }
+      ],
+      "format": "Brief",
+      "design": "Living platform",
+      "design_note": "The live page can change. We also link the 2025 paper, which uses its own snapshot and scoring conditions.",
+      "event": "Live page",
+      "reference_year": 2025,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "liu-single-cell",
+      "identifier": "urn:uuid:baacf913-703c-4dd3-89d1-b2446fea2ae1",
+      "name": "Liu et al.",
+      "edition": "Single-cell agents",
+      "report_year": 2026,
+      "source_type": "Study",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Agent evaluation",
+      "question": "If an agent reproduces a script, has it recovered the biology?",
+      "keywords": [
+        "workflow benchmark",
+        "50 tasks",
+        "single-cell omics",
+        "pipeline",
+        "AI",
+        "LLM",
+        "DestVI",
+        "Scanorama",
+        "trust",
+        "agent",
+        "reproducibility",
+        "script agreement",
+        "biological validity",
+        "scRNA-seq"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Across the configurations tested, agreement with a reference analysis tracked the biological score closely for DestVI. For Scanorama, the study found no clear relationship.",
+      "limit": "The Scanorama scores covered a narrow range. Some results could not be calculated.",
+      "check": "Which biological feature would you check even if the script ran perfectly?",
+      "sources": [
+        {
+          "title": "Benchmarking LLM-based agents for single-cell omics analysis",
+          "url": "https://doi.org/10.1186/s13059-026-03998-z",
+          "locator": "Fig. 3b–d pp. 9–10, Methods pp. 24–26 eqs. 12–17, p. 33 and Fig. S7b–c.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "seqc",
+      "identifier": "urn:uuid:04626da8-510e-4ef3-b0f1-030bb677c724",
+      "name": "SEQC",
+      "edition": "RNA-seq study",
+      "report_year": 2014,
+      "source_type": "Study",
+      "domain": "RNA & multi-omics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3391",
+        "label": "Omics"
+      },
+      "stage": "Measurement",
+      "question": "Can several labs agree and still get RNA abundance wrong?",
+      "keywords": [
+        "RNA sequencing",
+        "reproducibility",
+        "transcriptomics",
+        "relative expression",
+        "sequencing quality control",
+        "MAQC",
+        "expression change",
+        "RNA-seq",
+        "RNA abundance",
+        "mixture controls"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Several workflows reproduced large relative changes after filtering. They could place mixtures in the right order while missing the size of the change.",
+      "limit": "Gene-specific biases matter when the goal is absolute abundance. Filters also change which genes contribute to the comparison.",
+      "check": "Does your question depend on the direction of change, its size or the number of molecules?",
+      "sources": [
+        {
+          "title": "A comprehensive assessment of RNA-seq accuracy, reproducibility and information content by the Sequencing Quality Control Consortium",
+          "url": "https://doi.org/10.1038/nbt.2957",
+          "locator": "Fig. 3a–e, Fig. 4a–d and Fig. 5. Results on differential expression, Methods on sensitivity and robust metrics.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Multi-site study",
+      "design_note": "The SEQC consortium compared RNA measurements across laboratories and platforms.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "pye",
+      "identifier": "urn:uuid:ea11ad92-b1d9-40a3-8753-0f3b1f850643",
+      "name": "PYE",
+      "edition": "Plasma proteomics",
+      "report_year": 2025,
+      "source_type": "Study",
+      "domain": "Proteomics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0121",
+        "label": "Proteomics"
+      },
+      "stage": "Measurement",
+      "question": "Which protein differences can labs measure consistently?",
+      "keywords": [
+        "plasma",
+        "LC-MS",
+        "mass spectrometry",
+        "DIA",
+        "DDA",
+        "spike-in",
+        "precision",
+        "quantification",
+        "reproducibility",
+        "proteins"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Data-independent acquisition usually detected more proteins with fewer missing values. For some spike-ins, data-dependent acquisition estimated the expected ratio more closely.",
+      "limit": "The two approaches did not detect the same proteins. Repeat injections of shared materials leave variation between donors unresolved.",
+      "check": "Would the same precision hold across patient samples and collection sites?",
+      "sources": [
+        {
+          "title": "Multicenter evaluation of label-free quantification in human plasma on a high dynamic range benchmark set",
+          "url": "https://doi.org/10.1038/s41467-025-64501-z",
+          "locator": "pp. 3–4, 8, 10 and 15. Table 1, matched analysis in Fig. 5, Table 2, Fig. 6c–f, Methods on downstream filtering.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Multi-site study",
+      "design_note": "Several centres measured shared plasma materials on a common instrument platform.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "quartet",
+      "identifier": "urn:uuid:c979f08c-9c58-4bc6-b962-bd7e9a43205e",
+      "name": "Quartet",
+      "edition": "Reference materials",
+      "report_year": 2023,
+      "source_type": "Study",
+      "domain": "RNA & multi-omics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3391",
+        "label": "Omics"
+      },
+      "stage": "Measurement",
+      "question": "Did the samples cluster by biology or by laboratory batch?",
+      "keywords": [
+        "multiomics",
+        "confounding",
+        "reference",
+        "donors",
+        "batch effects",
+        "batch correction",
+        "reference sample",
+        "reproducibility"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "When donor and batch coincided, clustering by batch alone could look like excellent donor separation. Comparing each sample with a shared reference helped recover the distinctions.",
+      "limit": "Many measurements came from only four related cell lines. A large number of runs can hide how few biological sources were sampled.",
+      "check": "How well would the approach work in tissue samples containing many cell types?",
+      "sources": [
+        {
+          "title": "Multi-omics data integration using ratio-based quantitative profiling with Quartet reference materials",
+          "url": "https://doi.org/10.1038/s41587-023-01934-1",
+          "locator": "Figs. 3d–f, 4b, 5c–e and 6c. Extended Data Fig. 7c. Discussion pp. 1146–1147 and Methods on reference datasets and performance metrics.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Multi-site study",
+      "design_note": "The Quartet project compared measurements of shared reference materials across laboratories.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "giab",
+      "identifier": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5",
+      "name": "Genome in a Bottle",
+      "edition": "GA4GH comparison",
+      "report_year": 2019,
+      "source_type": "Study",
+      "domain": "Genomics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0622",
+        "label": "Genomics"
+      },
+      "stage": "Pipeline",
+      "question": "What counts as a matching variant call?",
+      "keywords": [
+        "GIAB",
+        "NIST",
+        "reference genome",
+        "variant calling",
+        "genotype",
+        "precisionFDA",
+        "indels",
+        "GA4GH",
+        "genotype matching",
+        "false positive",
+        "false negative",
+        "regions"
+      ],
+      "basis": "A coding-region study used GIAB reference data. The 2024 paper extends the GIAB resource itself. We list that paper separately so the development of a resource cannot inflate our count of later applications.",
+      "finding": "Two precisionFDA submissions swapped places on false-positive indels when the comparison relaxed the genotype matching rule.",
+      "limit": "A local match can still have the wrong genotype. The reference leaves calls outside evaluated regions unresolved. The linked correction concerns Table 4.",
+      "check": "Which reference version, genomic regions and genotype matching rules did the comparison use?",
+      "sources": [
+        {
+          "title": "Best practices for benchmarking germline small-variant calls in human genomes",
+          "url": "https://doi.org/10.1038/s41587-019-0054-x",
+          "locator": "Results, Lessons from PrecisionFDA Challenges. Fig. 4, Table 1, Methods, Benchmarking metrics report, Box 1.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Author Correction: Best practices for benchmarking germline small-variant calls in human genomes",
+          "url": "https://doi.org/10.1038/s41587-019-0108-0",
+          "locator": "Correction text, 21 March 2019.",
+          "role": "Correction"
+        },
+        {
+          "title": "Benchmarking challenging small variants with linked and long reads",
+          "url": "https://doi.org/10.1016/j.xgen.2022.100128",
+          "locator": "Manuscript pp. 8–10, New benchmark regions are enriched for false negatives. Fig. 1, Fig. 5 and Tables 1–2.",
+          "role": "Context"
+        },
+        {
+          "title": "Genome in a Bottle",
+          "url": "https://www.nist.gov/programs-projects/genome-bottle",
+          "locator": "New benchmarks for difficult variants and regions. Publications by GIAB.",
+          "role": "Context"
+        },
+        {
+          "title": "GIAB coding sequence benchmark",
+          "url": "https://doi.org/10.1186/s12864-022-08365-3",
+          "locator": "Figs. 1c, 4 and 5, Tables 3 and 4, Discussion pp. 13–14 and Methods pp. 14–16.",
+          "role": "Reuse example",
+          "year": 2022,
+          "component": "Reference data",
+          "author_overlap": "Unassessed"
+        },
+        {
+          "title": "GIAB stratifications / 2024",
+          "url": "https://doi.org/10.1038/s41467-024-53260-y",
+          "locator": "Tables 1–2, pp. 4–7 Fig. 4A–D, pp. 7–9 Fig. 5f, Methods pp. 10–11.",
+          "role": "Resource development",
+          "year": 2024,
+          "component": "Resource development",
+          "author_overlap": "Shared authors"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Separated development of the GIAB resource from one later application. The reuse count changed from two to one."
+        }
+      ],
+      "format": "Brief",
+      "design": "Reference consortium",
+      "design_note": "NIST coordinates the reference consortium. The linked comparison describes precisionFDA submissions and GA4GH practice.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Reuse documented"
+    },
+    {
+      "slug": "cami-ii",
+      "identifier": "urn:uuid:eb6a5ef1-d101-4364-96ec-f7f1f46d28c6",
+      "name": "CAMI II",
+      "edition": "Second challenge",
+      "report_year": 2022,
+      "source_type": "Study",
+      "domain": "Microbiome",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3174",
+        "label": "Metagenomics"
+      },
+      "stage": "Pipeline",
+      "question": "Does a good genus profile recover individual species?",
+      "keywords": [
+        "metagenomics",
+        "microbial community",
+        "taxonomic binning",
+        "purity",
+        "rare taxa",
+        "metagenome",
+        "species identification",
+        "taxonomic profiling"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Species-level recovery could fall even when genus profiles looked strong. Filtering small bins improved mean purity while reducing completeness.",
+      "limit": "A score weighted by the number of bases can hide losses in small groups. Changing reference coverage complicates comparisons across rounds.",
+      "check": "Would the same method work on a community with different organisms and sampling biases?",
+      "sources": [
+        {
+          "title": "Critical Assessment of Metagenome Interpretation: the second round of challenges",
+          "url": "https://doi.org/10.1038/s41592-022-01431-4",
+          "locator": "pp. 433–436, Figs. 2–3 and Discussion p. 439. Methods on challenge organization, binning metrics and ranking.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Datasets",
+          "url": "https://cami-challenge.org/datasets/",
+          "locator": "Dataset descriptions, challenge II and first challenge toy entries.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Recurring challenge",
+      "design_note": "The second CAMI challenge followed an earlier round with different reference coverage.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "cell-tracking",
+      "identifier": "urn:uuid:ffef7b43-8fcb-4228-9df9-67d253f4dcda",
+      "name": "Cell Tracking Challenge",
+      "edition": "Ten-year assessment",
+      "report_year": 2023,
+      "source_type": "Study",
+      "domain": "Bioimaging",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3383",
+        "label": "Bioimaging"
+      },
+      "stage": "Pipeline",
+      "question": "Can a nearly perfect tracking score hide broken trajectories?",
+      "keywords": [
+        "microscopy",
+        "imaging",
+        "TRA",
+        "cell lineage",
+        "tracking",
+        "segmentation",
+        "CTC"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "On BF-C2DL-HSC, KIT-GE (4) scored 0.985 for tracking accuracy (TRA) and 0.059 for complete tracks (CT). A few broken links can interrupt many trajectories.",
+      "limit": "TRA measures the cost of fixing a tracking graph. CT asks how many tracks survived intact. This example concerns one method and dataset.",
+      "check": "If the cell outlines look right, do the tracks also follow each cell through divisions?",
+      "sources": [
+        {
+          "title": "The Cell Tracking Challenge: 10 years of objective benchmarking",
+          "url": "https://doi.org/10.1038/s41592-023-01879-y",
+          "locator": "Figs. 4b and 6, pp. 1015 and 1017. Match the method identifier within BF-C2DL-HSC. See Methods on evaluation and reference data.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Evaluation Methodology",
+          "url": "https://celltrackingchallenge.net/evaluation-methodology/",
+          "locator": "Technical measures, biological accuracy and overall performance definitions.",
+          "role": "Context"
+        },
+        {
+          "title": "Reference Annotations",
+          "url": "https://celltrackingchallenge.net/annotations/",
+          "locator": "Reference Annotations, reference corpora and real datasets, Figs. 1–2.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        }
+      ],
+      "format": "Brief",
+      "design": "Recurring challenge",
+      "design_note": "The organisers report ten years of community benchmarking, with shared annotations and defined evaluation rules.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "geneb",
+      "identifier": "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415",
+      "name": "GENEB",
+      "edition": "2026 proceedings",
+      "report_year": 2026,
+      "source_type": "Proceedings",
+      "domain": "Genomics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0622",
+        "label": "Genomics"
+      },
+      "stage": "Prediction",
+      "question": "Will the same DNA model lead when you have fewer labels?",
+      "keywords": [
+        "genomic foundation models",
+        "DNA",
+        "embeddings",
+        "few-shot",
+        "representation learning",
+        "label efficiency",
+        "model selection"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Reducing training data to the ten-shot setting changed the leading model in eight of thirteen categories.",
+      "limit": "The comparison tested what a simple classifier could extract from fixed representations. Fine-tuning the whole model raises a different question.",
+      "check": "Which result matches your organism, number of labels and training strategy?",
+      "sources": [
+        {
+          "title": "GENEB: Why Genomic Models Are Hard to Compare",
+          "url": "https://proceedings.mlr.press/v306/ledneva26b.html",
+          "locator": "§3 p. 2, Fig. 3 p. 4, Fig. 5 p. 6, §§4–6 pp. 7–9 and Appendix E.4 p. 27.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "casp16",
+      "identifier": "urn:uuid:575a0a6a-be47-4a32-a63f-02234ada4a09",
+      "name": "CASP16",
+      "edition": "Monomer assessment",
+      "report_year": 2025,
+      "source_type": "Study",
+      "domain": "Proteins",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0078",
+        "label": "Proteins"
+      },
+      "stage": "Prediction",
+      "question": "Will the team recognise its best structure?",
+      "keywords": [
+        "structure prediction",
+        "protein folding",
+        "GDT",
+        "CASP",
+        "monomer",
+        "3D structure",
+        "model selection"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "For each assessed unit, someone submitted a correct fold. Many strong groups did only a little better than chance at picking their own best prediction.",
+      "limit": "The best structure in a pool may differ from the first one a user sees. A correct overall fold can still leave local geometry wrong.",
+      "check": "Does the reported number describe the first model delivered or the best candidate selected after seeing the answer?",
+      "sources": [
+        {
+          "title": "CASP16 Protein Monomer Structure Prediction Assessment",
+          "url": "https://doi.org/10.1002/prot.70031",
+          "locator": "§§2.1–2.4, §§2.6–2.7 Figs. 6C–D and 7D–F, §§3.1, 3.3 and 3.8.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Recurring challenge",
+      "design_note": "The assessment explicitly compares the 15th and 16th rounds, accounting for target difficulty.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "cafa4",
+      "identifier": "urn:uuid:e5a0bba7-9b66-4e6e-b90f-eeab294470de",
+      "name": "CAFA4",
+      "edition": "2020 predictions",
+      "report_year": 2026,
+      "source_type": "Preprint",
+      "domain": "Proteins",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0078",
+        "label": "Proteins"
+      },
+      "stage": "Prediction",
+      "question": "Are we predicting protein function or the next database update?",
+      "keywords": [
+        "Gene Ontology",
+        "GO",
+        "CAFA",
+        "functional annotation",
+        "curation",
+        "protein function",
+        "GO terms"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Predicting additional annotations in an already annotated Gene Ontology aspect was harder than predicting the first annotation in that aspect.",
+      "limit": "A new database entry can capture an older paper. The 2026 report evaluates predictions made in 2020. The partial-knowledge task was defined after submission.",
+      "check": "What about proteins that received no new annotation during the assessment period?",
+      "sources": [
+        {
+          "title": "On the state of protein function prediction: a report on the fourth CAFA challenge",
+          "url": "https://doi.org/10.64898/2026.05.06.722942",
+          "locator": "§§2.1–2.5 pp. 4–7, Figs. 1–5, §§3.1–3.3 and Discussion pp. 7–13.",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Recurring challenge",
+      "design_note": "This report covers the fourth CAFA challenge. Its predictions were frozen in 2020.",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "virtual-cell-2025",
+      "identifier": "urn:uuid:3608d53d-3933-466a-abdb-872bb99f3abf",
+      "name": "Virtual Cell Challenge",
+      "edition": "2025",
+      "report_year": 2025,
+      "source_type": "Report",
+      "domain": "Single-cell biology",
+      "edam": {
+        "uri": "http://edamontology.org/topic_4028",
+        "label": "Single-cell sequencing"
+      },
+      "stage": "Prediction",
+      "question": "Will a model recognise a new perturbation in a familiar cell line?",
+      "keywords": [
+        "VCC",
+        "H1",
+        "Arc Institute",
+        "gene expression",
+        "perturbation",
+        "CRISPRi",
+        "PDS",
+        "within cell line",
+        "scRNA-seq"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Almost all models scored worse than the mean on absolute error. The scoring floor then left this metric with little influence over the final ranking.",
+      "limit": "The winner could excel at distinguishing perturbations while missing absolute expression levels. The separate generalist award covered a subset of entrants.",
+      "check": "Can the model transfer to another cell line?",
+      "sources": [
+        {
+          "title": "Virtual Cell Challenge 2025 Wrap-Up: Winners and Reflections",
+          "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+          "locator": "Sections 3–5, especially “The Generalist Prize” and “PDS Behaviors”.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Virtual Cell Challenge: Toward a Turing test for the virtual cell",
+          "url": "https://doi.org/10.1016/j.cell.2025.06.008",
+          "locator": "pp. 3371–3372, Task, Evaluations, Datasets and Fig. 1B–D. Future directions p. 3373.",
+          "role": "Context"
+        },
+        {
+          "title": "Virtual Cell Challenge 2026: Winners and Wrap-Up",
+          "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+          "locator": "What we asked this year, The six metrics, Results (both tables), Where models fell short.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Recurring challenge",
+      "design_note": "The 2026 edition changed both the cell contexts and the scoring rules.",
+      "event": "Challenge edition",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "iwildcam",
+      "identifier": "urn:uuid:655396ee-deb0-4313-8f90-30f42b4b01b1",
+      "name": "iWildCam",
+      "edition": "WILDS assessment",
+      "report_year": 2021,
+      "source_type": "Proceedings",
+      "domain": "Biodiversity",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3050",
+        "label": "Biodiversity"
+      },
+      "stage": "Prediction",
+      "question": "What happens when the camera moves?",
+      "keywords": [
+        "camera traps",
+        "ecology",
+        "wildlife",
+        "distribution shift",
+        "macro F1",
+        "class imbalance",
+        "F1",
+        "species recognition"
+      ],
+      "basis": "A later study used the iWildCam2020-WILDS task to test robustness to new domains.",
+      "finding": "On unfamiliar camera traps, accuracy fell from 75.7 to 71.6 while macro F1 fell from 47.0 to 31.0. Giving each species the same weight exposed a larger drop.",
+      "limit": "This WILDS comparison excluded species absent from training. The sets of classes also varied across splits.",
+      "check": "Can the model identify a species outside the set of possible labels?",
+      "sources": [
+        {
+          "title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+          "url": "https://proceedings.mlr.press/v139/koh21a.html",
+          "locator": "§§4–5 Table 1, Supplement H.1 Table 4 and H.1.4, H.3.2 Tables 7–8, H.3.4.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Out-of-Domain Robustness via Targeted Augmentations",
+          "url": "https://proceedings.mlr.press/v202/gao23g/gao23g.pdf#page=33",
+          "locator": "Appendix, results on iWildCam2020-WILDS.",
+          "role": "Reuse example",
+          "year": 2023,
+          "component": "Evaluation task",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "format": "Brief",
+      "design": "Comparative study",
+      "design_note": "",
+      "event": "Assessment",
+      "reference_year": null,
+      "uptake": "Reuse documented"
+    },
+    {
+      "slug": "tdc-admet",
+      "identifier": "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da",
+      "name": "TDC ADMET",
+      "edition": "Benchmark group",
+      "report_year": null,
+      "source_type": "Living resource",
+      "domain": "Drug discovery",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3336",
+        "label": "Drug discovery"
+      },
+      "stage": "Prediction",
+      "question": "What does a result on one molecular property tell you about the rest?",
+      "keywords": [
+        "Therapeutics Data Commons",
+        "pharmacology",
+        "scaffold split",
+        "molecular properties",
+        "compound",
+        "endpoint",
+        "time",
+        "ADMET",
+        "compounds"
+      ],
+      "basis": "The MolE study used TDC ADMET tasks. Its comparison cites dated snapshots of the leaderboard.",
+      "finding": "The leaderboard accepts submissions covering only some endpoints. Teams can appear on the same platform while answering different questions.",
+      "limit": "One assay leaves other ADMET properties open. Performance on a scaffold split also depends on the chemical space represented.",
+      "check": "Which endpoint, split and metric resemble the compounds and measurements you expect next?",
+      "sources": [
+        {
+          "title": "ADMET Benchmark Group",
+          "url": "https://tdcommons.ai/benchmark/admet_group/overview/",
+          "locator": "ADMET Benchmark Group, paragraphs after code example and Benchmark Data Summary tables",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development",
+          "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/4c56ff4ce4aaf9573aa5dff913df997a-Abstract-round1.html",
+          "locator": "§3 Leaderboards and §4.1 pp. 5–7, Table 2 Caco2, Lipo and LD50 rows. §4.2 and Fig. 4/Table 3 p. 8.",
+          "role": "Context"
+        },
+        {
+          "title": "MolE evaluation on TDC tasks",
+          "url": "https://doi.org/10.1038/s41467-024-53751-y",
+          "locator": "ADMET tasks and leaderboard comparison, Table 1.",
+          "role": "Reuse example",
+          "year": 2024,
+          "component": "ADMET tasks",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "format": "Brief",
+      "design": "Living platform",
+      "design_note": "The live page can change. We also link the 2021 paper, which uses its own snapshot and scoring conditions.",
+      "event": "Live page",
+      "reference_year": 2021,
+      "uptake": "Reuse documented"
+    },
+    {
+      "slug": "cache-1",
+      "identifier": "urn:uuid:cc33ceb2-28f2-4d62-878a-e89beae11f9a",
+      "name": "CACHE Challenge 1",
+      "edition": "First assessment",
+      "report_year": 2024,
+      "source_type": "Study",
+      "domain": "Drug discovery",
+      "edam": {
+        "uri": "http://edamontology.org/topic_3336",
+        "label": "Drug discovery"
+      },
+      "stage": "Prediction",
+      "question": "What did the experimental follow-up actually confirm?",
+      "keywords": [
+        "binding",
+        "ligand",
+        "small molecules",
+        "prospective validation",
+        "screening"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "Of 1,955 compounds tested initially, 73 advanced on the first assay. The researchers ultimately reported convincing support for seven chemical series across two assays.",
+      "limit": "The numerator counts series and the starting denominator counts molecules. Dividing one by the other would give a misleading hit rate.",
+      "check": "How many individual compounds were eligible for, and received, the same follow-up?",
+      "sources": [
+        {
+          "title": "CACHE Challenge #1: Targeting the WDR Domain of LRRK2, A Parkinson’s Disease Associated Protein",
+          "url": "https://doi.org/10.1021/acs.jcim.4c01267",
+          "locator": "Results pp. 4–6 (D–F), Table 1 p. 6, Fig. 5 pp. 7–8, Discussion p. 10.",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "Results of CACHE Challenge #1",
+          "url": "https://cache-challenge.org/results-cache-challenge-1",
+          "locator": "Paragraphs on advancement to Round 2, common-set enrichment, Summary of experimental results and Summary of computational methods",
+          "role": "Context"
+        },
+        {
+          "title": "CACHE Challenge 2 results",
+          "url": "https://cache-challenge.org/results-cache-challenge-2",
+          "locator": "Official results for a subsequent challenge in this series.",
+          "role": "Context"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        }
+      ],
+      "format": "Brief",
+      "design": "Recurring challenge",
+      "design_note": "Several teams took part in the first experimental comparison. CACHE subsequently ran another round with a different target.",
+      "event": "Challenge edition",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "lab-bench",
+      "identifier": "urn:uuid:81424adb-5ffc-4452-a606-a23f33060f31",
+      "name": "LAB-Bench",
+      "edition": "v3",
+      "report_year": 2024,
+      "source_type": "Preprint",
+      "domain": "Bioinformatics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0091",
+        "label": "Bioinformatics"
+      },
+      "stage": "Agent evaluation",
+      "question": "Could a model answer without seeing the options?",
+      "keywords": [
+        "LLM",
+        "multiple choice",
+        "biology",
+        "abstention",
+        "language model",
+        "research",
+        "AI",
+        "LabBench",
+        "open ended",
+        "LLMs"
+      ],
+      "basis": "A later preprint evaluated a subset of LAB-Bench. Its score covers only the selected questions.",
+      "finding": "Models often abstained on lookup questions. In a small comparison across three categories, removing the answer choices generally lowered performance.",
+      "limit": "The systems had different tools and attempted different fractions of questions. Sixteen questions exceeded one model’s input limit and counted as abstentions.",
+      "check": "Could the model produce and justify the answer without seeing the options?",
+      "sources": [
+        {
+          "title": "LAB-Bench: Measuring Capabilities of Language Models for Biology Research",
+          "url": "https://arxiv.org/abs/2407.10362v3",
+          "locator": "Table 1 p. 5, §§2.2–2.4, §§3.1–3.5, Table 5 p. 26, Appendix D.3–D.4 and E pp. 38–40",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "LLMs Outperform Experts on Challenging Biology Benchmarks",
+          "url": "https://arxiv.org/abs/2505.06108v3",
+          "locator": "Abstract and LAB-Bench subset analysis.",
+          "role": "Reuse example",
+          "year": 2025,
+          "component": "Task subset",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Reuse documented"
+    },
+    {
+      "slug": "biobasicsbench",
+      "identifier": "urn:uuid:050092a8-5375-4a05-ba10-91c004fe4869",
+      "name": "BioBasicsBench",
+      "edition": "November report",
+      "report_year": 2026,
+      "source_type": "Report",
+      "domain": "Bioinformatics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0091",
+        "label": "Bioinformatics"
+      },
+      "stage": "Agent evaluation",
+      "question": "Can an agent tell when the evidence runs out?",
+      "keywords": [
+        "raw data",
+        "interpretation",
+        "images",
+        "AI",
+        "laboratory reasoning",
+        "rubric"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "The developer reported 66.7% mean credit for one configuration. A worked example shows how an agent could group visual observations correctly and still misinterpret them.",
+      "limit": "Partial credit counts towards the mean. The many runs cover related models and settings on the same 100 tasks.",
+      "check": "How many tasks received full credit, and who checked the interpretation?",
+      "sources": [
+        {
+          "title": "Measuring how AI agents handle everyday wet-lab science",
+          "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+          "locator": "6 Nov 2026, Inside BioBasicsBench, Results, Performance at xhigh reasoning effort table, Where models still fall short",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "lifescibench",
+      "identifier": "urn:uuid:f094370d-1993-42e6-9828-2df9539bdd69",
+      "name": "LifeSciBench",
+      "edition": "v1",
+      "report_year": 2026,
+      "source_type": "Preprint",
+      "domain": "Bioinformatics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0091",
+        "label": "Bioinformatics"
+      },
+      "stage": "Agent evaluation",
+      "question": "How often does an answer with partial credit actually pass?",
+      "keywords": [
+        "biology",
+        "applied research",
+        "AI",
+        "rubric",
+        "pass rate",
+        "language model",
+        "agent",
+        "LLM",
+        "trust"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "GPT-Rosalind averaged 57.6% of the available rubric credit and passed 36.1% of tasks. Both figures describe the same responses.",
+      "limit": "A mean gives credit for partly correct work. A pass rate depends on where the authors set the threshold. Neither measures time saved by a research team.",
+      "check": "Could a passing answer still omit the one caveat that changes a decision?",
+      "sources": [
+        {
+          "title": "LifeSciBench: Evaluating Language Models on Realistic, Expert-Level Tasks in the Life Sciences",
+          "url": "https://doi.org/10.64898/2026.08.13.744657",
+          "locator": "v1, Fig. 2 p. 5, Table 2 p. 7, §§4.1–4.2 pp. 9–10, §5 p. 10, Fig. 6 p. 12, §5.1.2 p. 14, Appendix A.4 and Fig. 8",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "bixbench",
+      "identifier": "urn:uuid:404b6486-eeb8-4b26-ae41-a3768983bbaa",
+      "name": "BixBench",
+      "edition": "v3",
+      "report_year": 2025,
+      "source_type": "Preprint",
+      "domain": "Bioinformatics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0091",
+        "label": "Bioinformatics"
+      },
+      "stage": "Agent evaluation",
+      "question": "Can an agent recover an answer from the data alone?",
+      "keywords": [
+        "bioinformatics",
+        "computational biology",
+        "data analysis",
+        "open answer",
+        "AI",
+        "LLM",
+        "open ended",
+        "agent",
+        "reproducibility"
+      ],
+      "basis": "The K-Dense Analyst and Bioinfoysis reports both include BixBench evaluations. Check the version and grading rules before comparing them.",
+      "finding": "Claude 3.5 Sonnet and GPT-4o reached 21% and 15% open-answer accuracy in this version. Scores rose when the authors offered choices and removed the option to abstain.",
+      "limit": "Several questions can share a scenario. Treating every question as an independent experiment overstates the variety of evidence.",
+      "check": "Does your workflow supply candidate answers, and would you rather have the system abstain than guess?",
+      "sources": [
+        {
+          "title": "BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology",
+          "url": "https://arxiv.org/abs/2503.00096v3",
+          "locator": "pp. 4–8, §§3.1.3, 3.2.4, 4.1 and 5.1.2, Figs. 3–5",
+          "role": "Primary comparison"
+        },
+        {
+          "title": "K-Dense Analyst",
+          "url": "https://arxiv.org/abs/2508.07043v2",
+          "locator": "Abstract, BixBench evaluation.",
+          "role": "Reuse example",
+          "year": 2025,
+          "component": "Evaluation tasks",
+          "author_overlap": "Unassessed"
+        },
+        {
+          "title": "Bioinfoysis technical report",
+          "url": "https://arxiv.org/abs/2609.03871v2",
+          "locator": "Abstract, BixBench evaluation.",
+          "role": "Reuse example",
+          "year": 2026,
+          "component": "Evaluation tasks",
+          "author_overlap": "Unassessed"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Multiple reuse studies"
+    },
+    {
+      "slug": "biomnibench-da",
+      "identifier": "urn:uuid:ab741517-af41-4bed-9293-d1a6742398d3",
+      "name": "BiomniBench-DA",
+      "edition": "Paper v2",
+      "report_year": 2026,
+      "source_type": "Preprint",
+      "domain": "Bioinformatics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0091",
+        "label": "Bioinformatics"
+      },
+      "stage": "Agent evaluation",
+      "question": "Did the model improve, or did its working environment change?",
+      "keywords": [
+        "AI",
+        "research agent",
+        "workflow",
+        "judge",
+        "data analysis",
+        "harness",
+        "LLM",
+        "reproducibility"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "GPT-5.5 scored above GPT-5.4 with Terminus-2. Their numerical order reversed with the Codex CLI.",
+      "limit": "Configured reasoning effort also changed. The judge evaluated a self-report, which can differ from an independent record of execution.",
+      "check": "Were the tools, reasoning budget and evaluation criteria held fixed?",
+      "sources": [
+        {
+          "title": "BiomniBench: Process-level Evaluation of LLM Agents for Real-world Biomedical Research",
+          "url": "https://doi.org/10.64898/2026.05.12.724604",
+          "locator": "v2, §2.2 pp. 4–5, §3.2 and Tables 1–2 pp. 6–7, Appendix A.1 p. 11 and Appendix B Table 3 p. 17",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    },
+    {
+      "slug": "bioresearchbench",
+      "identifier": "urn:uuid:79176279-3cb0-41f4-8e0d-fb9241ae43d7",
+      "name": "BioResearchBench",
+      "edition": "v1",
+      "report_year": 2026,
+      "source_type": "Preprint",
+      "domain": "Bioinformatics",
+      "edam": {
+        "uri": "http://edamontology.org/topic_0091",
+        "label": "Bioinformatics"
+      },
+      "stage": "Agent evaluation",
+      "question": "Could a full-credit answer still worry an expert?",
+      "keywords": [
+        "biological interpretation",
+        "research agent",
+        "AI",
+        "rubric",
+        "reliability",
+        "LLM",
+        "trust",
+        "scientific validity"
+      ],
+      "basis": "We have not assessed reuse beyond the cited comparison. This leaves community uptake open.",
+      "finding": "On task 690, experts still raised scientific concerns about two answers that received full credit.",
+      "limit": "The benchmark selected tasks partly on one system’s failures. Timeouts were excluded at rates that differed between systems.",
+      "check": "Which errors would change your conclusion even if the answer passed the rubric?",
+      "sources": [
+        {
+          "title": "BioResearchBench: 50 Long Horizon Biology Research Tasks",
+          "url": "https://doi.org/10.64898/2026.10.28.762290",
+          "locator": "v1, Fig. 1 and Methods pp. 3–6, Figs. 4–6 pp. 9–11, Table 1 p. 13, task 690 pp. 18–20, discussion p. 26, limitations and disclosures p. 29, Fig. S1 p. 32",
+          "role": "Primary comparison"
+        }
+      ],
+      "reviewed": "2026-12-12",
+      "review": "Editorial draft",
+      "changes": [
+        {
+          "date": "2026-12-12",
+          "note": "First local edition. Scientific sign-off pending."
+        },
+        {
+          "date": "2026-12-12",
+          "note": "v0.2.0 · Added searchable terms."
+        }
+      ],
+      "format": "Brief",
+      "design": "Benchmark study",
+      "design_note": "",
+      "event": "Benchmark introduction",
+      "reference_year": null,
+      "uptake": "Uptake unassessed"
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "cell-lines",
+      "topic": "Virtual cells",
+      "title": "Will a prediction travel to a new cell line?",
+      "hook": "Your colleague points to a strong result in the Virtual Cell Challenge. Before you trust it for your cells, ask which year.",
+      "sides": [
+        {
+          "record": "virtual-cell-2025",
+          "heading": "A new target in familiar cells",
+          "note": "Teams saw how H1 cells responded to some perturbations. They had to predict the response to others in the same cell line.",
+          "where": "Challenge design and §§3–5"
+        },
+        {
+          "record": "virtual-cell-2026",
+          "heading": "A new cellular context",
+          "note": "For each line, Arc supplied control cells and targets. Teams could bring their own data. Public screens already covered 299 of 300 test targets in other lines, and 21 had been studied in one of the test lines.",
+          "where": "What we asked this year and Results"
+        }
+      ],
+      "bridge": "The task changed, and so did the scoring rules. A difference between the two winning scores cannot tell you how much the models improved. For a new cell line, start with the 2026 evidence on what varied between lines.",
+      "ask": "If a model gave nearly the same answer for every cell line, which parts of the test could it still do well on?",
+      "facilitator": "A shared response can help identify which perturbation occurred. Ask what changed specifically in this line. Correctly identifying the perturbation leaves that question open."
+    },
+    {
+      "slug": "rare-cells",
+      "topic": "Single-cell biology",
+      "title": "Where did the rare cells go?",
+      "hook": "One lab sees a small population. Once two studies share a map and a set of labels, the population has disappeared. There are two places to look.",
+      "sides": [
+        {
+          "record": "scib",
+          "heading": "Check the map",
+          "note": "The integration step changes which cells look like neighbours. In one immune atlas comparison, a highly ranked method merged distinct populations found in just one study.",
+          "where": "Table 1 and Figures 2–3"
+        },
+        {
+          "record": "open-problems",
+          "heading": "Check the labels",
+          "note": "Open Problems tests how well labels transfer between batches annotated with matching cell types. If your rare state has no label of its own in that list, the score cannot tell you whether the method would recognise it as new.",
+          "where": "Label Projection, task description and metric definitions"
+        }
+      ],
+      "bridge": "Look for the cells twice. Did their neighbours change when you combined the studies? If they still sit together, was there a label that could have distinguished them? These are two possible explanations to investigate in your data.",
+      "ask": "Can you still pick out those cells in the original study, on the joint map and in the final labels?",
+      "facilitator": "Ask whether the state was represented in the reference at all. Giving each known class equal weight can expose poor performance on rare classes. It cannot create a missing class."
+    },
+    {
+      "slug": "enzyme",
+      "topic": "Proteins",
+      "title": "Does a convincing fold tell me which variants will work?",
+      "hook": "The structure on the slide looks plausible. The next slide ranks variants of your enzyme. Which result supports that ordering?",
+      "sides": [
+        {
+          "record": "casp16",
+          "heading": "Choosing a structure",
+          "note": "The monomer assessment compared predicted structures. Even a team that submitted a good fold could struggle to pick its best model.",
+          "where": "Section 2.6 and Figure 6C–D"
+        },
+        {
+          "record": "proteingym",
+          "heading": "Ranking variants",
+          "note": "The comparison changes with the property. ProteinMPNN ranked variants better than GEMME on average for stability. GEMME came out ahead for activity in a different group of assays.",
+          "where": "Table A7, page 40"
+        }
+      ],
+      "bridge": "Even a correct overall fold can leave local geometry uncertain. To judge a ranking for catalytic activity, look for measured activity and check which residue positions the model had already seen. These studies tested different predictions.",
+      "ask": "If the paper showed only a stability column, what evidence would you still need for activity?",
+      "facilitator": "Listen for two checks. Was activity measured for relevant variants? Did training include other substitutions at the same positions? The stability and activity columns average different groups of assays."
+    },
+    {
+      "slug": "agent",
+      "topic": "Research agents",
+      "title": "Can I trust an agent to repeat my analysis?",
+      "hook": "An agent produces a figure that looks just like the published one. You want to hand the workflow to a colleague. What could still go wrong?",
+      "sides": [
+        {
+          "record": "scbench-long",
+          "heading": "Will it work again?",
+          "note": "The leading configuration solved eight of 21 tasks at least once. Only two passed on all three attempts. Those 21 tasks came from five studies.",
+          "where": "Tables 1–2, pages 5–6"
+        },
+        {
+          "record": "liu-single-cell",
+          "heading": "Did it recover the biology?",
+          "note": "Agreement with the reference analysis tracked the biological score closely for DestVI. For Scanorama, the authors found no clear relationship. The scores covered a narrow range.",
+          "where": "Figure 3b–d, pages 9–10"
+        }
+      ],
+      "bridge": "One successful run leaves repeatability open. A close match to a reference script still leaves you a biological result to check. The studies ask different questions and use different tasks.",
+      "ask": "Which biological observation would you want a colleague to recover on a second run?",
+      "facilitator": "Ask for a repeatability criterion and a separate biological check. Someone might require the same conclusion across runs and also check that the analysis preserves a known cell population."
+    },
+    {
+      "slug": "compounds",
+      "topic": "Drug discovery",
+      "title": "Can I trust the order of my compound shortlist?",
+      "hook": "A paper reports a strong ADMET result. You have room on the shortlist for only a few compounds. Start by finding the property behind the headline.",
+      "sides": [
+        {
+          "record": "tdc-admet",
+          "heading": "Which property was tested?",
+          "note": "Teams can submit results for selected endpoints. The benchmark group lists the split and metric for each task. Check which of those results actually appear in the paper.",
+          "where": "ADMET Benchmark Group and Benchmark Data Summary"
+        },
+        {
+          "record": "openadmet-expansionrx",
+          "heading": "How well did the ranking travel?",
+          "note": "The winner made similar average errors on two log scales but ranked LogD more reliably. Solubility covered a narrower range. Most values clustered above 200 µM or below 5 µM, and the model struggled to order the more soluble compounds.",
+          "where": "Assessment v2, PDF pages 14 and 23, Figure 3C–D"
+        }
+      ],
+      "bridge": "The first comparison helps you identify a relevant task. The second shows how an average error can conceal a weak ordering. A scaffold split and a split by time challenge a model in different ways.",
+      "ask": "What would happen to your shortlist if the order were wrong only among the highest-ranked compounds?",
+      "facilitator": "A model can separate high from low solubility and still miss the order among the most soluble compounds. The two ranges describe groups of measured values. The authors excluded measurements reported only as bounds."
+    },
+    {
+      "slug": "mixtures",
+      "topic": "RNA measurements",
+      "title": "If the samples are in order, is the size of the change right?",
+      "hook": "A series of mixtures gives you an answer key. The question is how much of that key the analysis recovered.",
+      "sides": [
+        {
+          "record": "cellbench",
+          "heading": "Recovering a sequence",
+          "note": "SLICER placed samples on the right paths while struggling with their order. Monocle2 recovered the order well but crowded samples near the ends of an evenly spaced series.",
+          "where": "Figure 4a–c"
+        },
+        {
+          "record": "seqc",
+          "heading": "Recovering the amount",
+          "note": "In the RNA-seq comparison, workflows could put mixtures in the correct order while missing the size of the change. Filtering also changed which genes counted.",
+          "where": "Figures 3–5"
+        }
+      ],
+      "bridge": "Both studies use mixtures, but the first asks about positions along a trajectory and the second about RNA abundance. Knowing that one sample comes before another leaves the distance between them open.",
+      "ask": "Which conclusion in your study would change if every sample stayed in order but the gaps were wrong?",
+      "facilitator": "Ask someone to put 1, 2, 3 beside 1, 2, 10. The order is identical. The distances differ. In the two studies the distances refer to different quantities."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scIB · Atlas integration · Life Science Benchmarks</title>
+<meta name="description" content="Which differences should survive atlas integration? Across paired comparisons, scaling improved batch removal in 79% and reduced biological conservation in 72%.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/benchmarks/scib.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8", "@type": "Article", "about": {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, "citation": [{"@id": "https://doi.org/10.1038/s41592-021-01336-8", "@type": "CreativeWork", "description": "Primary comparison \u00b7 pp. 42\u201345, Table 1, Figs. 2\u20133, p. 49, Methods \u201cRanking and metric aggregation\u201d, supplement pp. 6\u20137.", "name": "Benchmarking atlas-level data integration in single-cell genomics"}, {"@id": "https://doi.org/10.1038/s41592-023-02035-2", "@type": "CreativeWork", "description": "Reuse example \u00b7 Methods, integration evaluation using scIB v1.0.0.", "name": "Population-level integration of single-cell datasets enables multi-scale analysis across samples"}, {"@id": "https://doi.org/10.1038/s41467-026-69696-3", "@type": "CreativeWork", "description": "Reuse example \u00b7 Methods, integration metrics implemented with scIB.", "name": "CAMEX multi-species integration"}], "creativeWorkStatus": "Editorial draft", "dateModified": "2026-12-12", "description": "Across paired comparisons, scaling improved batch removal in 79% and reduced biological conservation in 72%. The two percentages describe separate outcomes. They do not measure the percentage of cells lost.", "headline": "Which differences should survive atlas integration?", "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "http://www.w3.org/ns/prov#wasDerivedFrom": [{"@id": "https://doi.org/10.1038/s41592-021-01336-8"}, {"@id": "https://doi.org/10.1038/s41592-023-02035-2"}, {"@id": "https://doi.org/10.1038/s41467-026-69696-3"}], "identifier": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8", "inLanguage": "en", "isPartOf": {"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, "keywords": ["Luecken", "scRNA-seq", "batch effects", "scaling", "atlas", "batch correction", "integration", "Harmony", "integrate", "rare cell state", "rare cells", "rare population", "merging single cell data", "atlas integration"], "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "scIB \u00b7 Atlas integration", "url": "https://michalie.github.io/life-science-benchmarks/benchmarks/scib.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>Single-cell biology &nbsp; / &nbsp; Pipeline</span></div>
+<article class="sheet">
+<div class="byline"><strong>scIB</strong><span>Atlas integration</span><span>Study · 2021</span><span>Guide</span></div>
+<h1>The batches finally mix. Where did the rare cells go?</h1>
+<div class="layout">
+<div class="prose">
+<p class="intro">Your two studies now sit neatly on top of each other. The small population seen in just one study has disappeared. Did you remove a technical artefact or the population you came to study?</p>
+<p>The scIB team compared 68 combinations of methods and preprocessing across 13 atlas integration tasks. A familiar choice, scaling the input features, pushed two goals in different directions.</p>
+<table id="comparison" aria-describedby="caption">
+<thead><tr><th scope="col">After scaling</th><th scope="col">Share of comparisons</th></tr></thead>
+<tbody><tr><th scope="row">Better batch removal</th><td>79%</td></tr>
+<tr><th scope="row">Lower conservation of biology</th><td>72%</td></tr>
+</tbody>
+</table>
+<small id="caption">These percentages count comparisons. Each row asks a separate question, and the same comparison can contribute to both.</small>
+<p>In the human immune task, Harmony ranked among the leaders while bringing together distinct populations that appeared in only one study. A high overall score can coexist with the loss of a distinction that matters to you.</p><div class="trust"><h2>Before trusting a score</h2><p>Name the cell populations you need to keep apart. Look at their markers and their neighbours before and after integration.</p></div>
+</div>
+<aside aria-labelledby="closer">
+<div class="eyebrow">A closer look · Atlas integration</div>
+<h2 id="closer">A confounded comparison</h2>
+<p>Imagine all treated samples came from one lab and every control came from another.</p><dl><div><dt>Mixing</dt><dd>Can you still tell which lab produced each cell?</dd></div><div><dt>Biology</dt><dd>Can you still distinguish the states you expected to find?</dd></div></dl><p>With treatment and laboratory perfectly aligned, the data alone cannot tell you which difference you removed.</p></aside>
+</div>
+<a class="paired" href="../compare/rare-cells.html"><span class="eyebrow">Read together · scIB &amp; Open Problems</span><b>Where did the rare cells go? →</b></a><details id="evidence"><summary>Check the evidence <span class="summary-count">3 sources</span></summary>
+<div class="notes"><div><p>The comparison included gene expression, chromatin accessibility and simulated data. The authors report the scaling percentages alongside Figure 3b. The paired comparisons vary by preprocessing and method.</p><p>The laboratory example illustrates confounding. It is separate from the human immune atlas result. The paper appeared online in 2021 and in the January 2022 issue.</p></div>
+<ol><li><a href="https://doi.org/10.1038/s41592-021-01336-8">Benchmarking atlas-level data integration in single-cell genomics</a><small>Primary comparison</small><small>pp. 42–45, Table 1, Figs. 2–3, p. 49, Methods “Ranking and metric aggregation”, supplement pp. 6–7.</small></li><li><a href="https://doi.org/10.1038/s41592-023-02035-2">Population-level integration of single-cell datasets enables multi-scale analysis across samples</a><small>Reuse example · 2023 · Integration metrics · Shares authors with the original paper</small><small>Methods, integration evaluation using scIB v1.0.0.</small></li><li><a href="https://doi.org/10.1038/s41467-026-69696-3">CAMEX multi-species integration</a><small>Reuse example · 2026 · Integration metrics</small><small>Methods, integration metrics implemented with scIB.</small></li></ol></div>
+</details>
+<details id="use"><summary>Community use <span class="summary-count">Multiple reuse studies</span></summary><p>Two later studies used scIB metrics on their own data. The population-level study shares authors with the original comparison. CAMEX evaluated integration across species. <a href="../about.html#use">How we describe use</a></p></details><details id="cite"><summary>Record, citation &amp; changes</summary>
+<p>Michaela Liegertová. scIB (Atlas integration). <em>Life Science Benchmarks</em>, v0.6.0. Community preview. 12 Dec 2026. Original text · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Record ID <code>urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8</code> · <a href="http://edamontology.org/topic_4028">Single-cell sequencing (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
+<p>12 Dec 2026 · v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified.</p><p>12 Dec 2026 · First local edition. Scientific sign-off pending.</p></details>
+<div class="review">Editorial check 12 Dec 2026 · Editorial draft <a href="../walkthrough.html#scib">Single-cell walkthrough →</a></div>
+</article>
+<div class="next"><span>Read next</span><a href="virtual-cell-2026.html">Virtual Cell Challenge →</a><a href="cellbench.html">CellBench →</a><a href="scbench-long.html">scBench-Long →</a></div></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

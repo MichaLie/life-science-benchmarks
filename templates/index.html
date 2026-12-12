@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% macro shortcut(url,label,name) -%}
+<a href="{{url.removeprefix(base)}}" aria-label="{{label}} · {{name}}">{{label}}{% if url.removeprefix(base).startswith('https:') %} <span aria-hidden="true">↗</span>{% endif %}</a>
+{%- endmacro %}
+{% macro missing() %}<span class="missing" aria-label="No link recorded" title="No link recorded">—</span>{% endmacro %}
+{% block body %}
+{% include "front.html" %}
+<section id="catalogue" aria-labelledby="index-title">
+<div class="line"><h2 id="index-title">Benchmark index</h2>
+<a class="quiet" href="about.html#index">How to read the index <span aria-hidden="true">↗</span></a></div>
+<noscript><p>All entries and their sources are available below. Enable JavaScript for filters or download the <a href="index.csv">CSV</a>.</p></noscript>
+<form id="filters" data-year="{{year}}" data-scorable='{{scorable|tojson}}' class="with-js" role="search" autocomplete="off">
+<div class="find"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><input aria-label="Search the benchmark index" name="q" type="search" placeholder="Search benchmarks, tools, questions or DOIs…" autocomplete="off" aria-keyshortcuts="/"><kbd>/</kbd></div>
+<details class="advanced"><summary>More filters</summary><div>
+{% for name,label,values in [('domain','All fields',domains),('stage','All stages',stages),('tool','Tool type',tests.values()|map(attribute='tool')|unique|sort),('access','Testing options',labels),('gate','Access conditions',tests.values()|map(attribute='gate')|unique|sort),('result_kind','Result type',result_kinds),('design','All designs',kinds),('uptake','Reuse evidence',use),('when','Report date',years)] %}
+<select aria-label="{{label}}" name="{{name}}"><option value="">{{label}}</option>
+{% if name=='when' %}<optgroup label="This year">{% for val in ['Benchmark introduction','Challenge edition','Assessment'] %}<option value="{{val}}">{{val}} · {{year}}</option>{% endfor %}</optgroup><optgroup label="Report year">
+{% elif name=='access' %}<option value="scorable">Score, try or submit</option>{% endif %}
+{% for val in values %}<option value="{{val}}">{{labels[val] if name=='access' else val}}</option>{% endfor %}{% if name=='when' %}</optgroup><option value="Live page">Live resources</option>{% endif %}</select>
+{% endfor %}
+</div></details>
+<div class="quick" role="group" aria-label="Quick filters">
+{% for key,label in lenses.items() %}
+<button data-lens="{{key}}" aria-pressed="{{'false' if key else 'true'}}" type="button">{{label}} <b>{{projects|selectattr('lenses','contains',key)|list|length}}</b></button>
+{% endfor %}
+</div>
+</form>
+<section id="more-results" hidden aria-label="Related reading"></section>
+<div class="bar with-js"><div class="count"><span id="results" role="status" aria-live="polite">{{projects|length}} entries</span> <button type="button" class="text-btn" id="reset" hidden>Clear filters ×</button></div>
+<div class="tools"><label>Sort by <select id="sort"><option value="">Guide order</option><option value="az">Name A–Z</option><option value="latest">Newest report</option><option value="oldest">Oldest report</option><option value="use">Reuse evidence</option><option value="domain">Field</option></select></label>
+<button id="export" class="text-btn" type="button">Export CSV <span aria-hidden="true">↓</span></button></div></div>
+<div class="hint test-shortcuts" id="test-tip" hidden>
+<button class="text-btn" type="button" id="scorable">Tests I can score, try or submit</button>
+<button class="text-btn" type="button" id="methods">Methods and servers</button>
+<a href="test.html">What access do I need?</a></div>
+<p class="hint" id="tip" hidden></p>
+<div class="index-list">
+<div class="column-labels"><span>Benchmark &amp; question</span><span>Field · Stage</span><span>Results</span><span>Test my tool</span><span>Read</span></div>
+<ul id="rows">
+{% for r in projects %}
+{% set primary = (r.reading_urls or r.test_urls or [r.result_url])|first %}
+<li data-index="{{loop.index0}}" id="item-{{r.slug}}">
+<div class="record">
+<div class="leadcell"><a class="record-name" href="{{primary.removeprefix(base)}}">{{r.name}}</a>
+<div class="question">{{r.question}}</div>
+{% if r.edition_note %}<div class="edition-note">{{r.edition_note}}</div>{% endif %}</div>
+<div class="domain"><strong>{{r.domain}}</strong><span>{{r.stage}}</span>
+<span class="detail-note" hidden></span></div>
+<div class="paths-cell">{% if r.result_url %}<span class="path-kind">Results</span>{{shortcut(r.result_url,('Table · '~r.report_years[0] if r.result_kind=='Worked table' and r.editions|length>1 else r.result_kind),r.name)}}{% else %}{{missing()}}{% endif %}</div>
+<div class="paths-cell">{% if r.tests %}<span class="path-kind">Test my tool</span>
+{% for id in r.tests %}<div class="test-option">{{shortcut(r.test_urls[loop.index0],r.route_labels[loop.index0],r.name)}}<span hidden>{{tests[id].gate}}</span></div>{% endfor %}
+{% else %}{{missing()}}{% endif %}</div>
+<div class="paths-cell">{% if r.editions %}<span class="path-kind">Read</span>
+{% for id in r.editions %}{% set ed=by[id] %}
+{{shortcut(r.reading_urls[loop.index0],ed.format~' · '~(ed.report_year or 'Live'),r.name)}}
+{% endfor %}{% else %}{{missing()}}{% endif %}</div>
+</div></li>
+{% endfor %}
+</ul>
+<div id="empty" hidden><h3>No matching index entries</h3><p>Try a shorter term or remove a filter. You can also <a href="questions.html">browse by question</a> or <a href="about.html#resources">look beyond this index</a>.</p><p id="resource-hint" hidden></p><button class="text-btn" type="button" id="empty-reset">Show all entries</button></div>
+</div>
+</section>
+<div class="footnote">Each row gathers the links we have for one benchmark, study or collection. A dash means we haven’t listed a link. A snapshot shows results on the date checked. An arrow ↗ opens an external source. <a href="about.html#index">How we group entries</a> · <a href="about.html#use">Evidence of reuse</a></div>
+<script id="extras-data" type="application/json">{{[boards,tests]|tojson}}</script>
+<script id="export-cols" type="application/json">{{cols|tojson}}</script>
+<script id="search-data" type="application/json">{{rows|tojson}}</script>
+<script id="directory-data" type="application/json">{{index|tojson}}</script>
+{% endblock %}

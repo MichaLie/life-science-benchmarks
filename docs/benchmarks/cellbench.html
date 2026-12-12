@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CellBench · Mixture controls · Life Science Benchmarks</title>
+<meta name="description" content="Can a method find the right path and still put cells in the wrong order? SLICER found the correct paths in a mixture control comparison while misordering samples along them.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/benchmarks/cellbench.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064", "@type": "Article", "about": {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, "citation": [{"@id": "https://doi.org/10.1038/s41592-019-0425-8", "@type": "CreativeWork", "description": "Primary comparison \u00b7 Fig. 1d, Figs. 2\u20133, Fig. 4a\u2013c, Fig. 5c\u2013d, Fig. 6 and pp. 485\u2013486. Methods, Trajectory analysis through Performance summary, reporting summary pp. 1\u20132.", "name": "Benchmarking single cell RNA-sequencing analysis pipelines using mixture control experiments"}, {"@id": "https://doi.org/10.1101/2021.06.17.448895", "@type": "CreativeWork", "description": "Reuse example \u00b7 pp. 3, 8\u20139, 12\u201316, Figs. 4\u20135 and 7e.", "name": "Benchmarking UMI-based single cell RNA-sequencing preprocessing workflows"}, {"@id": "https://doi.org/10.1038/s41598-022-26434-1", "@type": "CreativeWork", "description": "Reuse example \u00b7 Synthetic mRNA mixture from the CellBench package, eight groups.", "name": "Correspondence analysis for dimension reduction, batch integration, and visualization of single-cell RNA-seq data"}], "creativeWorkStatus": "Editorial draft", "dateModified": "2026-12-12", "description": "SLICER found the correct paths in a mixture control comparison while misordering samples along them. Mixture proportions supply a known order. They cannot establish how fast a cell changes state in living tissue.", "headline": "Can a method find the right path and still put cells in the wrong order?", "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "http://www.w3.org/ns/prov#wasDerivedFrom": [{"@id": "https://doi.org/10.1038/s41592-019-0425-8"}, {"@id": "https://doi.org/10.1101/2021.06.17.448895"}, {"@id": "https://doi.org/10.1038/s41598-022-26434-1"}], "identifier": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064", "inLanguage": "en", "isPartOf": {"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, "keywords": ["trajectory", "pseudotime", "ground truth", "RNA mixtures", "single cell", "scRNA-seq", "Tian", "measurement", "SLICER", "Monocle2", "control", "cell trajectory", "cell order", "mixture controls"], "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "CellBench \u00b7 Mixture controls", "url": "https://michalie.github.io/life-science-benchmarks/benchmarks/cellbench.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>Single-cell biology &nbsp; / &nbsp; Measurement</span></div>
+<article class="sheet">
+<div class="byline"><strong>CellBench</strong><span>Mixture controls</span><span>Study · 2019</span><span>Guide</span></div>
+<h1>You found the right branch. Which way does it go?</h1>
+<div class="layout">
+<div class="prose">
+<p class="intro">The cells fall into two beautifully distinct branches. You’re ready to label the early and late states. How would you know if the cells along each branch were scrambled?</p>
+<p>Tian and colleagues used a clever stand-in for a biological time course. They mixed cells or RNA in known proportions. Now they had an answer key for the path each sample belonged to and where it should sit.</p>
+<table id="comparison" aria-describedby="caption">
+<thead><tr><th scope="col">What did the researchers check?</th><th scope="col">What happened in the comparison?</th></tr></thead>
+<tbody><tr><th scope="row">Did samples land on the right path?</th><td>SLICER placed all of them on the correct path in the illustrated comparison.</td></tr>
+<tr><th scope="row">Did they appear in the right order?</th><td>SLICER struggled to recover the sequence of mixtures.</td></tr>
+<tr><th scope="row">Which methods handled both path and order well?</th><td>Slingshot and Monocle2 performed well on both measures.</td></tr>
+<tr><th scope="row">Did the gaps reflect the design?</th><td>Monocle2 bunched samples near the ends of an evenly spaced series.</td></tr>
+</tbody>
+</table>
+<small id="caption">The study compared five trajectory methods across 683 combinations of analysis choices and datasets. The illustrations show selected combinations.</small>
+<p>If you want to separate branches, the first test is useful. If you want to say which change came first, you need the second. Even a perfect order leaves the timing open.</p><div class="trust"><h2>Before trusting a score</h2><p>Look at the answer key. Which features did the researchers know in advance, and which did they infer?</p></div>
+</div>
+<aside aria-labelledby="closer">
+<div class="eyebrow">A closer look · Mixture controls</div>
+<h2 id="closer">A clock made of mixtures</h2>
+<p>Imagine five samples containing increasing proportions of the same RNA source.</p><dl><div><dt>Known</dt><dd>The order in which the proportions increase.</dd></div><div><dt>Open</dt><dd>How quickly a cell would move through a real biological transition.</dd></div></dl><p>A method can recover the order of the tubes without telling you how much time passes between cell states.</p></aside>
+</div>
+<a class="paired" href="../compare/mixtures.html"><span class="eyebrow">Read together · CellBench &amp; SEQC</span><b>If the samples are in order, is the size of the change right? →</b></a><details id="evidence"><summary>Check the evidence <span class="summary-count">3 sources</span></summary>
+<div class="notes"><div><p>The researchers evaluated 683 combinations of normalisation, imputation and trajectory analysis across datasets. Figure 4 includes the best combinations selected for each method and dataset.</p><p>The analysis used an assigned root and matched inferred branches to known paths. The five-sample example illustrates the idea.</p></div>
+<ol><li><a href="https://doi.org/10.1038/s41592-019-0425-8">Benchmarking single cell RNA-sequencing analysis pipelines using mixture control experiments</a><small>Primary comparison</small><small>Fig. 1d, Figs. 2–3, Fig. 4a–c, Fig. 5c–d, Fig. 6 and pp. 485–486. Methods, Trajectory analysis through Performance summary, reporting summary pp. 1–2.</small></li><li><a href="https://doi.org/10.1101/2021.06.17.448895">Benchmarking UMI-based single cell RNA-sequencing preprocessing workflows</a><small>Reuse example · 2021 · Mixture data · Shares authors with the original paper</small><small>pp. 3, 8–9, 12–16, Figs. 4–5 and 7e.</small></li><li><a href="https://doi.org/10.1038/s41598-022-26434-1">Correspondence analysis for dimension reduction, batch integration, and visualization of single-cell RNA-seq data</a><small>Reuse example · 2023 · Mixture data</small><small>Synthetic mRNA mixture from the CellBench package, eight groups.</small></li></ol></div>
+</details>
+<details id="use"><summary>Community use <span class="summary-count">Multiple reuse studies</span></summary><p>Later studies compared UMI workflows and dimension reduction using CellBench data. The UMI study shares authors with the original study. <a href="../about.html#use">How we describe use</a></p></details><details id="cite"><summary>Record, citation &amp; changes</summary>
+<p>Michaela Liegertová. CellBench (Mixture controls). <em>Life Science Benchmarks</em>, v0.6.0. Community preview. 12 Dec 2026. Original text · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Record ID <code>urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064</code> · <a href="http://edamontology.org/topic_4028">Single-cell sequencing (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
+<p>12 Dec 2026 · v0.2.0 · Added dates and scope for later applications. Author overlap is flagged where verified.</p><p>12 Dec 2026 · First local edition. Scientific sign-off pending.</p></details>
+<div class="review">Editorial check 12 Dec 2026 · Editorial draft <a href="../walkthrough.html#cellbench">Single-cell walkthrough →</a></div>
+</article>
+<div class="next"><span>Read next</span><a href="virtual-cell-2026.html">Virtual Cell Challenge →</a><a href="scib.html">scIB →</a><a href="scbench-long.html">scBench-Long →</a></div></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

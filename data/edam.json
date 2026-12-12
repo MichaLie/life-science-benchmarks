@@ -1,0 +1,25 @@
+{
+  "version": "1.25-20260626T1230Z",
+  "source": "https://github.com/edamontology/edamontology/releases/download/1.25.20260626T1230Z/EDAM.owl",
+  "sha256": "278c5e606004c872311cd9d9d385eb578f01c1a3a38cb9ebeaa5e125e818ecc8",
+  "attribution": "EDAM contributors. Selected unmodified topic identifiers and labels.",
+  "terms_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "topics": {
+    "topic_0078": "Proteins",
+    "topic_0080": "Sequence analysis",
+    "topic_0082": "Structure prediction",
+    "topic_0091": "Bioinformatics",
+    "topic_0121": "Proteomics",
+    "topic_0622": "Genomics",
+    "topic_2640": "Oncology",
+    "topic_3050": "Biodiversity",
+    "topic_3173": "Epigenomics",
+    "topic_3174": "Metagenomics",
+    "topic_3308": "Transcriptomics",
+    "topic_3336": "Drug discovery",
+    "topic_3383": "Bioimaging",
+    "topic_3391": "Omics",
+    "topic_3572": "Data quality management",
+    "topic_4028": "Single-cell sequencing"
+  }
+}

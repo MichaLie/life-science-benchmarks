@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark access and comparison snapshots",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogue",
+    "version",
+    "modified",
+    "rights",
+    "license",
+    "access",
+    "boards"
+  ],
+  "properties": {
+    "catalogue": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^urn:uuid:"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modified": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "const": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rights": {
+      "type": "string",
+      "minLength": 1
+    },
+    "access": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/access"
+      }
+    },
+    "boards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/board"
+      }
+    }
+  },
+  "$defs": {
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "identifier",
+        "name",
+        "question",
+        "area",
+        "checked",
+        "org",
+        "scope",
+        "tool",
+        "access",
+        "gate",
+        "check",
+        "run",
+        "links"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^urn:uuid:"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checked": {
+          "type": "string",
+          "format": "date"
+        },
+        "org": {
+          "type": "string",
+          "minLength": 1
+        },
+        "guide": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "Self-score",
+            "Subset",
+            "Submit",
+            "Examples",
+            "Request",
+            "Index"
+          ]
+        },
+        "gate": {
+          "type": "string",
+          "enum": [
+            "Public",
+            "Sign-in",
+            "Hosted",
+            "By request",
+            "Mixed"
+          ]
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "type": "string",
+          "minLength": 1
+        },
+        "links": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "identifier",
+        "name",
+        "question",
+        "area",
+        "checked",
+        "operator",
+        "source",
+        "updated",
+        "route",
+        "metric",
+        "columns",
+        "rows",
+        "takeaway",
+        "limit"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^urn:uuid:"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checked": {
+          "type": "string",
+          "format": "date"
+        },
+        "operator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "updated": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block body %}
+<article class="hub">
+<header class="section-title"><div class="eyebrow">Test my own tool</div>
+<h1>Which benchmark can I run?</h1>
+<p>Choose a task that could expose a mistake you care about. Open a row for the files, scoring route, costs to check and limits. We checked the documentation and releases. We haven’t run these tests.</p>
+<details class="key"><summary>What can I score myself?</summary>
+<dl class="dictionary">
+<div><dt>Score it yourself</dt><dd>A documented route to score a defined release or development set. You may still need an account, computing time, an external judge or a paid service.</dd></div>
+<div><dt>Try a subset</dt><dd>Enough material for a pilot, sometimes with a separate reviewer. Some practice tasks sit entirely outside the scored set.</dd></div>
+<div><dt>Submit for scoring</dt><dd>An organiser scores your output. Check deadlines, eligibility and what becomes public before uploading anything.</dd></div>
+<div><dt>Inspect examples</dt><dd>Study the format and expected answers. We could not confirm a complete scoring route for these examples.</dd></div>
+<div><dt>Request access</dt><dd>Contact the organisers about access.</dd></div>
+<div><dt>Explore a collection</dt><dd>Follow the links to the individual tests that contribute to an aggregate score.</dd></div>
+</dl><p>A public download may have restrictions on reuse. Check the original terms before running a test. <a href="basics.html#open">How open is a benchmark?</a></p></details></header>
+<form id="finder" class="with-js" role="search" autocomplete="off">
+<div class="find"><input name="q" type="search" aria-label="Search tests" placeholder="Search tests, e.g. OmicsBench" aria-keyshortcuts="/"><kbd>/</kbd></div>
+{% for field,title in [('tool','All tools'),('area','All fields'),('access','Scoring route'),('gate','Access')] %}
+<select name="{{field}}" aria-label="{{title}}"><option value="">{{'Scoring' if field=='access' else title}}</option>
+{% for value in tests.values()|map(attribute=field)|unique|sort %}<option value="{{value}}">{{labels.get(value,value) if field=='access' else value}}</option>{% endfor %}</select>
+{% endfor %}</form>
+<div class="bar with-js"><div class="count"><span id="found" role="status"></span> <button type="button" class="text-btn" id="clear-tests" hidden>Clear filters ×</button></div><div class="tools">Try <a href="?q=omicsbench#finder">OmicsBench · 4 similar names</a><a href="?access=Self-score#finder">self-scoring</a><a href="?q=single-cell#finder">single-cell</a><a href="?tool=Method+or+server#finder">methods</a></div></div>
+<p id="omics-note" class="hint" hidden>Four projects have similar names. Michigan and AfterQuery test linked decisions. OmicVerse checks saved analysis objects. LatchBio pools eight benchmarks. SeedScientist asks sequence questions.</p>
+<noscript>All {{tests|length}} records follow. Open any row for details.</noscript>
+<section class="directory" aria-label="Testing routes">
+{% for r in tests.values() %}
+<details class="testitem" id="{{r.id}}" data-tool="{{r.tool}}" data-keywords="{{r.get('keywords',[])|join(' ')}}" data-area="{{r.area}}" data-access="{{r.access}}" data-gate="{{r.gate}}" data-identifier="{{r.identifier}}">
+<summary><span><b>{{r.name}}</b><span>{{r.question}}</span></span><span class="scope">{{r.scope}}</span><span class="route"><strong>{{labels[r.access]}}</strong>{{r.gate}} · {{r.tool}}</span></summary>
+<div class="testbody"><div><h2>What you can do</h2><p>{{r.run}}</p></div><div><h2>Before trusting a score</h2><p>{{r.check}}</p></div>
+<div class="sources">{% for text,url in r.links %}<a href="{{url}}">{{text}} ↗</a>{% endfor %}</div>
+<div class="testlinks"><small>{{r.org}} · Checked {{r.checked|nice}}</small><a href="test.html#{{r.id}}">Link to this test</a>
+{% if r.id=='cell-tracking-official' %}<a href="test.html#cell-tracking">Practise locally →</a>{% elif r.id=='cell-tracking' %}<a href="test.html#cell-tracking-official">Official submission →</a>{% endif %}
+{% set reading=r.get('guide') or reading_for.get(r.id) %}
+{% if reading %}<a href="{{link(reading)}}">{{'Different task set · ' if reading_for.get(r.id)!=reading else ''}}{{by[reading].name}} · {{by[reading].edition}} →</a>{% endif %}
+{% for b in boards.values() if b.route==r.id %}<a href="results.html#{{b.id}}">{{'Broader index' if b.id in ['biology','science'] else 'See comparison'}} →</a>{% endfor %}
+</div></div>
+</details>
+{% endfor %}
+</section>
+<p id="none-found" hidden>Try fewer filters or <a href="index.html#catalogue">browse the catalogue</a>. A missing entry means we haven’t listed a route for that search.</p>
+<div class="footnote">This selection overlaps the catalogue. It includes different releases of related projects. “Public” describes access to the named material, which may be a sample. <a download href="access.csv">Download directory CSV</a> · <a href="fieldwork.json" download>All details and sources</a></div>
+<section class="pilot"><h2>Write down the test before the run</h2>
+<p>“On <b>these cases</b>, using <b>these tools and this budget</b>, our system should do better than <b>this baseline</b> at <b>this specific job</b>.” Save the release, task IDs, settings, failed attempts, grader and cost. For an agent, keep its intermediate decisions. Could it recover after a mistake? Reserve fresh cases for the final comparison.</p>
+<a href="basics.html#open">What if your agent already knows the answers? →</a></section>
+</article>{% endblock %}

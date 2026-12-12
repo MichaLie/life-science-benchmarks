@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One single-cell study, four questions · Life Science Benchmarks</title>
+<meta name="description" content="Distinguish measurement, integration, prediction and interpretation in single-cell analysis.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" href="index.json" type="application/json">
+<link rel="describedby" href="metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/walkthrough.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:ea76facc-7d6a-55b4-8e74-e9faaaf95fca", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "Distinguish measurement, integration, prediction and interpretation in single-cell analysis.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:ea76facc-7d6a-55b4-8e74-e9faaaf95fca", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064"}, {"@id": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8"}, {"@id": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286"}, {"@id": "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Tutorial", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "One single-cell study, four questions", "teaches": "Distinguish measurement, integration, prediction and interpretation in single-cell analysis.", "timeRequired": "PT15M", "url": "https://michalie.github.io/life-science-benchmarks/walkthrough.html", "version": "0.6.0"}</script><script defer src="assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="index.html#catalogue">Search index</a>
+<a href="results.html">Compare</a>
+<a href="test.html">Test a tool</a>
+<a href="reading.html">Check a claim</a>
+<a href="basics.html">How it works</a>
+<a href="about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><article class="feature">
+<div class="eyebrow">Single-cell biology &nbsp; / &nbsp; Worked example</div>
+<h1>Did we find a rare cell state?</h1>
+<p class="duration">Allow 15 minutes · Read in pairs and compare interpretations</p>
+<p class="intro">A small group of cells appears in one lab’s data. After you combine two studies, it disappears. A model predicts a response in those cells, and an agent writes a convincing explanation. Which part of the story would you trust?</p>
+<p class="quiet">Four separate studies help us ask four different questions. The scenario is illustrative. The studies use different data.</p>
+<div class="steps">
+<section id="cellbench"><div class="num">01</div><div>
+<div class="eyebrow">Measurement</div><h2>Could the measurement reveal it?</h2><p>Start with something whose composition you know. In CellBench, a method could assign samples to the right branches and still scramble their order. A tidy plot can hide a faulty reconstruction.</p><p><strong>What did your controls establish about the distinctions you care about?</strong></p><a class="action" href="benchmarks/cellbench.html">Read CellBench →</a>
+</div></section><section id="scib"><div class="num">02</div><div>
+<div class="eyebrow">Pipeline</div><h2>Did integration erase it?</h2><p>If one lab has all the rare cells, source and cell state travel together. The scIB comparison shows how a choice that helps batches mix can also make biological differences harder to see.</p><p><strong>Can you still find those cells by their markers in each original study?</strong></p><a class="action" href="benchmarks/scib.html">Read scIB →</a>
+</div></section><section id="virtual-cell-2026"><div class="num">03</div><div>
+<div class="eyebrow">Prediction</div><h2>Would it respond differently?</h2><p>In the Virtual Cell Challenge, teams could recognise familiar responses more easily than they could capture what was special about each line. Even the winning score leaves the fate of a ten-gene shortlist open.</p><p><strong>Which comparison tests the response specific to your cell state?</strong></p><a class="action" href="benchmarks/virtual-cell-2026.html">Read Virtual Cell Challenge 2026 →</a>
+</div></section><section id="scbench-long"><div class="num">04</div><div>
+<div class="eyebrow">Agent evaluation</div><h2>Would the analysis survive a rerun?</h2><p>The top combination in scBench-Long solved eight tasks at least once, and only two every time. If you have one convincing analysis, the difference between those counts matters.</p><p><strong>What would count as recovering the same biological conclusion twice?</strong></p><a class="action" href="benchmarks/scbench-long.html">Read scBench-Long →</a>
+</div></section></div>
+<div class="trust"><h2>Back to your cells</h2><p>We still need evidence that the state exists in another sample and survives a change of laboratory. A successful prediction or a repeatable script cannot settle those questions on its own.</p></div>
+<p><a href="index.html?domain=Single-cell+biology#catalogue">Explore all single-cell entries →</a></p>
+</article></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="about.html#fair">FAIR status · preview</a><a href="index.json">Index JSON</a><a href="index.csv">Index CSV</a><a href="about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

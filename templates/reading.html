@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block body %}
+<article class="feature">
+<div class="eyebrow">Reading scores &nbsp; / &nbsp; A practical guide</div>
+<h1>Someone sends you a winning score.</h1>
+<p class="duration">Allow {{minutes}} minutes · Individual exercise or lab meeting</p>
+<p class="intro">Before you forward it to your lab, try finishing this sentence. “If I used this method tomorrow, I’d expect it to…” Which number in the paper actually answers that question?</p>
+{% include "rare.html" %}
+<h2>1. What had to be new?</h2>
+<p>A model that fills blanks in an existing protein assay faces a different problem when it has never seen a measurement at that position. In the <a href="benchmarks/proteingym.html#closer">ProteinGym spreadsheet</a>, switch between scattered cells and whole rows. Only the split changes.</p>
+<h2>2. What counts as a success?</h2>
+<p>Imagine your lab reports 40 markers. Ten match a reference list of 12. You can measure how much of the reference you recovered or how many of your own calls matched. Choose the denominator that fits your decision.</p>
+<form class="exercise with-js" id="exercise">
+<fieldset><legend>Try a different shortlist</legend>
+<label for="n">Markers reported <output id="size" for="n">40</output></label>
+<input type="range" min="10" max="100" step="1" value="40" id="n">
+<div class="metrics"><div><b id="precision">25%</b> Precision <small id="frac">10 of 40 reported</small></div><div><b>83.3%</b> Recall <small>10 of 12 reference markers</small></div></div>
+<small>Illustrative counts. The ten matches and twelve reference markers stay fixed. A marker absent from the reference may still warrant investigation.</small>
+</fieldset></form>
+<div class="worksheet"><p><b>Try it on paper.</b> If you report 40 markers and ten match the reference, precision is 10/40 = 25%. Recall is 10/12 = 83.3%.</p><p>Suppose you report only 20 markers and keep all ten matches. Which number moves?</p><p class="small">Answer · Precision doubles to 50%. Recall stays at 83.3%.</p></div>
+<h2>3. What did zero mean?</h2>
+<p>The 2026 <a href="benchmarks/virtual-cell-2026.html">Virtual Cell Challenge</a> set zero at a prediction of the average response in the cell line. A score of one reflects agreement between halves of the same experiment. A score of 0.44 on that scale cannot tell you what fraction of predictions will hold up tomorrow.</p>
+<h2>4. What dropped out?</h2>
+<p>When a run times out, does it count as a failure? When the reference covers only some genomic regions, how are the remaining calls treated? Look for missing results in <a href="benchmarks/open-problems.html">Open Problems</a> and unassessed calls in <a href="benchmarks/giab.html">Genome in a Bottle</a>.</p>
+<h2>5. Would the order survive another test?</h2>
+<p>Read the uncertainty around the difference between two teams. In <a href="benchmarks/openadmet-expansionrx.html">OpenADMET–ExpansionRx</a>, a revised analysis left second and third in the same order while changing what the organisers could say about the gap.</p>
+<h2>6. Who had seen the answers?</h2>
+<p>Would the score survive a fresh test? Check <a href="basics.html#open">what was public during development</a> and whether the same team designed, ran and reported the comparison. <a href="results.html#providers">Trace a provider’s score</a> back to the task.</p>
+<div class="trust"><h2>A sentence to take to lab meeting</h2><p>“On these samples, with this information available, the method did better than this alternative at this particular job. Here is what we still need to check in our study.”</p></div>
+<p><a href="walkthrough.html">Try the single-cell walkthrough →</a></p>
+</article>{% endblock %}

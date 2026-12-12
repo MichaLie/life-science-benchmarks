@@ -1,0 +1,12 @@
+{
+  "name": "life-science-benchmarks",
+  "private": true,
+  "scripts": {
+    "test": "node tests/browser.cjs",
+    "handouts": "node tools/handouts.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.61.1"
+  }
+}

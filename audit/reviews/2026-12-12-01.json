@@ -1,0 +1,248 @@
+{
+  "version": "0.5.0",
+  "date": "2026-12-12",
+  "author": "Astra (AI)",
+  "reviewer": "Astra (AI editorial recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Local 0.5.0 navigation, edition labels and subject indexing. Checked the affected records against the supplied readings, route descriptions, comparison tables and pinned EDAM definitions.",
+  "limitations": "This is an editorial consistency check by the implementing agent. The original scientific claims and scores remain drafts. No fresh full-text audit or independent human review. Mixed assessments have an explicit reason for leaving the topic open.",
+  "checks": {
+    "identity_and_version": "Preserved all reading, route, board and project keys. Checked the two BixBench families and LAB-Bench families separately. scBench-Long has 21 evaluations in the original comparison and 22 in the V1 table.",
+    "sources_and_corrections": "Rechecked the EDAM release asset against its published digest. Inspected Cell Tracking registration and evaluation pages, the scBench-Long board version note, BiomniBench-DA release changes and the distinct Edison repositories. Existing study citations and dates remain as recorded. No blanket correction search for unchanged papers.",
+    "claims_and_limits": "No new performance claims. The edition notices restrict direct comparisons. Broad or aggregate results with no single suitable biological topic list the scope issue.",
+    "access_and_rights": "Separated unregistered practice and official registration. Route access labels are unchanged. The EDAM extract identifies its source, release and separate terms. Guide licensing still pending.",
+    "metadata_and_links": "Checked exact EDAM identifiers and labels against version 1.25-20260626T1230Z. Reviewed project and route links for Cell Tracking and LABBench2. The project list now has a versioned schema and nested metadata.",
+    "dependent_pages": "Reviewed the index, about page, testing and reading templates with the changed records. Run the separate build, export and browser checks on the final rendering."
+  },
+  "records": {
+    "catalogue/description": {
+      "sha256": "3259b83c0eec2d0da9c8ba9a04a4ab3c1694d83a75055db510fa16c02d0ecec0",
+      "source": "data/catalog.json",
+      "identifier": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
+      "locator": "Catalogue header, CITATION.cff and licence files. UUID and preview status retained. Licensing proposals remain unapproved."
+    },
+    "project/scbench-long": {
+      "sha256": "3e32ebc843c565e5f0bb0218aad4fd740df461e7f9a01769ea535b449ab1312f",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "catalog.json scbench-long v1 Table 1 and fieldwork.json board long. https://benchmarks.bio/scbench-long V1 release note before table, 21 and 22."
+    },
+    "project/cell-tracking": {
+      "sha256": "8e0d85ec243e678da31650d6a1064be282822db5a179e057df807f3b27d66b56",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json access cell-tracking and cell-tracking-official, gate, scope, run. Organiser registration page states submission requires registration. Board imaging."
+    },
+    "project/lab-bench": {
+      "sha256": "4b19cf54abc2133cddfb2ab4c4d86f9ecdafd39eeb0caaa771a31bfe29c6e092",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "catalog.json lab-bench v3, fieldwork.json labbench2 check and runner link. Distinct question sets."
+    },
+    "project/bixbench": {
+      "sha256": "a09a59c52ade7751d6842a62ab269c7f68872d8530cd2f998fd416ca4aa50bd1",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "catalog.json bixbench edition and primary article. fieldwork.json bix-original scope and bix3 check distinguish the original paper revision."
+    },
+    "project/biomnibench-da": {
+      "sha256": "d06b1d760e3d93e98b3919556428afddedbc4b9faa707c04a5e3f1d925a90f0c",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "catalog.json biomnibench-da Paper v2. https://huggingface.co/datasets/phylobio/BiomniBench-DA section What changed in 2.0.0."
+    },
+    "project/omics-michigan": {
+      "sha256": "e2831ece57b486dd324c6130a9faf82f7cde24aa4c9ca0bb813693fad48e5061",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3391 definition and fieldwork.json access omics-michigan, question, scope and check. Linked omics analysis tasks. No assumption of multiple assays per task."
+    },
+    "project/omicverse": {
+      "sha256": "ecc57c980a9363b258915a49307ace5ac3ad3275f33c80f8ee5ecefc88837fd1",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3391 definition and fieldwork.json access omicverse, question, scope and check. Analysis objects in the omics track. No claim that every task uses single-cell sequencing."
+    },
+    "project/omics-latch": {
+      "sha256": "31d7c13ea50cbf22802199c2e1901fe2baf84d0346ddcb4be21c303d1bc5c97a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3391 definition and fieldwork.json access omics-latch, question, scope and check. Pooled molecular data tasks across eight benchmark families."
+    },
+    "project/omics-seed": {
+      "sha256": "c06c3688cab66f2925e433364fd8b570d56627e9050cccf8b6cf9829e3262277",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0080 definition and fieldwork.json access omics-seed, question, scope and check. Questions about molecular sequences and explanations."
+    },
+    "project/mystery": {
+      "sha256": "38ed046d51881e95f0790eb096c46b1b21a1ea87a92ed6e573d7c8fc1c6df238",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0091 definition and fieldwork.json access mystery, question, scope and check. Recovery of missing metadata from biological measurements."
+    },
+    "project/scbench": {
+      "sha256": "66c5f8c5598ca823929cbde33b466c6939d60f1c1c1602ccf326229da7e4618a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_4028 definition and fieldwork.json access scbench, question, scope and check. Single-cell sequencing, scRNA-seq keyword and analysis scope."
+    },
+    "project/bix3": {
+      "sha256": "7fb17f9ab2ce6899589e03d0bac769ae58a48f944255e37a8e3514c5ef533d32",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0091 definition and fieldwork.json access bix3, question, scope and check. Study-scale bioinformatics analysis with reference outputs. Distinct from BixBench v3."
+    },
+    "project/bioxarena": {
+      "sha256": "218b0d48478c41064e5adcad9bcdf30a753b36bd84c9074cacb2c4214af621a2",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0091 definition and fieldwork.json access bioxarena, question, scope and check. ML analysis on held-out biomedical datasets."
+    },
+    "project/bioxpro": {
+      "sha256": "2898f3e05812b721fd6f9b499ca298260d5a8eb95289223f6998c7c829b09a15",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0091 definition and fieldwork.json access bioxpro, question, scope and check. Held-out biological groups across eight domains."
+    },
+    "project/gpqa": {
+      "sha256": "b75334ff9a814956eeb9f6837831d4bff37fd0c1f7f47bc6ce6df5b97b3f716f",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json access gpqa, scope or operator. The overall score combines biology, chemistry and physics."
+    },
+    "project/labbench2": {
+      "sha256": "85c0ddc1ddcf7d078c90407508131436d1675b0e2a9fd006f990e786e596b557",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0091 definition and fieldwork.json access labbench2, question, scope and check. Biological evidence retrieval, not the original LAB-Bench task set."
+    },
+    "project/tbs": {
+      "sha256": "a337c5ab78996af2febb7936c6060c3174d8ef09f8c40cd618bde84d6b2f359d",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json access tbs, scope or operator. The terminal tasks span several sciences. The biology subset has a different scope."
+    },
+    "project/ai4sci": {
+      "sha256": "4e037de8542e3ddc0f40dfc12e5424c67f5a132bfa8a8aa485f02fcc0cfe006c",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json access ai4sci, scope or operator. The comparison pools several sciences. Life sciences account for part of the task set."
+    },
+    "project/cameo": {
+      "sha256": "fd7b0cf0eb6d4b3a03b6cf11e3ebbbe90ba66e3a113761061c621f6c89956cf8",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0082 definition and fieldwork.json access cameo, question, scope and check. Prediction of structures on fixed target sets."
+    },
+    "project/muta": {
+      "sha256": "dc613c11f96e74802266bbe47557325b48934cd47c2640c77b1c69da1f45b0d4",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json access muta, scope or operator. The comparison spans eight categories. Protein variant effects are one component."
+    },
+    "project/vials": {
+      "sha256": "adc397a12f4f50f5663897ca8b706f6585c0f8dd2c92dd0c1997efbff8eef57d",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3383 definition and fieldwork.json access vials, question, scope and check. Image interpretation in life science research."
+    },
+    "project/spatial": {
+      "sha256": "bd9ecc97f6982b7366f714cfb6e75859807cd6003f6488113306b87595b03a78",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3308 definition and fieldwork.json access spatial, question, scope and check. Spatial transcriptomic analysis decisions."
+    },
+    "project/spatial-long": {
+      "sha256": "f7036604ef680320950c3632f556c27d7dc34e485d0e0604d344e75269cf91d9",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3308 definition and fieldwork.json access spatial-long, question, scope and check. Long-form spatial transcriptomic analysis."
+    },
+    "project/epibench": {
+      "sha256": "535929b8a4165c355d68ea10350582fc255db9b52f960fd4e9dd7b680eb98bf1",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3173 definition and fieldwork.json access epibench, question, scope and check. Epigenomic decisions at analysis checkpoints."
+    },
+    "project/variantbench": {
+      "sha256": "be74bab0c3cc1c0583b4552dccfe4779fe2d4557a9ab95f6e94119a9983f71e6",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0622 definition and fieldwork.json access variantbench, question, scope and check. Interpreting genetic variation from the supplied data."
+    },
+    "project/proteomics": {
+      "sha256": "0a3b570287f9e48a0542c089f4b16598316a0bbb7113a6cc422967ef975d0e3d",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_0121 definition and fieldwork.json access proteomics, question, scope and check. Bottom-up proteomics study and practice tasks."
+    },
+    "project/metagenomics": {
+      "sha256": "883bf147747a578acf71a2df9fe9ffb5728e1a3f29df46d6ac76df09b1b693c3",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3174 definition and fieldwork.json access metagenomics, question, scope and check. Microbial community analysis using metagenomic data."
+    },
+    "project/ivmicroscopy": {
+      "sha256": "c44a405eadd979816a0ad87db5c790a56e6ef207614d45bccb24fe827fa8b72b",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3383 definition and fieldwork.json access ivmicroscopy, question, scope and check. Microscopy video interpretation."
+    },
+    "project/screen": {
+      "sha256": "25a4edf8e35e13adcc0eb8e5bac0186ca3dc413d98a62cdf5acc0a0a6c097ca8",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_3572 definition and fieldwork.json access screen, question, scope and check. Detecting planted record errors and data integrity problems."
+    },
+    "project/oncology": {
+      "sha256": "c1d7d3f25aa5792cd651257ec7dd33797d611b93c8212f0e18710188fc08179e",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "EDAM topic_2640 definition and fieldwork.json access oncology, question, scope and check. Interpretation of evidence in cancer cases. No outcome inference."
+    },
+    "project/latch-capabilities": {
+      "sha256": "2119ede902eff6fa7fa79422c0fe3e670ebedd256f4d970281e92aa2874145c5",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json board biology, scope or operator. The overall index combines 13 capability benchmarks across biology."
+    },
+    "project/vals-science": {
+      "sha256": "8ac08f1af21cefcb149a02286d127e835021cdbf71ff201e3caee86c0f4989e6",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "fieldwork.json board science, scope or operator. The combined score spans several sciences. Use the component for a biology-specific question."
+    },
+    "page/about": {
+      "sha256": "574f1010d07074948fe8e60932a58a44162e7316f78794044e44d20a8e328c74",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "How to read the index, Download the data and EDAM topic coverage. Check against data/edam.json and projects with an unmapped reason."
+    },
+    "page/entry": {
+      "sha256": "9a97e008174a4520fdc65e2c7f6a65887790da991750e9e55c167ebc2bbd7a8c",
+      "source": "templates/entry.html",
+      "identifier": null,
+      "locator": "Project testing links and related task sets above Check the evidence. Compare both Cell Tracking routes and LAB-Bench."
+    },
+    "page/index": {
+      "sha256": "ece6e25dfcf69e551d69475f794e58d11a8d4efdfba127b0976ad23d34bb4661",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "More filters, testing shortcuts, edition notes and the three action columns. Compare projects.json route_labels and edition_note."
+    },
+    "page/test": {
+      "sha256": "e1355883013efa3e2994c06ef323b32629282b8fcc3ab05de6b6afcd770192d9",
+      "source": "templates/test.html",
+      "identifier": null,
+      "locator": "Testing route to reading link. Check cell-tracking-official and labbench2 against project membership."
+    },
+    "vocabulary/edam": {
+      "sha256": "d48e31fde4b1da8e07c8d2ee546f7ab6738808e3fc2c1c2bf676122151267c51",
+      "source": "https://github.com/edamontology/edamontology/releases/download/1.25.20260626T1230Z/EDAM.owl",
+      "identifier": null,
+      "locator": "Release 1.25.20260626T1230Z, EDAM.owl, owl:versionInfo and 16 selected owl:Class IDs with rdfs:label. SHA-256 verified by tools/check_edam.py."
+    }
+  }
+}

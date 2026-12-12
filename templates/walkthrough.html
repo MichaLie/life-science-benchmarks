@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<article class="feature">
+<div class="eyebrow">Single-cell biology &nbsp; / &nbsp; Worked example</div>
+<h1>Did we find a rare cell state?</h1>
+<p class="duration">Allow {{minutes}} minutes · Read in pairs and compare interpretations</p>
+<p class="intro">A small group of cells appears in one lab’s data. After you combine two studies, it disappears. A model predicts a response in those cells, and an agent writes a convincing explanation. Which part of the story would you trust?</p>
+<p class="quiet">Four separate studies help us ask four different questions. The scenario is illustrative. The studies use different data.</p>
+{% set steps=[
+('Could the measurement reveal it?', 'Start with something whose composition you know. In CellBench, a method could assign samples to the right branches and still scramble their order. A tidy plot can hide a faulty reconstruction.', 'What did your controls establish about the distinctions you care about?'),
+('Did integration erase it?', 'If one lab has all the rare cells, source and cell state travel together. The scIB comparison shows how a choice that helps batches mix can also make biological differences harder to see.', 'Can you still find those cells by their markers in each original study?'),
+('Would it respond differently?', 'In the Virtual Cell Challenge, teams could recognise familiar responses more easily than they could capture what was special about each line. Even the winning score leaves the fate of a ten-gene shortlist open.', 'Which comparison tests the response specific to your cell state?'),
+('Would the analysis survive a rerun?', 'The top combination in scBench-Long solved eight tasks at least once, and only two every time. If you have one convincing analysis, the difference between those counts matters.', 'What would count as recovering the same biological conclusion twice?')
+] %}
+<div class="steps">
+{% for slug in route %}{% set r=by[slug] %}{% set item=steps[loop.index0] %}
+<section id="{{slug}}"><div class="num">0{{loop.index}}</div><div>
+<div class="eyebrow">{{r.stage}}</div><h2>{{item[0]}}</h2><p>{{item[1]}}</p><p><strong>{{item[2]}}</strong></p><a class="action" href="{{link(slug)}}">Read {{r.name}}{% if slug=='virtual-cell-2026' %} 2026{% endif %} →</a>
+</div></section>{% endfor %}
+</div>
+<div class="trust"><h2>Back to your cells</h2><p>We still need evidence that the state exists in another sample and survives a change of laboratory. A successful prediction or a repeatable script cannot settle those questions on its own.</p></div>
+<p><a href="index.html?domain=Single-cell+biology#catalogue">Explore all single-cell entries →</a></p>
+</article>{% endblock %}

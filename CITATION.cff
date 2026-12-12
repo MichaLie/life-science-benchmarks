@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Life Science Benchmarks
+message: "Cite this catalogue and the original source for each scientific result."
+type: dataset
+authors:
+  - family-names: Liegertová
+    given-names: Michaela
+version: "0.6.0"
+date-released: "2026-12-12"
+url: "https://michalie.github.io/life-science-benchmarks/"
+repository-code: "https://github.com/MichaLie/life-science-benchmarks"
+license: CC-BY-4.0
+identifiers:
+  - type: other
+    value: "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
+    description: "Stable catalogue identifier"
+abstract: "A curated field guide to biological benchmarks, results and interpretive limits. Community preview. Independent scientific review is pending."

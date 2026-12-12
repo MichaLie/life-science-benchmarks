@@ -1,0 +1,360 @@
+const {chromium} = require('playwright');
+const axe = require('axe-core');
+const path = require('node:path');
+const fs = require('node:fs');
+const {pathToFileURL} = require('node:url');
+const assert = require('node:assert/strict');
+const catalog = require('../docs/catalog.json');
+const {records,comparisons}=catalog;
+const {projects:entries}=require('../docs/index.json');
+const fw=require('../docs/fieldwork.json');
+const bySlug=new Map(records.map(r=>[r.slug,r]));
+const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
+(async()=>{
+ const browser=await chromium.launch();
+ try {
+  const page=await browser.newPage({viewport:{width:1366,height:930},acceptDownloads:true});
+  page.setDefaultTimeout(4500);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('request',req=>{if(/^https?:/.test(req.url())) errors.push('Network request on page load '+req.url())});
+  const visible=page.locator('#rows li:visible');
+  await page.goto(local('index.html'));
+  assert.equal(await visible.count(),entries.length);
+  await page.keyboard.press('/');
+  assert.equal(await page.evaluate(()=>document.activeElement.name),'q');
+  await page.keyboard.type('enzyme stability');
+  assert.equal(await visible.count(),1);
+  assert.match(await visible.first().innerText(),/ProteinGym/);
+  await visible.first().locator('.record-name').click();
+  await page.click('[for=mode2]');
+  assert.match(await page.innerText('.mode2'),/0\.441/);
+  await page.keyboard.press('ArrowLeft');
+  assert(await page.isVisible('.mode1'));
+  await page.click('#back');
+  assert.equal(await visible.count(),1);
+  await page.fill('input[name=q]','no result xyzzy');
+  assert(await page.isVisible('#empty'));assert(await page.isDisabled('#export'));
+  await page.click('#empty-reset');
+  await page.fill('input[name=q]','2014');
+  assert.match(await page.innerText('#rows'),/SEQC/);
+  assert.equal(await visible.count(),1);
+  await page.click('#reset');
+  assert.equal(await visible.count(),entries.length);
+  await page.fill('input[name=q]','10.1038/s41592-019-0425-8');
+  assert.equal(await visible.count(),1);
+  await page.click('#reset');
+  await page.click('[data-lens=guides]');
+  assert.equal(await visible.count(),entries.filter(r=>r.formats.includes('Guide')).length);
+  await page.click('.advanced summary');
+  await page.selectOption('[name=domain]','Single-cell biology');
+  assert.equal(await visible.count(),4);
+  await page.selectOption('#sort','az');
+  assert.match(await visible.first().innerText(),/CellBench/);
+  const download=page.waitForEvent('download');
+  await page.click('#export');
+  const csv=fs.readFileSync(await (await download).path(),'utf8');
+  assert.equal(csv.trim().split('\r\n').length,5);
+  assert(!csv.includes('ProteinGym'));
+  await page.click('#reset');
+  for(const key of ['recent','compare','test','guides','use']){
+    await page.click('[data-lens='+key+']');
+    const expected=entries.filter(r=>r.lenses.includes(key)).map(r=>'item-'+r.slug);
+    assert.deepEqual(await visible.evaluateAll(nodes=>nodes.map(el=>el.id)),expected);
+    assert.equal(await page.innerText('[data-lens='+key+'] b'),String(expected.length));
+    await page.click('#reset');
+  }
+  // A title must resolve to the same destination as the selected action.
+  await page.click('[data-lens=compare]');
+  const checkResults=async()=>assert.deepEqual(await visible.evaluateAll(nodes=>nodes.filter(el=>
+    el.querySelector('.record-name').href!==el.querySelector('.paths-cell a').href).map(el=>el.id)),[]);
+  await checkResults();
+  await page.click('#reset');
+  for(const kind of ['Snapshot','Provider','Board','Study','Worked table']){
+    await page.selectOption('[name=result_kind]',kind);
+    await checkResults();
+  }
+  await page.selectOption('[name=result_kind]','Snapshot');
+  await page.click('#item-mystery .record-name');
+  assert(page.url().endsWith('results.html#investigation'));
+  await page.goto(local('index.html'));
+  await page.click('[data-lens=test]');
+  await page.click('#methods');
+  assert.deepEqual(await visible.evaluateAll(nodes=>nodes.map(el=>el.id)),
+    entries.filter(p=>p.tools.includes('Method or server')).map(p=>'item-'+p.slug));
+  assert.match(await page.innerText('#item-cell-tracking'),/Practice · self-score/);
+  assert.match(await page.innerText('#item-cell-tracking'),/Official · submit/);
+  await page.click('#reset');
+  await page.click('[data-lens=test]');
+  await page.fill('input[name=q]','OmicsBench');
+  assert.equal(await page.innerText('[data-lens=test] b'),'4');
+  assert.equal(await page.innerText('[data-lens=compare] b'),'2');
+  await page.click('[data-lens=compare]');
+  assert.equal(await visible.count(),2);
+  await page.click('[data-lens=""]');
+  assert.equal(await visible.count(),4);
+  await page.click('#reset');
+  await page.click('[data-lens=test]');
+  await page.click('#scorable');
+  assert.equal(await visible.count(),entries.filter(r=>r.scorable).length);
+  assert(!await page.isVisible('#item-scbench-long'));
+  assert(await page.isVisible('#item-scbench'));
+  assert.equal(await page.locator('#item-cell-tracking .paths-cell a[href^="test"]').count(),2);
+  await page.reload();
+  assert.equal(await visible.count(),entries.filter(r=>r.scorable).length);
+  await page.click('#reset');
+  await page.selectOption('[name=gate]','Hosted');
+  await page.selectOption('[name=access]','Self-score');
+  assert(!await page.isVisible('#item-cell-tracking'));
+  await page.selectOption('[name=access]','Submit');
+  assert.equal(await page.getAttribute('#item-cell-tracking .record-name','href'),'test.html#cell-tracking-official');
+  await page.click('#reset');
+  await page.selectOption('[name=when]','Assessment');
+  if(require('../docs/catalog.json').modified.startsWith('2026'))assert.match(await page.innerText('#rows'),/CAFA4/);
+  await page.click('#reset');
+  await page.click('[data-lens=use]');
+  assert.equal(await visible.count(),entries.filter(r=>r.uptake!=='Uptake unassessed').length);
+  await page.click('#reset');
+  for(const name of ['uptake','design','stage','when','domain','result_kind','access','gate','tool']){
+    const sel=page.locator('select[name='+name+']');
+    for(const val of await sel.locator('option').evaluateAll(nodes=>nodes.map(el=>el.value).filter(Boolean))){
+      await sel.selectOption(val);
+      const expected=entries.filter(r=>{
+        if(name==='tool')return r.tools.includes(val);
+        if(name==='gate')return r.gates.includes(val);
+        if(name==='access')return val==='scorable'?r.scorable:r.access.includes(val);
+        if(name!=='when')return r[name]===val;
+        return r.editions.map(key=>bySlug.get(key)).some(e=>String(e.report_year)===val||
+          (e.event===val&&(!e.report_year||String(e.report_year)===catalog.modified.slice(0,4))));
+      });
+      assert.equal(await visible.count(),expected.length,name+' = '+val);
+    }
+    await page.click('#reset');
+  }
+  const misses=await page.evaluate(()=>{
+    const input=document.querySelector('[name=q]');
+    const rows=JSON.parse(document.querySelector('#search-data').textContent);
+    const errors=[];
+    const projects=JSON.parse(document.querySelector('#directory-data').textContent).projects;
+    const [boards,routes]=JSON.parse(document.querySelector('#extras-data').textContent);
+    for(const p of projects){
+      const row=document.getElementById('item-'+p.slug);
+      const queries=[p.identifier,p.name,...p.member_ids,...p.edam_uris,...p.edam_labels];
+      for(const id of p.tests){
+        const t=routes[id];
+        queries.push(t.name,t.question,...t.links.map(l=>l[1]));
+      }
+      if(p.board)queries.push(boards[p.board].name,boards[p.board].question,boards[p.board].source);
+      for(const q of queries){
+        input.value=q;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        if(row.hidden)errors.push([p.slug,q]);
+      }
+    }
+    rows.forEach(r=>{
+      const project=projects.find(p=>p.editions.includes(r.slug));
+      const row=document.getElementById('item-'+project.slug);
+      for(const q of [r.name,r.question,r.identifier,r.edam.uri,r.edam.label,...r.sources.map(s=>s.url),...r.keywords]){
+        input.value=q;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        if(row.hidden)errors.push([r.slug,q]);
+      }
+    });
+    return errors;
+  });
+  assert.deepEqual(misses,[],'Every record should be retrievable by its name, question, tags, IDs and source URLs');
+  const find=async (q,first,count)=>{
+    await page.fill('input[name=q]',q);
+    if(first)assert.match(await visible.first().innerText(),first,q);
+    if(count!==undefined)assert.equal(await visible.count(),count,q);
+  };
+  await find('How do I integrate single cell data?',/scIB/);
+  await find('Can I trust an AI agent?',/scBench-Long/);
+  await find('AI');
+  const aiRows=await visible.evaluateAll(nodes=>nodes.map(el=>el.id));
+  for(const p of entries.filter(p=>['Agent evaluation','Model evaluation'].includes(p.stage))){
+    assert(aiRows.includes('item-'+p.slug),'AI search missed '+p.name);
+  }
+  await find('omicsbench reuse',null,4);
+  assert.match(await visible.first().innerText(),/Uptake unassessed/);
+  await find('topic_3383');
+  for(const id of ['vials','ivmicroscopy','cell-tracking'])assert(await page.isVisible('#item-'+id));
+  await find('topic_0121');
+  assert(await page.isVisible('#item-proteomics'));
+  await find('GO',/CAFA4/,1);
+  await find('F1',/Open Problems/,2);
+  await find('reuse',null,entries.filter(r=>r.uptake!=='Uptake unassessed').length);
+  await find('https',null,0);
+  await find('GIAB 2022',/Genome in a Bottle/,1);
+  await find('scib 2022',/scIB/,1);
+  await find('ProteinGym 2026',/ProteinGym/,1);
+  await find('ProteoBench',null,0);
+  assert.match(await page.innerText('#resource-hint'),/ProteoBench/);
+  await find('DOI: 10.1038/s41592-019-0425-8',/CellBench/,1);
+  await find(entries[1].identifier,/ProteinGym/,1);
+  await find('topic_4028',null,entries.filter(r=>r.edam_uris.some(u=>u.endsWith('4028'))).length);
+  await page.click('#reset');
+  await page.selectOption('[name=when]','2023');
+  assert.equal(await visible.count(),entries.filter(r=>r.report_years.includes(2023)).length);
+  await page.selectOption('[name=when]','2025');
+  assert.equal(await page.locator('#item-virtual-cell:visible').count(),1);
+  assert.equal(await page.locator('#item-virtual-cell .paths-cell:last-child a').count(),2);
+  assert.match(await page.getAttribute('#item-virtual-cell .record-name','href'),/virtual-cell-2025/);
+  await page.click('#reset');
+  await find('Virtual Cell Challenge',/Virtual Cell Challenge/,1);
+  await find('LAB-Bench',/LAB-Bench/,2);
+  await find('BixBench3',/BixBench3/);
+  await find('OmicBench',/OmicsBench/,4);
+  await find('Docker',null);
+  assert(await page.isVisible('#item-omics-michigan'));
+  await page.click('#reset');
+  assert.equal(await visible.count(),entries.length);
+  await page.click('[data-lens=use]');
+  await page.selectOption('[name=uptake]','Uptake unassessed');
+  assert.equal(await visible.count(),entries.filter(r=>r.uptake==='Uptake unassessed').length);
+  await page.click('[data-lens=use]');
+  assert.equal(await page.inputValue('[name=uptake]'),'');
+  await page.click('[data-lens=use]');
+  assert.equal(await visible.count(),entries.length);
+  await page.goto(local('benchmarks/cell-tracking.html'));
+  for(const url of ['test.html#cell-tracking','test.html#cell-tracking-official','results.html#imaging']){
+    assert(await page.isVisible('main a[href$="'+url+'"]'),url);
+  }
+  await page.click('[href$="#cell-tracking-official"]');
+  assert(await page.isVisible('#cell-tracking-official .testbody'));
+  await page.click('#cell-tracking-official a[href$="benchmarks/cell-tracking.html"]');
+  assert(page.url().endsWith('benchmarks/cell-tracking.html'));
+  await page.goto(local('benchmarks/lab-bench.html'));
+  assert.match(await page.innerText('[href$="#labbench2"]'),/Different task set/);
+  await page.goto(local('index.html'));
+  assert.match(await page.innerText('#item-scbench-long'),/21 evaluations.*22/);
+  assert.match(await page.innerText('#item-biomnibench-da'),/Paper v2.*2.0.0/);
+  await page.click('.question-link');
+  assert.equal(await page.locator('.path-list li').count(),comparisons.length);
+  await page.locator('.path-list a').first().click();
+  assert.equal(await page.locator('.duo .original').count(),2);
+  assert(!await page.isVisible('.facilitator p'));
+  await page.click('.facilitator summary');
+  assert(await page.isVisible('.facilitator p'));
+  await page.emulateMedia({media:'print'});
+  assert(!await page.isVisible('.facilitator'));
+  assert(await page.isVisible('.paper-response'));
+  await page.emulateMedia({media:'screen'});
+  await page.locator('.duo a[href$="#evidence"]').last().click();
+  assert(await page.isVisible('#evidence ol'));
+  await page.goto(local('reading.html'));
+  await page.locator('#n').press('Home');assert.equal(await page.innerText('#precision'),'100%');
+  await page.locator('#n').press('End');assert.equal(await page.innerText('#precision'),'10%');
+  await page.emulateMedia({media:'print'});
+  assert(await page.isVisible('.worksheet'));
+  assert.match(await page.innerText('.worksheet'),/10\/40 = 25%/);
+  assert(!await page.isVisible('#n'));
+  await page.emulateMedia({media:'screen'});
+  // Three reader paths, including the ambiguous project names and practice/official distinction.
+
+  await page.goto(local('index.html'));
+  await page.click('.puzzle');
+  assert.match(await page.innerText('.rare-1'),/0 of 10/);
+  await page.click('[for=rare-b]');
+  assert(await page.isVisible('.rare-2'));assert(!await page.isVisible('.rare-1'));
+  await page.keyboard.press('ArrowLeft');assert(await page.isVisible('.rare-1'));
+  await page.emulateMedia({media:'print'});
+  assert(await page.isVisible('.rare-1')&&await page.isVisible('.rare-2'));
+  await page.emulateMedia({media:'screen'});
+  await page.click('#rare a[href^="results"]');
+  assert(page.url().endsWith('#single-cell'));
+  await page.click('#single-cell a[href^="test"]');
+  assert(await page.isVisible('#open-problems .testbody'));
+  await page.goto(local('index.html'));
+  await page.fill('input[name=q]','benchmaxxing');
+  assert(await page.isVisible('#more-results [href="basics.html#open"]'));
+  await page.fill('input[name=q]','OmicsBench');
+  assert.equal(await visible.count(),4);
+  assert(!await page.isVisible('#empty'));assert.match(await page.innerText('#results'),/^4 of /);
+  await page.selectOption('#sort','az');
+  const omics=page.waitForEvent('download');
+  await page.click('#export');
+  const list=fs.readFileSync(await (await omics).path(),'utf8').trim().split('\r\n');
+  assert.equal(list.length,5);
+  const names=await visible.locator('.record-name').allTextContents();
+  names.forEach((name,i)=>assert(list[i+1].includes(name)));
+  assert(list.some(row=>row.includes('test.html#omics-michigan')));
+  await page.click('#item-omics-michigan .paths-cell a[href="test.html#omics-michigan"]');
+  assert.match(await page.innerText('#omics-michigan .testbody'),/Docker/);
+  const hits=page.locator('.testitem:visible');
+  for(const [q,id] of [['bioimaging','cell-tracking'],['imaging','cell-tracking-official'],['segmentation','cell-tracking'],['microscopy','ivmicroscopy'],['Docker','omics-michigan'],['AnnData','omicverse'],['Harbor','biomni'],['bioinformatics agent','omics-michigan']]){
+    await page.fill('input[name=q]',q);
+    assert(await page.isVisible('#'+id+' summary'),q);
+  }
+  await page.fill('input[name=q]','OmicBench');
+  assert.equal(await hits.count(),4);assert(await page.isVisible('#omics-note'));
+  await page.selectOption('#finder [name=access]','Subset');
+  assert.equal(await hits.count(),1);
+  await page.reload();assert.equal(await hits.count(),1);
+  await page.click('#clear-tests');assert.equal(await hits.count(),fw.access.length);
+  for(const field of ['access','area','tool','gate']){
+    for(const val of new Set(fw.access.map(r=>r[field]))){
+      await page.selectOption('#finder [name='+field+']',val);
+      assert.equal(await hits.count(),fw.access.filter(r=>r[field]===val).length);
+    }
+    await page.click('#clear-tests');
+  }
+  await page.fill('input[name=q]','zzz-missing-test');
+  assert(await page.isVisible('#none-found'));
+  await page.click('#clear-tests');
+  await page.click('#finder + .bar [href*="Self-score"]');
+  assert.equal(await hits.count(),fw.access.filter(r=>r.access==='Self-score').length);
+  await page.goto(local('results.html'));
+  await page.click('#biology a[href^="test"]');
+  assert(await page.isVisible('#scbench .testbody'));
+  await page.goto(local('results.html'));
+  await page.click('.flip summary');
+  assert.equal(await page.locator('.flip .winner').count(),2);
+  await page.click('#proteins [for=mode2]');
+  assert.match(await page.innerText('#proteins .mode2 .stripe:first-of-type'),/GEMME/);
+  await page.click('#imaging a[href$="#cell-tracking-official"]');
+  assert(await page.isVisible('#cell-tracking-official .testbody'));
+  await page.click('#cell-tracking-official a[href="test.html#cell-tracking"]');
+  assert(await page.isVisible('#cell-tracking .testbody'));
+  await page.goto(local('index.html'));
+  await page.click('.fair-label');
+  assert(page.url().endsWith('about.html#fair'));
+  const dated=await browser.newPage();
+  const day=86400000;
+  for(const n of [6,7]){
+    const now=Date.parse(fw.modified)+n*day;
+    await dated.clock.setFixedTime(new Date(now));
+    await dated.goto(local('results.html'));await dated.reload();
+    assert.equal(await dated.locator('.stale:visible').count(),fw.boards.filter(r=>now-Date.parse(r.checked)>=7*day).length);
+  }
+  await dated.close();
+  const files=['index.html','test.html','results.html','basics.html','walkthrough.html','about.html','reading.html','questions.html',...comparisons.map(x=>'compare/'+x.slug+'.html'),...records.map(r=>'benchmarks/'+r.slug+'.html')];
+  for (const file of files) {
+   await page.goto(local(file));
+   await page.evaluate(()=>document.querySelectorAll('details').forEach(e=>e.open=true));
+   for(const width of [1440,1024,760,390,320]){
+     await page.setViewportSize({width,height:840});
+     const overflow=await page.evaluate(()=>[...document.querySelectorAll('html,main,aside,table,.record,.layout,.notes,.prose,.sheet,.feature,.dictionary,summary,.hero,nav,footer')].filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.tagName));
+     if(overflow.length)errors.push([file,width,overflow]);
+   }
+   {
+     await page.setViewportSize({width:1280,height:840});
+     await page.addScriptTag({content:axe.source});
+     const violations=await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
+     if(violations.length) errors.push([file,violations]);
+   }
+  }
+  const offline=await browser.newPage({javaScriptEnabled:false});
+  await offline.goto(local('index.html'));assert.equal(await offline.locator('#rows li:visible').count(),entries.length);
+  await offline.goto(local('benchmarks/proteingym.html'));await offline.click('[for=mode2]');assert(await offline.isVisible('.mode2'));
+  await offline.goto(local('questions.html'));await offline.locator('.path-list a').first().click();
+  assert(await offline.isVisible('.duo'));
+  await offline.goto(local('reading.html'));assert(await offline.isVisible('.worksheet'));
+  await offline.click('[for=rare-b]');assert(await offline.isVisible('.rare-2'));
+  await offline.goto(local('test.html'));assert.equal(await offline.locator('.testitem:visible').count(),fw.access.length);
+  await offline.click('#omics-michigan summary');assert(await offline.isVisible('#omics-michigan .testbody'));
+  await offline.goto(local('results.html'));await offline.click('[for=mode2]');assert(await offline.isVisible('.mode2'));
+  assert.deepEqual(errors,[]);
+  console.log('Browser QA passed · all pages at five widths · offline and no-JS · filters, export, keyboard and exercises · automated accessibility checks on '+files.length+' pages.');
+ } finally {await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to read a benchmark score · Life Science Benchmarks</title>
+<meta name="description" content="Choose a denominator, inspect a data split and interpret benchmark scores.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" href="index.json" type="application/json">
+<link rel="describedby" href="metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/reading.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:a9d9481a-e687-5dc1-8693-6086321240a3", "@type": "LearningResource", "about": [{"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, {"@id": "http://edamontology.org/topic_0078", "@type": "DefinedTerm", "name": "Proteins"}, {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, {"@id": "http://edamontology.org/topic_0622", "@type": "DefinedTerm", "name": "Genomics"}, {"@id": "http://edamontology.org/topic_3336", "@type": "DefinedTerm", "name": "Drug discovery"}], "audience": {"@type": "Audience", "audienceType": "Life science researchers and instructors"}, "creator": {"@type": "Person", "name": "Michaela Liegertov\u00e1"}, "dateModified": "2026-12-12", "description": "Choose a denominator, inspect a data split and interpret benchmark scores.", "educationalLevel": "Introductory", "http://purl.org/dc/terms/references": {"@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE"}, "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "identifier": "urn:uuid:a9d9481a-e687-5dc1-8693-6086321240a3", "inLanguage": "en", "isBasedOn": [{"@id": "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f"}, {"@id": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286"}, {"@id": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52"}, {"@id": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5"}, {"@id": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e"}], "keywords": ["life sciences", "benchmarking", "data interpretation"], "learningResourceType": "Tutorial", "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "How to read a benchmark score", "teaches": "Choose a denominator, inspect a data split and interpret benchmark scores.", "timeRequired": "PT10M", "url": "https://michalie.github.io/life-science-benchmarks/reading.html", "version": "0.6.0"}</script><script defer src="assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="index.html#catalogue">Search index</a>
+<a href="results.html">Compare</a>
+<a href="test.html">Test a tool</a>
+<a href="reading.html" aria-current="page">Check a claim</a>
+<a href="basics.html">How it works</a>
+<a href="about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><article class="feature">
+<div class="eyebrow">Reading scores &nbsp; / &nbsp; A practical guide</div>
+<h1>Someone sends you a winning score.</h1>
+<p class="duration">Allow 10 minutes · Individual exercise or lab meeting</p>
+<p class="intro">Before you forward it to your lab, try finishing this sentence. “If I used this method tomorrow, I’d expect it to…” Which number in the paper actually answers that question?</p>
+<section id="rare" class="rare">
+<div class="eyebrow">One minute &nbsp; / &nbsp; Invented example</div>
+<h2>99% accurate. Did it find any rare cells?</h2>
+<p>There are 990 common cells and 10 rare ones. Two methods each label 990 cells correctly. You want to study the rare cells. Would you be equally happy with either method?</p>
+<fieldset>
+<legend>Choose a method to see its mistakes</legend>
+<div class="switch">
+<input id="rare-a" type="radio" name="rare" checked><label for="rare-a">Method A · 99%</label>
+<input id="rare-b" type="radio" name="rare"><label for="rare-b">Method B · 99%</label>
+<div class="demo rare-1">
+<div class="rare-dots" aria-hidden="true"><i>×</i><i>×</i><i>×</i><i>×</i><i>×</i><i>×</i><i>×</i><i>×</i><i>×</i><i>×</i></div>
+<strong>0 of 10 rare cells found</strong>
+<p>Method A calls every cell common. Every rare cell disappears from your shortlist.</p>
+</div><div class="demo rare-2">
+<div class="rare-dots" aria-hidden="true"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div>
+<strong>10 of 10 rare cells found</strong>
+<p>Method B finds all ten. It also labels ten common cells as rare. Half of the twenty cells on your shortlist belong there.</p>
+</div></div></fieldset>
+<p>Now you can name the difference. <b>Recall</b> asks what fraction of the real rare cells you found. It jumps from 0% to 100%. <b>Precision</b> asks what fraction of the cells you called rare really were rare. For B it’s 50%. A made no rare calls, so its precision for that class is undefined.</p>
+<div class="bridges"><a href="results.html#single-cell">See a real annotation comparison →</a><a href="test.html#open-problems">Test my annotation method →</a></div>
+</section><h2>1. What had to be new?</h2>
+<p>A model that fills blanks in an existing protein assay faces a different problem when it has never seen a measurement at that position. In the <a href="benchmarks/proteingym.html#closer">ProteinGym spreadsheet</a>, switch between scattered cells and whole rows. Only the split changes.</p>
+<h2>2. What counts as a success?</h2>
+<p>Imagine your lab reports 40 markers. Ten match a reference list of 12. You can measure how much of the reference you recovered or how many of your own calls matched. Choose the denominator that fits your decision.</p>
+<form class="exercise with-js" id="exercise">
+<fieldset><legend>Try a different shortlist</legend>
+<label for="n">Markers reported <output id="size" for="n">40</output></label>
+<input type="range" min="10" max="100" step="1" value="40" id="n">
+<div class="metrics"><div><b id="precision">25%</b> Precision <small id="frac">10 of 40 reported</small></div><div><b>83.3%</b> Recall <small>10 of 12 reference markers</small></div></div>
+<small>Illustrative counts. The ten matches and twelve reference markers stay fixed. A marker absent from the reference may still warrant investigation.</small>
+</fieldset></form>
+<div class="worksheet"><p><b>Try it on paper.</b> If you report 40 markers and ten match the reference, precision is 10/40 = 25%. Recall is 10/12 = 83.3%.</p><p>Suppose you report only 20 markers and keep all ten matches. Which number moves?</p><p class="small">Answer · Precision doubles to 50%. Recall stays at 83.3%.</p></div>
+<h2>3. What did zero mean?</h2>
+<p>The 2026 <a href="benchmarks/virtual-cell-2026.html">Virtual Cell Challenge</a> set zero at a prediction of the average response in the cell line. A score of one reflects agreement between halves of the same experiment. A score of 0.44 on that scale cannot tell you what fraction of predictions will hold up tomorrow.</p>
+<h2>4. What dropped out?</h2>
+<p>When a run times out, does it count as a failure? When the reference covers only some genomic regions, how are the remaining calls treated? Look for missing results in <a href="benchmarks/open-problems.html">Open Problems</a> and unassessed calls in <a href="benchmarks/giab.html">Genome in a Bottle</a>.</p>
+<h2>5. Would the order survive another test?</h2>
+<p>Read the uncertainty around the difference between two teams. In <a href="benchmarks/openadmet-expansionrx.html">OpenADMET–ExpansionRx</a>, a revised analysis left second and third in the same order while changing what the organisers could say about the gap.</p>
+<h2>6. Who had seen the answers?</h2>
+<p>Would the score survive a fresh test? Check <a href="basics.html#open">what was public during development</a> and whether the same team designed, ran and reported the comparison. <a href="results.html#providers">Trace a provider’s score</a> back to the task.</p>
+<div class="trust"><h2>A sentence to take to lab meeting</h2><p>“On these samples, with this information available, the method did better than this alternative at this particular job. Here is what we still need to check in our study.”</p></div>
+<p><a href="walkthrough.html">Try the single-cell walkthrough →</a></p>
+</article></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="about.html#fair">FAIR status · preview</a><a href="index.json">Index JSON</a><a href="index.csv">Index CSV</a><a href="about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

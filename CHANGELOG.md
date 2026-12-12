@@ -1,0 +1,29 @@
+# Change history
+
+## 0.6.0 · 12 December 2026 · Community preview
+
+First public edition of [Life Science Benchmarks](https://michalie.github.io/life-science-benchmarks/). The guide, downloadable records and sitemap now use public addresses. Readers can report corrections on [GitHub](https://github.com/MichaLie/life-science-benchmarks/issues).
+
+The original writing and metadata use CC BY 4.0. Code uses MIT. EDAM terms and linked resources retain their own licences. For anyone using the local drafts, the field `license` replaces `proposed_license` in the index and catalogue. All benchmark results, source check dates and scientific review states are unchanged.
+
+## 0.5.0 · 12 December 2026 · Local preview
+
+Benchmark titles now follow the selected task. The index distinguishes practice from submission, flags edition differences and offers a tool filter. The JSON-LD now groups each project’s readings, routes and snapshots under its project UUID. The unified index has a schema, stable slugs, route labels, tool types and EDAM mapping notes. The original source tables and scores are unchanged.
+
+The release includes a frozen inventory of the previous editorial drafts. Further additions and changes need evidence notes linked to the reviewed content. AI editorial checks are labelled separately from independent human review. See the repository’s contribution guide.
+
+## 0.4.0 · 12 December 2026 · Local preview
+
+One searchable index now covers 53 distinct entries across 27 readings, 32 testing routes and six comparison snapshots. Each row links to the available results, testing options and editions. The full and filtered CSVs share a format. The index JSON links each project to its source records. “Recently added” tracks first appearance in the main index. Report dates remain separate. No change to source scores, access checks or reuse terms.
+
+## 0.3.0 · 12 December 2026 · Local preview
+
+The homepage now starts with a decision. Six dated comparisons and 32 access records sit alongside the original catalogue. A rare-cell example, an introduction to open and hidden tests and two ranking exercises connect the three paths. The new records have source links, identifiers, a schema and separate editorial checks. All checks are manual. No public release or licence change.
+
+## 0.2.0 · 12 December 2026 · Local preview
+
+Six questions now lead to paired readings with source locations and printable discussion prompts. Updated search, date and reuse filters, workshop exercises and teaching metadata. The evidence CSV identifies later applications and separates them from resource development. GIAB now has one cited application and one development paper. The proposed licences remain pending in every export.
+
+## 0.1.0 · 12 December 2026 · Local preview
+
+The first catalogue covers 27 entries, including six full guides and a single-cell walkthrough. Edition dates, types of community use and editorial review dates are separate. The build supplies linked metadata, a data dictionary and CSV and JSON exports. Independent scientific review and public archiving are pending.

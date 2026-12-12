@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scBench-Long · v1 · June · Life Science Benchmarks</title>
+<meta name="description" content="Could the same agent recover your result three times? The leading model and software pairing passed 16 of 63 runs. It solved 8 of 21 tasks at least once and 2 of 21 on all three attempts.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" href="../index.json" type="application/json">
+<link rel="describedby" href="../metadata.jsonld" type="application/ld+json">
+<link rel="canonical" href="https://michalie.github.io/life-science-benchmarks/benchmarks/scbench-long.html"><script type="application/ld+json">{"@context": ["https://schema.org/", {"contentUrl": {"@id": "https://schema.org/contentUrl", "@type": "@id"}, "url": {"@id": "https://schema.org/url", "@type": "@id"}}], "@id": "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a", "@type": "Article", "about": {"@id": "http://edamontology.org/topic_4028", "@type": "DefinedTerm", "name": "Single-cell sequencing"}, "citation": [{"@id": "https://arxiv.org/abs/2606.26563v1", "@type": "CreativeWork", "description": "Primary comparison \u00b7 Table 1 p. 5, Table 2 p. 6, \u00a74.2.2, Figs. 5\u20136, Methods pp. 11\u201312.", "name": "scBench-Long: Verifiable Benchmarking of Long-Horizon Single-Cell Biology"}, {"@id": "https://benchmarks.bio/scbench-long", "@type": "CreativeWork", "description": "Context \u00b7 Opening summary, Original study and current evaluation set, ranks 3\u20134 and resource columns, Methodology and provenance.", "name": "scBench-Long leaderboard: long-horizon single-cell analysis agents (V1) | benchmarks.bio"}], "creativeWorkStatus": "Editorial draft", "dateModified": "2026-12-12", "description": "The leading model and software pairing passed 16 of 63 runs. It solved 8 of 21 tasks at least once and 2 of 21 on all three attempts. Attempts share tasks and studies. A fraction of runs cannot tell you how many new studies an agent could analyse reliably.", "headline": "Could the same agent recover your result three times?", "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.", "http://www.w3.org/ns/prov#wasDerivedFrom": [{"@id": "https://arxiv.org/abs/2606.26563v1"}, {"@id": "https://benchmarks.bio/scbench-long"}], "identifier": "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a", "inLanguage": "en", "isPartOf": {"@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"}, "keywords": ["AI", "agents", "reproducibility", "single cell", "Claude Code", "endpoint", "reliability", "LLM", "trust", "repeated analysis", "reproduce", "replication", "repeatability", "AI agent"], "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "name": "scBench-Long \u00b7 v1 \u00b7 June", "url": "https://michalie.github.io/life-science-benchmarks/benchmarks/scbench-long.html", "version": "0.6.0"}</script><script defer src="../assets/index.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
+<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Search index</a>
+<a href="../results.html">Compare</a>
+<a href="../test.html">Test a tool</a>
+<a href="../reading.html">Check a claim</a>
+<a href="../basics.html">How it works</a>
+<a href="../about.html">About &amp; data</a>
+</nav>
+</header>
+<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>Single-cell biology &nbsp; / &nbsp; Agent evaluation</span></div>
+<article class="sheet">
+<div class="byline"><strong>scBench-Long</strong><span>v1 · June</span><span>Preprint · 2026</span><span>Guide</span></div>
+<h1>You got the right answer on Friday. Can you get it again on Monday?</h1>
+<div class="layout">
+<div class="prose">
+<p class="intro">The agent has recovered the conclusion of a published single-cell study. You rerun the analysis twice. What if only the first answer was right?</p>
+<p>The scBench-Long team set 21 tasks drawn from five study systems. Each system under test got three attempts per task. Here are three ways to report the performance of the leading combination, Claude Opus 4.8 with Claude Code.</p>
+<table id="comparison" aria-describedby="caption">
+<thead><tr><th scope="col">What counts as success?</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><th scope="row">Individual runs that passed</th><td>16 / 63</td></tr>
+<tr><th scope="row">Tasks solved at least once</th><td>8 / 21</td></tr>
+<tr><th scope="row">Tasks solved on all three attempts</th><td>2 / 21</td></tr>
+</tbody>
+</table>
+<small id="caption">The same 63 runs underlie all three results. The last two rows count tasks.</small>
+<p>For a demonstration, one good run may be enough. For a service that colleagues will use repeatedly, the third row is the one I’d show them. Even then, three attempts give us a limited view of reliability.</p><div class="trust"><h2>Before trusting a score</h2><p>Check how many attempts were allowed. If someone kept the best one, how did they recognise it without the answer key?</p></div>
+</div>
+<aside aria-labelledby="closer">
+<div class="eyebrow">A closer look · Grading</div>
+<h2 id="closer">Did the analysis look convincing?</h2>
+<p>The authors also graded the work along the way. Across systems, they looked at the 106 runs in the top tenth by rubric score.</p><dl><div><dt>47 / 106</dt><dd>Runs in that group that passed the final test.</dd></div></dl><p>A promising analysis can still miss the requested result. A fixed answer key can also miss a valid alternative interpretation.</p></aside>
+</div>
+<p class="hint">The paper covers 21 evaluations. The V1 board covers 22.</p><div class="next">
+<a href="../test.html#scbench-long">Examples · scBench-Long →</a><a href="../results.html#long">See the dated comparison →</a></div><a class="paired" href="../compare/agent.html"><span class="eyebrow">Read together · scBench-Long &amp; Liu et al.</span><b>Can I trust an agent to repeat my analysis? →</b></a><details id="evidence"><summary>Check the evidence <span class="summary-count">2 sources</span></summary>
+<div class="notes"><div><p>The June 2026 v1 preprint groups 21 tasks into five study systems. Estimates based on individual attempts cannot tell us how widely results would vary across new studies.</p><p>The table counts passes under the authors’ endpoint rules. Task coverage and repeated success are distinct from an independent reproduction of the science.</p></div>
+<ol><li><a href="https://arxiv.org/abs/2606.26563v1">scBench-Long: Verifiable Benchmarking of Long-Horizon Single-Cell Biology</a><small>Primary comparison</small><small>Table 1 p. 5, Table 2 p. 6, §4.2.2, Figs. 5–6, Methods pp. 11–12.</small></li><li><a href="https://benchmarks.bio/scbench-long">scBench-Long leaderboard: long-horizon single-cell analysis agents (V1) | benchmarks.bio</a><small>Context</small><small>Opening summary, Original study and current evaluation set, ranks 3–4 and resource columns, Methodology and provenance.</small></li></ol></div>
+</details>
+<details id="use"><summary>Community use <span class="summary-count">Uptake unassessed</span></summary><p>We have not assessed reuse beyond the cited comparison. This leaves community uptake open. <a href="../about.html#use">How we describe use</a></p></details><details id="cite"><summary>Record, citation &amp; changes</summary>
+<p>Michaela Liegertová. scBench-Long (v1 · June). <em>Life Science Benchmarks</em>, v0.6.0. Community preview. 12 Dec 2026. Original text · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Record ID <code>urn:uuid:a73dd53e-f037-4451-8252-defdf656865a</code> · <a href="http://edamontology.org/topic_4028">Single-cell sequencing (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
+<p>12 Dec 2026 · v0.2.0 · Added searchable terms.</p><p>12 Dec 2026 · First local edition. Scientific sign-off pending.</p></details>
+<div class="review">Editorial check 12 Dec 2026 · Editorial draft <a href="../walkthrough.html#scbench-long">Single-cell walkthrough →</a></div>
+</article>
+<div class="next"><span>Read next</span><a href="virtual-cell-2026.html">Virtual Cell Challenge →</a><a href="cellbench.html">CellBench →</a><a href="scib.html">scIB →</a></div></main>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.6.0 · 12 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+</body></html>

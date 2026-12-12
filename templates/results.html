@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% block body %}
+<article class="hub">
+<header class="section-title"><div class="eyebrow">Compare models &amp; methods</div>
+<h1>Which result fits your work?</h1>
+<p>Pick a job before you pick a winner. These are selected rows from the last comparisons we checked. Follow each source for today’s results.</p>
+<div class="jump">{% for b in boards.values() %}<a href="#{{b.id}}">{{b.area}}</a>{% endfor %}<a href="#proteins">Proteins</a><a href="#providers">Provider reports</a></div>
+</header>
+{% for b in boards.values() %}
+<section class="board" id="{{b.id}}" data-checked="{{b.checked}}">
+<div>
+<div class="eyebrow">{{b.area}} &nbsp; / &nbsp; {{b.name}}</div>
+<h2>{{b.question}}</h2>
+<p>{{b.operator}}</p>
+<p class="answer">{{b.takeaway}}</p>
+</div>
+<div class="numbers">
+<div class="stamp">{{b.metric}}<span>{% if b.updated %}Board {{b.updated|nice}}{% else %}Release date unconfirmed{% endif %}</span></div>
+<table aria-label="{{b.name}} · {{b.metric}}">
+<thead><tr>{% for col in b.columns %}<th scope="col">{{col}}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in b.rows %}<tr><th scope="row">{{row[0]}}</th>{% for cell in row[1:] %}<td>{{cell}}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>
+<div class="stamp"><a href="{{b.source}}">Current source board ↗</a><span>Checked {{b.checked|nice}}</span></div>
+<small class="stale" hidden>Review due. Use the source for current standings.</small>
+</div>
+<div class="explain"><details><summary>How to read this comparison</summary><p>{{b.limit}}</p>
+{% if b.evidence is defined %}<p>{% for label,url in b.evidence %}<a href="{{url}}">{{label}} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</details>
+<div class="bridges"><a href="test.html#{{b.route}}">{{'Try scBench samples' if b.id=='biology' else 'Test one component' if b.id=='science' else labels[tests[b.route].access]}} →</a>
+{% if b.id=='imaging' %}<a href="test.html#cell-tracking">Practise on labelled videos →</a><a href="benchmarks/cell-tracking.html">2023 study →</a>{% elif b.id=='single-cell' %}<a href="reading.html#rare">Check a rare-cell claim →</a>{% elif b.id=='science' %}<a href="#investigation">See the biology result ↑</a>{% elif b.id=='investigation' %}<a href="#science">Compare the Science Index ↓</a>{% elif b.id=='biology' %}<a href="#long">Zoom in on single-cell agents ↓</a>{% else %}<a href="benchmarks/scbench-long.html">Read the original study guide →</a>{% endif %}</div></div>
+{% if b.id=='investigation' %}
+{% set science=boards.science %}
+{% set m1=science.rows[0][0] %}{% set m2=b.rows[0][0] %}
+{% set bio_match=b.rows|selectattr('0','equalto',m1)|first|default(none) %}
+{% set sci_match=science.rows|selectattr('0','equalto',m2)|first|default(none) %}
+{% if bio_match and sci_match and m1!=m2 and science.updated and science.updated==b.updated %}
+<details class="flip"><summary>What if I picked the winner of the broader Science Index?</summary>
+<p>Keep the same two models. Read down each column. The order changes when the question narrows to investigating biological data.</p>
+<table aria-label="Two models on two Vals evaluations">
+<thead><tr><th scope="col">Model · {{b.updated|nice}}</th><th scope="col"><a href="#science">Science Index</a></th><th scope="col">BioMysteryBench</th></tr></thead>
+<tbody><tr><th scope="row">{{m1}}</th><td class="winner">{{science.rows[0][-1]}}</td><td>{{bio_match[-1]}}</td></tr>
+<tr><th scope="row">{{m2}}</th><td>{{sci_match[-1]}}</td><td class="winner">{{b.rows[0][-1]}}</td></tr></tbody></table>
+<p>The index includes BioMysteryBench. This is a change in what gets averaged. It gives you one reason to read the component scores.</p></details>
+{% endif %}
+{% endif %}
+</section>
+{% endfor %}
+{% set pt=by['proteingym'].guide.table %}
+<section class="board" id="proteins">
+<div><div class="eyebrow">Proteins &nbsp; / &nbsp; ProteinGym v1.0 · 2023</div>
+<h2>Which column did they crop?</h2>
+<p>A colleague sends a screenshot. ProteinMPNN is ahead of GEMME. You’re interested in activity. Ask for the column heading.</p>
+<p class="answer">The order flips across two groups of assays. These averages cannot tell you whether the winner would change on the same enzyme.</p></div>
+<div class="numbers"><fieldset><legend>Compare two models by Spearman rank correlation</legend>
+<div class="switch">{% for name in pt.columns[1:] %}{% set i=loop.index %}
+<input type="radio" name="protein" id="mode{{i}}" {% if loop.first %}checked{% endif %}><label for="mode{{i}}">{{name}}</label>
+{% endfor %}
+{% for name in pt.columns[1:] %}{% set i=loop.index %}
+<div class="demo mode{{i}}"><small>{{name}} · {{'66' if i==1 else '43'}} substitution assays</small>
+{% for row in pt.rows|sort(attribute=i|string,reverse=true) %}<div class="stripe"><b>{{row[0]}}</b><span><i style="width:{{100*(row[i]|float)}}%"></i></span><b>{{row[i]}}</b></div>{% endfor %}</div>{% endfor %}
+</div></fieldset><small>{{pt.caption}}</small>
+</div>
+<div class="explain"><a href="benchmarks/proteingym.html#evidence">Table A7 &amp; guide →</a><a href="test.html#protein-gym">Test a predictor →</a><a href="https://proteingym.org/benchmarks">Current ProteinGym results ↗</a></div>
+</section>
+<section class="board" id="providers">
+<div><div class="eyebrow">Provider reports</div><h2>Whose score is it?</h2>
+<p>A lab can design a test, run someone else’s test, or publish a result for its own model. Look for who ran the comparison and who chose the tools. Ask whether another group repeated it under the same conditions.</p>
+<p class="answer">GPQA Diamond has 198 questions. <a href="{{tests.gpqa.links[2][1]}}">NIST counts 19 in biology</a>. A high overall mark leaves plenty of room to miss the biology.</p></div>
+<div class="numbers"><h3>Follow a claim to the test</h3>
+{% for id in ['gpqa','labbench2','tbs'] %}{% set r=tests[id] %}
+<div class="source-row" id="provider-{{id}}"><a href="test.html#{{id}}">{{r.name}} →</a>
+{% for label,url in r.links if 'report' in label or 'Google' in label %}<a href="{{url}}">{{'OpenAI · second report' if label=='Second report' else label}} ↗</a>{% endfor %}</div>
+{% endfor %}</div>
+</section>
+<div class="footnote">These snapshots are manually checked. Sources can change between checks. Rows show reported values. Small differences alone cannot establish a reliable lead. <a href="basics.html#open">What if a model has seen the test?</a> · <a href="fieldwork.json" download>Download the comparison and access data</a></div>
+<div class="next"><span>More comparisons</span><a href="https://fireworks.ai/specialized-intelligence-index/life-sciences">Fireworks · Life Sciences ↗</a><a href="https://openebench.bsc.es/">OpenEBench ↗</a><a href="questions.html">Six paired readings →</a></div>
+</article>{% endblock %}
