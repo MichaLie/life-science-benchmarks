@@ -5,8 +5,8 @@ type: dataset
 authors:
   - family-names: Liegertová
     given-names: Michaela
-version: "0.6.0"
-date-released: "2026-12-12"
+version: "0.6.1"
+date-released: "2026-12-20"
 url: "https://michalie.github.io/life-science-benchmarks/"
 repository-code: "https://github.com/MichaLie/life-science-benchmarks"
 license: CC-BY-4.0

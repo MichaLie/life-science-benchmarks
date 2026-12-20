@@ -162,6 +162,7 @@ details[open] { padding-bottom: 22px }
 .domain { font-size: 15px; line-height: 1.45 }
 .record strong { font-weight: 550 }
 .domain span { color: var(--muted); display: block; margin-top: 4px }
+.catalogue-link { display: block; width: fit-content; margin-top: 4px; padding-block: 3px; font-size: 14px; font-weight: 550; line-height: 1.45 }
 #empty,#none-found { padding: 32px 16px }
 #empty p { margin: 10px 0 }
 #resource-hint { max-width: 720px }

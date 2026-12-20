@@ -131,7 +131,12 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     }
     await page.click('#reset');
   }
-  const misses=await page.evaluate(()=>{
+  // Keep the burst of synthetic searches separate from browser history and reload checks.
+  const bulk=await browser.newPage();
+  bulk.on('pageerror',err=>errors.push(String(err)));
+  bulk.on('request',req=>{if(/^https?:/.test(req.url())) errors.push('Network request in bulk index test '+req.url())});
+  await bulk.goto(local('index.html'));
+  const misses=await bulk.evaluate(()=>{
     const input=document.querySelector('[name=q]');
     const rows=JSON.parse(document.querySelector('#search-data').textContent);
     const errors=[];
@@ -162,6 +167,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     });
     return errors;
   });
+  await bulk.close();
   assert.deepEqual(misses,[],'Every record should be retrievable by its name, question, tags, IDs and source URLs');
   const find=async (q,first,count)=>{
     await page.fill('input[name=q]',q);
@@ -190,12 +196,24 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await find('ProteinGym 2026',/ProteinGym/,1);
   await find('ProteoBench',null,0);
   assert.match(await page.innerText('#resource-hint'),/ProteoBench/);
+  await find('Polaris',null,0);
+  assert.match(await page.innerText('#resource-hint'),/Polaris retirement notice/);
+  assert.doesNotMatch(await page.innerText('#resource-hint'),/wider search/i);
+  assert.equal(await page.getAttribute('#resource-hint a','href'),'https://polarishub.io/');
+  await find('drug discovery unmatched987',null,0);
+  assert(await page.locator('#resource-hint').isHidden());
+  await find('ProteoBench',null,0);
+  assert.match(await page.innerText('#resource-hint'),/For a wider search, try ProteoBench/);
   await find('DOI: 10.1038/s41592-019-0425-8',/CellBench/,1);
   await find(entries[1].identifier,/ProteinGym/,1);
   await find('topic_4028',null,entries.filter(r=>r.edam_uris.some(u=>u.endsWith('4028'))).length);
   await page.click('#reset');
   await page.selectOption('[name=when]','2023');
   assert.equal(await visible.count(),entries.filter(r=>r.report_years.includes(2023)).length);
+  await page.selectOption('[name=when]','2026');
+  const virtualLink=page.locator('#item-virtual-cell .catalogue-link');
+  assert.match(await virtualLink.innerText(),/Bio Models · 2025/);
+  assert.match(await page.getAttribute('#item-virtual-cell .record-name','href'),/virtual-cell-2026/);
   await page.selectOption('[name=when]','2025');
   assert.equal(await page.locator('#item-virtual-cell:visible').count(),1);
   assert.equal(await page.locator('#item-virtual-cell .paths-cell:last-child a').count(),2);
@@ -203,8 +221,12 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await page.click('#reset');
   await find('Virtual Cell Challenge',/Virtual Cell Challenge/,1);
   await find('LAB-Bench',/LAB-Bench/,2);
+  assert.equal(await visible.locator('.catalogue-link').count(),1);
+  assert(await page.locator('#item-lab-bench .catalogue-link').isVisible());
   await find('BixBench3',/BixBench3/);
   await find('OmicBench',/OmicsBench/,4);
+  assert.equal(await visible.locator('.catalogue-link').count(),1);
+  assert(await page.locator('#item-omics-michigan .catalogue-link').isVisible());
   await find('Docker',null);
   assert(await page.isVisible('#item-omics-michigan'));
   await page.click('#reset');
@@ -346,6 +368,29 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   }
   const offline=await browser.newPage({javaScriptEnabled:false});
   await offline.goto(local('index.html'));assert.equal(await offline.locator('#rows li:visible').count(),entries.length);
+  // Check exact project identities without requesting any external content.
+  const home='https://michalie.github.io/';
+  const models='bio-foundation-models-wiki/#bfm-',agents='autonomous-stem-agents-wiki/#asa-';
+  const companions={
+    'virtual-cell':models+'virtual-cell-challenge',proteingym:models+'proteingym',
+    'open-problems':models+'open-problems-in-single-cell-analysis',
+    'lab-bench':agents+'lab-bench',scbench:agents+'scbench','scbench-long':agents+'scbench-long',
+    bixbench:agents+'bixbench',bix3:agents+'bixbench3',bioxarena:agents+'bioxarena',
+    bioxpro:agents+'bioxarena-pro','omics-michigan':agents+'omicsbench',
+    spatial:agents+'spatialbench',tbs:agents+'terminal-bench-science'
+  };
+  assert.equal(await offline.locator('#rows .catalogue-link').count(),Object.keys(companions).length);
+  for(const [slug,ref] of Object.entries(companions)){
+    const row=offline.locator('#item-'+slug), link=row.locator('.catalogue-link');
+    assert.equal(await link.getAttribute('href'),home+ref,slug);
+    assert.equal(await link.getAttribute('rel'),'noreferrer');
+    assert((await link.getAttribute('aria-label')).includes(await row.locator('.record-name').textContent()));
+  }
+  assert.equal(await offline.locator('footer a[href="'+home+'"]').count(),1);
+  await offline.goto(local('walkthrough.html'));
+  assert(await offline.locator('.trust a[href="'+home+'agent-risk-atlas/#B5"]').isVisible());
+  await offline.goto(local('about.html'));
+  assert.match(await offline.innerText('a[href="https://polarishub.io/"]'),/retirement notice/);
   await offline.goto(local('benchmarks/proteingym.html'));await offline.click('[for=mode2]');assert(await offline.isVisible('.mode2'));
   await offline.goto(local('questions.html'));await offline.locator('.path-list a').first().click();
   assert(await offline.isVisible('.duo'));
