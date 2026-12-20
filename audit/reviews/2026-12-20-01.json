@@ -1,0 +1,38 @@
+{
+  "version": "0.6.1",
+  "date": "2026-12-20",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Navigation and identity of the linked projects, the collection home and the example about replication. Version 0.6.1.",
+  "limitations": "AI editorial check only. No new scientific review, benchmark run, score verification, or endorsement. Readers may need to scroll on small screens in the external Atlas.",
+  "checks": {
+    "identity_and_version": "Compared the slugs and IDs with the live Bio Models 2.5.1 and Science Agents 2.5.3 readers, including the link back from each record. Matched three model-catalogue entries and ten agent-catalogue entries.",
+    "sources_and_corrections": "Checked the common identifiers in the readings or project sources against the destination records. Verified repository and dataset identities with their hosts, publication identities with Crossref, NeurIPS and arXiv, and B5 against the public Atlas. The arXiv ID for LAB-Bench matches the cited v3. No new scientific inference.",
+    "claims_and_limits": "The Virtual Cell Challenge label specifies 2025. Kept the two editions, scBench and scBench-Long, BixBench and BixBench3, the two BioXArena entries and the distinct OmicsBench projects separate. The walkthrough poses a question about independent samples.",
+    "access_and_rights": "Ordinary external links. The catalogue still loads locally. No new external content is bundled and no rights or testing conditions change.",
+    "metadata_and_links": "Compared the two source datasets to the base. Only version and modification date changed. Stable IDs, source review dates, original project groupings and EDAM data remain the same.",
+    "dependent_pages": "Checked the collection landing page and the companion records. Catalogue links are separate from the Results, Test my tool and Read columns and do not enter the exports. The replication link belongs to the single-cell walkthrough."
+  },
+  "records": {
+    "page/index": {
+      "sha256": "820469b434f51dbdcbc96db940fc66d4d99f9046e1b87a7b26078046d7803eb6",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "templates/index.html, catalogue_ids and the field and stage cell. Each pair below gives the benchmark slug, destination ID and common source. bioxarena → asa-bioxarena (https://github.com/mbzuai-ai4bio/BioXArena).  bioxpro → asa-bioxarena-pro (https://github.com/mbzuai-ai4bio/BioXArena-Pro).  bix3 → asa-bixbench3 (https://github.com/EdisonScientific/BixBench3).  bixbench → asa-bixbench (https://github.com/Future-House/BixBench/).  lab-bench → asa-lab-bench (https://arxiv.org/abs/2407.10362v3).  omics-michigan → asa-omicsbench (https://huggingface.co/datasets/gideonshaked/OmicsBench).  open-problems → bfm-open-problems-in-single-cell-analysis (https://doi.org/10.1038/s41587-025-02694-w).  proteingym → bfm-proteingym (https://papers.nips.cc/paper_files/paper/2023/hash/cac723e5ff29f65e3fcbb0739ae91bee-Abstract-Datasets_and_Benchmarks.html).  scbench → asa-scbench (https://github.com/latchbio/scbench).  scbench-long → asa-scbench-long (https://github.com/latchbio/scbench-long).  spatial → asa-spatialbench (https://github.com/latchbio/spatialbench).  tbs → asa-terminal-bench-science (https://github.com/harbor-framework/terminal-bench-science/).  virtual-cell → bfm-virtual-cell-challenge (https://doi.org/10.1016/j.cell.2025.06.008)."
+    },
+    "page/base": {
+      "sha256": "d7746dd33f18c0659fa427f940635c1b4632376169def9f2ceb17522a44b8c11",
+      "source": "templates/base.html",
+      "identifier": null,
+      "locator": "templates/base.html, footer link to the AI for Science collection at https://michalie.github.io/."
+    },
+    "page/walkthrough": {
+      "sha256": "85666e69abef6d20b26c708babe62871e895b1747e01d892abfb44a858325842",
+      "source": "templates/walkthrough.html",
+      "identifier": null,
+      "locator": "templates/walkthrough.html, Back to your cells. Agent Risk Atlas, data/risks.yaml, B5, Wrong replicate unit. https://michalie.github.io/agent-risk-atlas/#B5"
+    }
+  }
+}

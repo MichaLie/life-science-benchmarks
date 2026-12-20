@@ -1,0 +1,26 @@
+{
+  "version": "0.6.1",
+  "date": "2026-12-20",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Status of the Polaris referral on the About page and in empty search results, and the explanation of the two catalogue links.",
+  "limitations": "The retirement notice does not establish a date of final shutdown or the availability of archived data. No replacement service has been evaluated.",
+  "checks": {
+    "identity_and_version": "The existing Polaris address resolves to the operator’s retirement notice. The index and About page distinguish the two Virtual Cell Challenge readings from the 2025 data record.",
+    "sources_and_corrections": "Checked the operator’s heading on 20 December. Removed the active recommendation from the About text and the unqualified search suggestion for drug discovery.",
+    "claims_and_limits": "The wording records the operator’s announcement only. It makes no claim about scores, data loss, or equivalence to another service.",
+    "access_and_rights": "The notice remains accessible through the original public address. No account, protected resource or new licence is involved.",
+    "metadata_and_links": "The existing URL is retained. The change describes the notice in the link text. The 2025 reference uses the same edition as Bio Models.",
+    "dependent_pages": "Checked the About template, the fallback for an empty search and the separately maintained site links. Scientific records and interpretations are unchanged."
+  },
+  "records": {
+    "page/about": {
+      "sha256": "92d281ac82064ead2517460d1804c880981b9746a4e7bc276630a4d1ee4b557b",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "templates/about.html, How to read the index and Beyond this catalogue. See also assets/index.js, outward and resource-hint. https://polarishub.io/ landing page heading, 20 December 2026."
+    }
+  }
+}

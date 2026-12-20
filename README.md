@@ -41,8 +41,9 @@ For example, [an agent runs your analysis again](https://michalie.github.io/life
 
 ## What’s in the index?
 
-**Community preview 0.6.0** covers 53 entries across 14 fields, with extra depth in single-cell biology. The 27 readings include 6 worked guides and 21 short briefs. We’ve also collected 6 dated source tables and 32 testing routes.
+**Community preview 0.6.1** covers 53 entries across 14 fields, with extra depth in single-cell biology. The 27 readings include 6 worked guides and 21 short briefs. We’ve also collected 6 dated source tables and 32 testing routes.
 
+- **Related catalogues.** Look for a Bio Models or Science Agents link under the field and stage. For example, [LAB-Bench](https://michalie.github.io/life-science-benchmarks/index.html#item-lab-bench) links to its record in Science Agents. The [Virtual Cell Challenge](https://michalie.github.io/life-science-benchmarks/index.html#item-virtual-cell) has two readings here. Its Bio Models link covers the 2025 data.
 - Of the [31 entries with testing information](https://michalie.github.io/life-science-benchmarks/index.html?view=test#catalogue), [22 let you score a run, try a subset or submit results](https://michalie.github.io/life-science-benchmarks/index.html?view=test&access=scorable#catalogue). We checked the instructions. We haven’t run these tests.
 - [Documented reuse](https://michalie.github.io/life-science-benchmarks/index.html?view=use#catalogue) shows where we found a later study that used a benchmark, dataset or metric. An unassessed benchmark may be widely used.
 - [Recently added](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) means new to this guide. Use **More filters → Report date** to find papers by year.

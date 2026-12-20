@@ -1,5 +1,11 @@
 # Change history
 
+## 0.6.1 · 20 December 2026 · Community preview
+
+Thirteen index entries now link to the matching record in Bio Models or Science Agents. The Virtual Cell Challenge link identifies the 2025 data. The single-cell walkthrough links to the Agent Risk Atlas at the question about independent samples. Each page links back to AI for Science.
+
+Search and the About page now direct readers to the Polaris retirement notice. The scientific records, comparison results, source check dates, identifiers and review status remain unchanged.
+
 ## 0.6.0 · 12 December 2026 · Community preview
 
 First public edition of [Life Science Benchmarks](https://michalie.github.io/life-science-benchmarks/). The guide, downloadable records and sitemap now use public addresses. Readers can report corrections on [GitHub](https://github.com/MichaLie/life-science-benchmarks/issues).

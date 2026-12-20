@@ -37,6 +37,22 @@
 <div class="index-list">
 <div class="column-labels"><span>Benchmark &amp; question</span><span>Field · Stage</span><span>Results</span><span>Test my tool</span><span>Read</span></div>
 <ul id="rows">
+{# Match project slugs to catalogue IDs. Only the 2025 Virtual Cell data are listed. #}
+{% set catalogue_ids = {
+  'bioxarena': 'asa-bioxarena',
+  'bioxpro': 'asa-bioxarena-pro',
+  'bixbench': 'asa-bixbench',
+  'bix3': 'asa-bixbench3',
+  'lab-bench': 'asa-lab-bench',
+  'omics-michigan': 'asa-omicsbench',
+  'scbench': 'asa-scbench',
+  'scbench-long': 'asa-scbench-long',
+  'spatial': 'asa-spatialbench',
+  'tbs': 'asa-terminal-bench-science',
+  'open-problems': 'bfm-open-problems-in-single-cell-analysis',
+  'proteingym': 'bfm-proteingym',
+  'virtual-cell': 'bfm-virtual-cell-challenge'
+} %}
 {% for r in projects %}
 {% set primary = (r.reading_urls or r.test_urls or [r.result_url])|first %}
 <li data-index="{{loop.index0}}" id="item-{{r.slug}}">
@@ -45,7 +61,14 @@
 <div class="question">{{r.question}}</div>
 {% if r.edition_note %}<div class="edition-note">{{r.edition_note}}</div>{% endif %}</div>
 <div class="domain"><strong>{{r.domain}}</strong><span>{{r.stage}}</span>
-<span class="detail-note" hidden></span></div>
+<span class="detail-note" hidden></span>
+{% if r.slug in catalogue_ids %}
+{% set record_id = catalogue_ids[r.slug] %}
+{% set is_model = record_id.startswith('bfm-') %}
+{% set catalogue = 'bio-foundation-models-wiki' if is_model else 'autonomous-stem-agents-wiki' %}
+{% set label = ('Bio Models' if is_model else 'Science Agents') ~ (' · 2025' if r.slug == 'virtual-cell' else '') %}
+<a class="catalogue-link" href="https://michalie.github.io/{{catalogue}}/#{{record_id}}" rel="noreferrer" aria-label="{{label}} · {{r.name}}">{{label}} ↗</a>
+{% endif %}</div>
 <div class="paths-cell">{% if r.result_url %}<span class="path-kind">Results</span>{{shortcut(r.result_url,('Table · '~r.report_years[0] if r.result_kind=='Worked table' and r.editions|length>1 else r.result_kind),r.name)}}{% else %}{{missing()}}{% endif %}</div>
 <div class="paths-cell">{% if r.tests %}<span class="path-kind">Test my tool</span>
 {% for id in r.tests %}<div class="test-option">{{shortcut(r.test_urls[loop.index0],r.route_labels[loop.index0],r.name)}}<span hidden>{{tests[id].gate}}</span></div>{% endfor %}
@@ -60,7 +83,7 @@
 <div id="empty" hidden><h3>No matching index entries</h3><p>Try a shorter term or remove a filter. You can also <a href="questions.html">browse by question</a> or <a href="about.html#resources">look beyond this index</a>.</p><p id="resource-hint" hidden></p><button class="text-btn" type="button" id="empty-reset">Show all entries</button></div>
 </div>
 </section>
-<div class="footnote">Each row gathers the links we have for one benchmark, study or collection. A dash means we haven’t listed a link. A snapshot shows results on the date checked. An arrow ↗ opens an external source. <a href="about.html#index">How we group entries</a> · <a href="about.html#use">Evidence of reuse</a></div>
+<div class="footnote">Bio Models and Science Agents links open the matching project in the other catalogue. Check the edition before comparing results. A dash means we haven’t listed a link. A snapshot shows results on the date checked. An arrow ↗ opens an external source. <a href="about.html#index">How we group entries</a> · <a href="about.html#use">Evidence of reuse</a></div>
 <script id="extras-data" type="application/json">{{[boards,tests]|tojson}}</script>
 <script id="export-cols" type="application/json">{{cols|tojson}}</script>
 <script id="search-data" type="application/json">{{rows|tojson}}</script>

@@ -152,7 +152,7 @@ if (form) {
   }
   const outward=[
     [/proteobench|mass spec|proteomic/i,'ProteoBench','https://proteobench.readthedocs.io/en/stable/'],
-    [/polaris|drug discovery/i,'Polaris','https://polarishub.io/'],
+    [/\bpolaris\b/i,'Read the Polaris retirement notice','https://polarishub.io/','The team is retiring Polaris. '],
     [/omnibenchmark/i,'Omnibenchmark','https://docs.omnibenchmark.org/latest/'],
     [/\bdome\b/i,'DOME Registry','https://registry.dome-ml.org/'],
     [/openebench|splicing|metabolomic/i,'OpenEBench','https://openebench.bsc.es/']
@@ -245,7 +245,8 @@ if (form) {
     if(!n&&resource){
       const link=document.createElement('a');
       link.textContent=resource[1]+' ↗';link.href=resource[2];
-      hintLink.replaceChildren('For a wider search, try ',link);
+      link.rel='noreferrer';
+      hintLink.replaceChildren(resource[3] ?? 'For a wider search, try ',link);
     }
     $('#export').disabled=!n;
     $('#reset').hidden=!query;
