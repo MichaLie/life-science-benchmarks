@@ -156,6 +156,8 @@ def build(base=''):
     vocab=audit.read(DATA/'edam.json')
     audit.check(c,fw,specs,vocab)
     projects=list(directory.projects(specs,c,byslug,tests,boards,base,USE,vocab))
+    batch=next(p['since'] for p in projects if 'recent' in p['lenses'])
+    lenses=dict(directory.LENSES,recent=f'Added in v{batch}')
     project_for={key:p for p in projects for key in p['editions']}
     test_project={key:p for p in projects for key in p['tests']}
     # Existing area links share the finder with the more specific catalogue fields.
@@ -278,7 +280,7 @@ def build(base=''):
             project_for=project_for,test_project=test_project,reading_for=reading_for,related_tests=related_tests,vocab=vocab,
             unmapped=[p for p in projects if not p['edam_uris']],
             domains=sorted({r['domain'] for r in projects}),stages=sorted({r['stage'] for r in projects}),
-            kinds=sorted({r['design'] for r in projects}),year=year,lenses=directory.LENSES,scorable=sorted(directory.SCORABLE),
+            kinds=sorted({r['design'] for r in projects}),year=year,lenses=lenses,scorable=sorted(directory.SCORABLE),
             result_kinds=sorted({p['result_kind'] for p in projects if p['result_kind']}),
             years=sorted({r['report_year'] for r in rows if r['report_year']},reverse=True),
             base=base,cols=directory.FIELDS,use=USE,dictionary=dictionary,link=link,root='../' if '/' in path else '',
@@ -343,8 +345,7 @@ def build(base=''):
                       [side['record'] for side in pair['sides']],5,pair)
 
     (OUT/'metadata.jsonld').write_text(dump(meta))
-    render('index.html','index.html',nav='index',title=c['title'],metadata=meta,index=index,
-           latest_addition=next(p['since'] for p in projects if 'recent' in p['lenses']))
+    render('index.html','index.html',nav='index',title=c['title'],metadata=meta,index=index)
     for r in rows:
         related=[a for a in rows if a['domain']==r['domain'] and r!=a]
         related.sort(key=lambda x:(x['name']!=r['name'],x['format']!='Guide'))

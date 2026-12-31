@@ -638,9 +638,9 @@
       "tool": "Analysis agent",
       "scope": "About 1,900 tasks · external agents supported",
       "question": "Can it find the right table, or only read one that I hand it?",
-      "check": "Google and OpenAI both report results here. Match the retrieval conditions before comparing them. The original LAB-Bench has a different task set.",
+      "check": "Match the retrieval settings in the Google and OpenAI reports. Most tasks are new. LitQA3 adapts some LitQA2 questions from the original LAB-Bench for open responses.",
       "run": "The official harness accepts a custom runner. The task dataset requires sign-in and terms. Specify retrieval conditions, tools, task categories and revision when comparing scores.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Custom agent runner",
@@ -791,13 +791,13 @@
       "name": "ATLAS · Visual Life Sciences (VIALS)",
       "org": "Handshake AI",
       "area": "Bioimaging",
-      "access": "Self-score",
+      "access": "Subset",
       "gate": "Public",
       "tool": "Model",
-      "scope": "161 image questions",
+      "scope": "161 public image questions · 211 on the v2.0.0 board",
       "question": "Can it read the actual image in front of it?",
-      "check": "The 28 October Fireworks snapshot predates the organisers’ v2.0.0 release. Match the image set, judge and model configuration before comparing scores.",
-      "run": "The image dataset and pipeline are available. The protocol uses a model judge, which can add API costs. Record the dataset revision and judge. A single visual response says little about an agent’s ability to run a pipeline.",
+      "check": "Handshake’s v2.0.0 board includes 50 private tasks. A public-only score covers a different set of images. The 28 October Fireworks snapshot predates v2.0.0.",
+      "run": "You can score the 161 public tasks with the released pipeline. The model judge can add API costs. Record the dataset revision, judge and model settings.",
       "checked": "2026-12-31",
       "links": [
         [
@@ -1506,15 +1506,19 @@
         ]
       ],
       "takeaway": "Same model, different software. GPT-6.3 Astra scored higher with Pi and cost more per run. Which combination would you test on your own study?",
-      "limit": "The June preprint reports 21 evaluations. V1 scores 22, although the broader Capabilities index still assigns this test a weight of 21. All four rows count eight attempts per evaluation, 176 in total per row. Timeouts count as failures. There were none for either Astra configuration, 10 for Opus 5.6 and 13 for Opus 5.5. The table alone cannot isolate the effect of the software.",
+      "limit": "The June preprint reports 21 evaluations. V1 scores 22, although the broader Capabilities index still gives this test a weight of 21. Each row counts eight attempts per evaluation, 176 in total. LatchBio counts timeouts as failures. It recorded none for either Astra configuration, 10 for Opus 5.6 and 13 for Opus 5.5. The 29 December import groups unfinished runs, errors and unused slots under timeouts. The table alone cannot isolate the effect of the software.",
       "route": "scbench-long",
       "checked": "2026-12-31",
       "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
-      "selection": "First four configurations by task performance. Costs are averages in US dollars.",
+      "selection": "Top four by task performance. Mean cost in US dollars covers 166 runs for Opus 5.6 and 176 for each other row.",
       "evidence": [
         [
           "V1 scores and costs · latest JSON",
           "https://benchmarks.bio/benchmarks/scbench-long/latest.json"
+        ],
+        [
+          "Attempts and timeouts · V1 data",
+          "https://benchmarks.bio/data/v1/scbench-long.json"
         ],
         [
           "Weights and import notes",
@@ -2053,7 +2057,7 @@
               "55"
             ]
           ],
-          "setup": "On the 18 December v5.1 snapshot, Opus 5.6 scored 65 at Max and 62 at Xhigh. Xhigh used about two thirds fewer output tokens. Safeguards were active. Depending on the test and Claude model, fallback models handled 0–12% of attempts at Max.",
+          "setup": "On the 18 December v5.1 snapshot, Opus 5.6 scored 65 at Max and 62 at Xhigh. Xhigh used about two thirds fewer output tokens. Safeguards were active. At Max, 0–12% of attempts involved a fallback model for blocked requests, depending on the test and Claude model.",
           "evidence": [
             [
               "System card · pp. 221–222",

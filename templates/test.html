@@ -42,7 +42,7 @@
 {% if r.id=='cell-tracking-official' %}<a href="test.html#cell-tracking">Practise locally →</a>{% elif r.id=='cell-tracking' %}<a href="test.html#cell-tracking-official">Official submission →</a>{% endif %}
 {% if r.id=='mystery' %}<a href="test.html#mystery-full">Full set and conditions →</a>{% elif r.id=='mystery-full' %}<a href="test.html#mystery">Try the public preview →</a><a href="results.html#investigation">See the Vals comparison →</a>{% endif %}
 {% set reading=r.get('guide') or reading_for.get(r.id) %}
-{% if reading %}<a href="{{link(reading)}}">{{'Different task set · ' if reading_for.get(r.id)!=reading else ''}}{{by[reading].name}} · {{by[reading].edition}} →</a>{% endif %}
+{% if reading %}<a href="{{link(reading)}}">{{'Earlier benchmark · ' if reading_for.get(r.id)!=reading else ''}}{{by[reading].name}} · {{by[reading].edition}} →</a>{% endif %}
 {% for b in boards.values() if b.route==r.id %}<a href="results.html#{{b.id}}">{{'Broader index' if b.id in ['biology','science'] else 'See comparison'}} →</a>{% endfor %}
 </div></div>
 </details>

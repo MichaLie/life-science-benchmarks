@@ -100,6 +100,9 @@ def check_frontier(page,lookup,topics,root,identities):
             links=[r['source'],*[url for _,url in r['evidence']]]
             sources.extend(links)
             ensure([a['href'] for a in block.select('a')]==links and block.select_one('.setup').get_text()==r['setup'],'Wrong source or setup')
+            evidence=block.select('.report-note')
+            ensure([a.get_text() for a in evidence]==[label+' ↗' for label,_ in r['evidence']],'Wrong report citation')
+            ensure(all(str(a.next_sibling).strip()=='·' for a in evidence[:-1]),'Unseparated report citations')
             ensure(block.select('thead th')[-1].get_text()==r['metric'],'Metric drift')
             if 'source_rows' in r:
                 positions=', '.join(map(str,r['source_rows']))
@@ -207,6 +210,12 @@ def run():
     overview=(build.ROOT/'README.md').read_text()
     check_readme(overview,pages,meta['url'].removesuffix('index.html'))
     prefix=meta['url'].removesuffix('index.html') or 'docs/'
+    recent=next(p['since'] for p in projects if 'recent' in p['lenses'])
+    label='Added in v'+recent
+    url='index.html?view=recent#catalogue'
+    ensure(top.select_one('[data-lens="recent"]').get_text().startswith(label+' ') and
+           pages[site/'about.html'].find('a',href=url).get_text()==label and
+           f'[{label}]({prefix}{url})' in overview,'Check the version label on the additions filter and its links')
     for domain in {p['domain'] for p in projects}:
         group=[p for p in projects if p['domain']==domain]
         url=prefix+'index.html?'+urlencode({'domain':domain})+'#catalogue'
@@ -326,6 +335,9 @@ def run():
         md=json.loads(page.select_one('script[type="application/ld+json"]').string)
         ensure(list(extra[i].keys())==sorted(r['id'] for r in fw[group]),'Search extras drift')
         ensure(len(md['hasPart'])==len(fw[group]),'Missing collection metadata')
+        if group=='boards':
+            ensure(f"Search {len(fw[group])} checked comparisons" in page.select_one('.section-title').get_text(),
+                   'Review the comparison count and date wording')
         for r,part in zip(fw[group],md['hasPart']):
             ensure(extra[i][r['id']]==r,'Stale search record')
             ensure(r['identifier']==part['@id'] and part['@id'] not in identities,'Duplicate part or wrong ID')

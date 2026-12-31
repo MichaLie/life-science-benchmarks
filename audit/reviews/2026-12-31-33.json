@@ -1,0 +1,86 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Clarify the public VIALS subset, LABBench2 overlap and limits of two worked examples after a second AI review.",
+  "limitations": "The private questions and local model performance were not assessed. Bootstrap variation concerns these fitted predictions. Independent scientific review remains pending.",
+  "checks": {
+    "identity_and_version": "Matched the VIALS release, both LAB benchmarks and the two worked examples to the original studies and their current sources.",
+    "sources_and_corrections": "Read the Handshake dataset and results scope, LitQA3 description, CellBench supplementary table, OpenADMET standings and reanalysis. Checked the public leaderboard calculation of bootstrap mean and standard deviation.",
+    "claims_and_limits": "161 public and 50 private tasks make 211. Confirmed all three pairs of leaderboard means and standard deviations for nine properties, 1,000 resamples and the different full-set estimates. Rechecked the selected CellBench rows.",
+    "access_and_rights": "A public VIALS run can be scored but lacks the private tasks. The LABBench2 link is separate from the original reading. Access conditions and the model judge cost remain visible.",
+    "metadata_and_links": "Cross-checked the 0.9.1 AI reviewers’ findings against primary data. Kept project and edition identities. The two LAB tasks have limited overlap.",
+    "dependent_pages": "Rechecked the source records, paired summaries, print wording, access fields, cross-links and generated label logic. Kept both worked examples within the cited evidence."
+  },
+  "records": {
+    "route/vials": {
+      "sha256": "f2ed1d538b2cc6ff668fa106c4bed22545d756f8b86afacecd67646411d18cd2",
+      "source": "https://github.com/Handshake-AI-Research/VIALS",
+      "identifier": "urn:uuid:4448725a-e00d-58e1-ad0e-88c5c13f9598",
+      "locator": "Handshake VIALS v2.0.0, Dataset and leaderboard methodology. The public dataset card lists 161 tasks."
+    },
+    "route/labbench2": {
+      "sha256": "b44e4cda23f619cbe3a3b7429c9b5ac2caa29825191039192c2489a9c7cf6251",
+      "source": "https://github.com/EdisonScientific/labbench2",
+      "identifier": "urn:uuid:b705c7de-c919-5ac7-b55b-db086103db54",
+      "locator": "LABBench2 paper §2.1, p. 3, open-response LitQA3 questions adapted from LitQA2."
+    },
+    "project/vials": {
+      "sha256": "6a05a1b484dd5e5970ecc87b18059b59a511b9abe42d2b026af8ef15c572c8ae",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "VIALS board covers a further 50 private tasks. Same board link, now labelled as subset access."
+    },
+    "project/labbench2": {
+      "sha256": "c6c48f26f30c7cf3d4f887e3bf87ccf5b5fb8551cba8e8ff8fc280a3965928a9",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "LABBench2 §2.1 and original LAB-Bench. See the edition note and task description."
+    },
+    "project/lab-bench": {
+      "sha256": "e53cd9e63bced1739200e384353662c9bdb6b70c56b98cb4479f93d9e2c67fb3",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "LAB-Bench reading and LABBench2 §2.1. Checked the related test and the qualification in both directions."
+    },
+    "page/entry": {
+      "sha256": "dd2bc4882555a2a64d810b34b995cfdae6c15fcc39bc3b2bd98deba59d296679",
+      "source": "templates/entry.html",
+      "identifier": null,
+      "locator": "Link from LAB-Bench to its newer related benchmark."
+    },
+    "page/test": {
+      "sha256": "922d58397ec021d09ffe3cbe6efe622cc7d3d9b3fe88ec38b67c9033caef0b40",
+      "source": "templates/test.html",
+      "identifier": null,
+      "locator": "Link to the earlier LAB-Bench reading, testing scope, check and public subset label."
+    },
+    "reading/openadmet-expansionrx": {
+      "sha256": "153f03fc6495da8da1ee7a28589ba113bddc1cc235fa54c6719ce587ec824d3d",
+      "source": "https://doi.org/10.5281/zenodo.21784497",
+      "identifier": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e",
+      "locator": "Final leaderboard rows 1–3. Peak Performance or Just Noise?, bootstrap and permutation analyses. Organiser Space revision 63935fafa9f092c893adbbfbd077a2bca5ac9123, utils.py and intermediate_leaderboard.py."
+    },
+    "project/openadmet-expansionrx": {
+      "sha256": "c2fa0ffadbcba46681ec21d683e0c87e660695a9fad9d41b33af5694f3268acb",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "Same blind round and metric order as the final standings. The permutation analysis uses different estimates."
+    },
+    "pair/compounds": {
+      "sha256": "8867e7f42647566a72d9be89c1670817b93775be226be838c00f5e6fb782272e",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "Standings rows 2–3 and reanalysis Figure 3. The second citation is present on the handout."
+    },
+    "pair/mixtures": {
+      "sha256": "950a4c1587210c28b52f4b4e0380715b726ffcc4c9c21ac2cf07e5b7c6244ebc",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "Tian et al., Supplementary Table 4, Trajectory rows 2–11. Ordering mixture levels does not establish elapsed time."
+    }
+  }
+}

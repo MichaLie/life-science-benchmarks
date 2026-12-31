@@ -505,7 +505,14 @@ async function checkLive(browser,errors) {
   await page.click('#cell-tracking-official a[href$="benchmarks/cell-tracking.html"]');
   assert(page.url().endsWith('benchmarks/cell-tracking.html'));
   await page.goto(local('benchmarks/lab-bench.html'));
-  assert.match(await page.innerText('[href$="#labbench2"]'),/Different task set/);
+  assert.match(await page.innerText('[href$="#labbench2"]'),/Newer benchmark · LABBench2/);
+  await page.click('[href$="#labbench2"]');
+  assert.match(await page.innerText('#labbench2 .testbody'),/LitQA3.*LitQA2/);
+  assert.match(await page.innerText('#labbench2 .testlinks'),/Earlier benchmark · LAB-Bench/);
+  await page.goto(local('test.html')+'#vials');
+  assert.equal(await page.getAttribute('#vials','data-access'),'Subset');
+  assert.match(await page.innerText('#vials .scope'),/161 public.*211/);
+  assert.match(await page.innerText('#vials .testbody'),/50 private/);
   await page.goto(local('index.html'));
   assert.match(await page.innerText('#item-scbench-long'),/21 evaluations.*22/);
   assert.match(await page.innerText('#item-biomnibench-da'),/Paper v2.*2.0.0/);

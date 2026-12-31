@@ -5,7 +5,7 @@
 {% macro missing() %}<span class="missing" title="No link recorded"><span aria-hidden="true">—</span><span class="sr">No link recorded</span></span>{% endmacro %}
 {% macro views(keys) -%}
 {% for key in keys %}
-<button data-lens="{{key}}" aria-pressed="{{'false' if key else 'true'}}" type="button">{% if key=='recent' and latest_addition!=c.version %}Added in v{{latest_addition}}{% else %}{{lenses[key]}}{% endif %} <b>{{projects|selectattr('lenses','contains',key)|list|length}}</b></button>
+<button data-lens="{{key}}" aria-pressed="{{'false' if key else 'true'}}" type="button">{{lenses[key]}} <b>{{projects|selectattr('lenses','contains',key)|list|length}}</b></button>
 {% endfor %}
 {%- endmacro %}
 {% block body %}

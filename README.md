@@ -73,7 +73,7 @@ Of the [33 entries with testing information](https://michalie.github.io/life-sci
 **Community preview 0.9.1** includes 6 checked source tables and 35 testing routes. We checked all six tables on 31 December 2026. Five have source update dates. Open Problems identifies its release by version. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
 
 - [Documented reuse](https://michalie.github.io/life-science-benchmarks/index.html?view=use#catalogue) links to later applications. Unassessed projects may also be widely used.
-- [Latest additions](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) shows when entries first appeared in the catalogue. Choose **More filters → Report date** for the publication year.
+- [Added in v0.4.0](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) shows when entries first appeared in the catalogue. Choose **More filters → Report date** for the publication year.
 - [Bio Models and Science Agents links](https://michalie.github.io/life-science-benchmarks/about.html#index) connect related catalogue records. Labels identify different editions and broader platforms.
 
 This independent resource is for the biology community, including ELIXIR researchers. AI tools helped find, read and summarise sources, including preprints. We checked the documentation without running the benchmarks. Independent scientific review is pending.

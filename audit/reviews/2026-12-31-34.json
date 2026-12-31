@@ -1,0 +1,62 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Review board denominators, fallback wording, source links, data dictionary and version labels.",
+  "limitations": "Timeout labels and costs depend on the publisher’s import practices. Missing dates stay unconfirmed. The comparison does not isolate a software effect.",
+  "checks": {
+    "identity_and_version": "Matched the V1 scBench-Long board, December import and 18 December Artificial Analysis v5.1 snapshot. Preserved chart sources, settings and dates.",
+    "sources_and_corrections": "Checked the LatchBio import history, score and cost feeds, Anthropic §8.3, release pages and Vals AI positions. Inspected citation markup and addition dates.",
+    "claims_and_limits": "All four rows have 176 attempts with 0, 0, 10 and 13 slots counted as timeouts. Cost averages use 176, 176, 166 and 176 records respectively. Recomputed all displayed percentages and prices. The 0–12% fallback range refers to attempts involving fallback.",
+    "access_and_rights": "Added the public per-evaluation counts as a source. The 29 December timeout label includes unused slots, incomplete runs and errors. The summary distinguishes the checked date from a publication date.",
+    "metadata_and_links": "Reconciled the primary data with the reviewer reports. Checked the optional tie_note for the Vals AI selection and the 27 entries added to the index in 0.4.0.",
+    "dependent_pages": "Checked the changes to table captions, setup text, source separation and labels against the build templates and documentation. Compared the original source rows and model names."
+  },
+  "records": {
+    "board/long": {
+      "sha256": "a98d9d971fbe1d57408c1056ac4cefe1ce8c621243119c955f909fb5e0b6e1de",
+      "source": "https://benchmarks.bio/scbench-long",
+      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
+      "locator": "benchmarks.bio/data/v1/scbench-long.json, runsPerEval, evalCount, perEvalSchema, models. Also the 29 December 2026 import in the V1 history."
+    },
+    "project/scbench-long": {
+      "sha256": "f9c1f4f1715230ba7a3b78533efb8e9710d276818a72794d84834ef6dfd6f599",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "June paper versus V1. Latest JSON and per-evaluation aggregates for the four displayed rows."
+    },
+    "frontier/intelligence-index": {
+      "sha256": "79b683a5672036ba88f64fce5497669db80b88edff10de7fb71e083c705f287f",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:156ed637-5321-5f95-924c-072bd54218c6",
+      "locator": "Anthropic system card, §8.3, pp. 221–222. The fallback can apply to a request within an attempt."
+    },
+    "page/frontier": {
+      "sha256": "b91dedda5036a2f72f693d5aed5e71c674c5abeabb15a18a39b23a8f4ca43862",
+      "source": "templates/frontier.html",
+      "identifier": null,
+      "locator": "Evidence links below each source report. Anthropic Terminal-Bench-Science report, pp. 225–226 and p. 219."
+    },
+    "page/results": {
+      "sha256": "a60928ee25bfcda4b472e15b20a1a8f346cd6ac9388fd724fb5d6d228a6a1a89",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "Six checked comparisons. Open Problems label projection has no confirmed publisher date."
+    },
+    "page/about": {
+      "sha256": "800a9a8a06da9b1a7a82529d8eb89903a389c838bc1658af34a7fecf2604d3ee",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "Graph source fields including tie_note and source_rows. The additions label follows the project inclusion version."
+    },
+    "page/index": {
+      "sha256": "91e994aeeb29c65eaba45699f035ab0d1707f019c5418f5392a550bc30013aa6",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "Project since fields and recent filter. The shared label uses the most recent inclusion version, 0.4.0."
+    }
+  }
+}

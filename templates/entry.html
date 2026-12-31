@@ -11,7 +11,7 @@
 <div class="next entry-links">
 {% for id in project.tests %}<a href="../test.html#{{id}}">{{project.route_labels[loop.index0]}} · {{tests[id].gate}} →</a>{% endfor %}
 {% if project.board %}<a href="../results.html#{{project.board}}">View results · {{boards[project.board].checked|nice}} →</a>{% elif project.result_kind=='Board' %}<a href="{{project.result_url}}">Results board ↗</a>{% endif %}
-{% for id in related_tests[r.slug] %}<a href="../test.html#{{id}}">Different task set · {{tests[id].name}} →</a>{% endfor %}
+{% for id in related_tests[r.slug] %}<a href="../test.html#{{id}}">Newer benchmark · {{tests[id].name}} →</a>{% endfor %}
 </div>{% endif %}
 {% if r.guide is defined %}
 {% set g=r.guide %}{% set a=g.aside %}

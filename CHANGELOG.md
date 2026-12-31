@@ -2,7 +2,7 @@
 
 ## 0.9.1 · 31 December 2026 · Community preview
 
-The results filter now covers 37 projects. It includes BioXArena-Pro and the fixed CAMEO sets. VIALS opens the organisers’ v2.0.0 board. ScreenBench links to the study after its former results page started redirecting to RareBench. BioXArena’s earlier abstract now opens the May version. The access directory reflects the larger AI4Sci-Bench release and clarifies what the public example files contain.
+The results filter now covers 37 projects. It includes BioXArena-Pro and the fixed CAMEO sets. VIALS distinguishes the 161 public questions from the 211 on the organisers’ v2.0.0 board. ScreenBench links to the study after its former results page started redirecting to RareBench. BioXArena’s earlier abstract now opens the May version. The access directory reflects the larger AI4Sci-Bench release and clarifies what the public example files contain.
 
 Corrections cover the PYE platforms, LAB-Bench tool access, LifeSciBench response pass rate, OmicsBench task lengths, scBench-Long timeouts and iWildCam sources and author overlap. CellBench now uses a reproducible example from the supplementary workbook. The OpenADMET example uses the organisers’ public final standings and paired reanalysis. The endpoint figures and exclusion counts from the v2 preprints could not be rechecked and have been removed from the worked example and paired reading. The paired readings and PDF link directly to the CellBench workbook and the OpenADMET reanalysis.
 

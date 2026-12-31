@@ -786,7 +786,7 @@
               "0.6169"
             ]
           ],
-          "caption": "Lower macro-averaged relative absolute error (MA-RAE) is better. Higher Kendall’s τ means closer agreement with the measured order. The table shows point estimates."
+          "caption": "Both columns give each of the nine properties equal weight and show means over 1,000 bootstrap samples. Lower macro-averaged relative absolute error (MA-RAE) is better. Higher Kendall’s τ means closer agreement with the measured order."
         },
         "interpretation": [
           "The team called overfit had the smaller error by 0.0037. Its competitor moka had the higher τ by 0.0087. For a shortlist, check how the teams compare on the property and range that matter for your compounds."
@@ -806,8 +806,9 @@
           "closing": "The revised analysis could not resolve the gap between those teams. It leaves the point ranking intact."
         },
         "notes": [
-          "The organisers’ final table labels its error column MAE-RAE. The evaluation section and revised analysis use MA-RAE. Each property contributes equally to that average.",
-          "The May reanalysis compared entries using the same resampled test compounds. In its first top-12 table, overfit and moka share a grouping letter. This reuses the fitted predictions. It does not show how a fresh training run or a different test set would behave."
+          "The organisers label the error column MAE-RAE in the final table and call it MA-RAE in the text. Across the resamples, the standard deviation was 0.0070 for MA-RAE for all three teams. For τ it was 0.0056 for pebble and 0.0058 for both overfit and moka.",
+          "The May reanalysis compared entries using the same resampled test compounds. In its first top-12 table, overfit and moka share a grouping letter. This reuses the fitted predictions. It does not show how a fresh training run or a different test set would behave.",
+          "The later permutation analysis reports errors calculated once on the full test set. Those values differ slightly from the bootstrap means above."
         ]
       },
       "format": "Guide",
@@ -2287,7 +2288,7 @@
         {
           "record": "cellbench",
           "heading": "Recovering a sequence",
-          "note": "For one RNA mixture, SLICER scored 1.00 for branch assignment but only 0.02 for order correlation. Slingshot scored 0.53 and 0.60 respectively. The better choice depends on what you need to recover.",
+          "note": "For one RNA mixture series, SLICER scored 1.00 for branch assignment and 0.02 for order correlation. Slingshot scored 0.53 and 0.60 respectively. Even perfect ordering of mixtures cannot tell us how much time passes between cell states.",
           "where": "Trajectory sheet, rows 2–11",
           "methods_link": "Supplementary Table 4 (XLSX)"
         },

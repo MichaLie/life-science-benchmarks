@@ -20,7 +20,7 @@
 <p>Both bars use percentage points. The longer bar shows uncertainty in the Opus estimate alone. We would need results paired by task to judge whether the lead is reliable.</p>
 </div>
 {% endif %}
-{% for label,url in report.evidence %}<a class="report-note" href="{{url}}">{{label}} ↗</a>{% endfor %}
+{% for label,url in report.evidence %}<a class="report-note" href="{{url}}">{{label}} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}
 </div>
 {%- endmacro %}
 {% block body %}

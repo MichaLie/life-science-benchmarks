@@ -2172,7 +2172,7 @@
       "tools": [
         "Analysis agent"
       ],
-      "edition_note": "These tasks differ from the original LAB-Bench.",
+      "edition_note": "LABBench2 uses mostly new, open-response tasks. Some LitQA3 questions were adapted from LitQA2.",
       "route_labels": [
         "Self-score"
       ],
@@ -2452,7 +2452,7 @@
       "report_years": [],
       "formats": [],
       "access": [
-        "Self-score"
+        "Subset"
       ],
       "gates": [
         "Public"
@@ -2462,7 +2462,7 @@
       ],
       "edition_note": "",
       "route_labels": [
-        "Self-score"
+        "Try a subset"
       ],
       "result_kind": "Board",
       "result_url": "https://joinhandshake.com/research/benchmarks/vials/",
