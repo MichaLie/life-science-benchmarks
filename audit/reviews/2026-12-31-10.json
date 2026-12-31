@@ -1,0 +1,68 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Make tasks, interpretation, access and results the main routes for biologists. Move lessons to secondary navigation.",
+  "limitations": "Editorial review only. The catalogue covers selected projects and named results. Third-party sites can change. Direct links do not confer permission to run an evaluation.",
+  "checks": {
+    "identity_and_version": "Matched the eight templates to the catalogue, all 53 groupings, 27 readings, six dated comparisons and 33 routes. Gemini contributed a read-only navigation critique. This is AI editorial work.",
+    "sources_and_corrections": "Verified both wiki records for the preprint and parent platform against the GENEB authors and title and TDC paper. The AI4Sci links share a paper, task repository and data card. Checked the primary board URLs and ProteinGym columns.",
+    "claims_and_limits": "The inline explanations preserve the scoped source statements. A missing name in a selection does not indicate a failed test. The aggregate and component comparisons are separate.",
+    "access_and_rights": "Each access condition is paired with its own tool and route. An unlisted route implies no negative eligibility decision. Examples and submissions are separate. The illustration remains labelled as invented.",
+    "metadata_and_links": "Matched the new description field to the index and linked metadata. Catalogue and testing counts come from distinct records. Historical URLs and per-edition status are retained.",
+    "dependent_pages": "Reviewed the default catalogue, single-cell filter, named model lookup, testing and return links, example page, footer, README and interpretation text against their source records."
+  },
+  "records": {
+    "page/about": {
+      "sha256": "f47d79b6ad8e1fdf6e1a0db1958121b0b39ee17240ffc028af88708acacfb337",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "Catalogue key, result search scope, companion links and testing definitions."
+    },
+    "page/base": {
+      "sha256": "d98322c0658bbd5834bd604d01f0866321cb264841ef02ceecef84f3e1418366",
+      "source": "templates/base.html",
+      "identifier": null,
+      "locator": "Main navigation and footer links to catalogue and learning resources."
+    },
+    "page/entry": {
+      "sha256": "c5758a8e2cbbe740eacd0cfa522ef6204140c3927cc10fffc7bd46ccd4f972d1",
+      "source": "templates/entry.html",
+      "identifier": null,
+      "locator": "Project title, task, edition note, test links, board date and position of paired readings relative to evidence."
+    },
+    "page/front": {
+      "sha256": "d554010f6f6c9320f4897e07a0bf68825017d4df277d3edda00abe6560341488",
+      "source": "templates/front.html",
+      "identifier": null,
+      "locator": "Project and field totals, comparison and testing counts and destinations."
+    },
+    "page/index": {
+      "sha256": "0e5c9dbb28af8df00de562a108762c4271cc50f46f666a8df1ff55359cf493b1",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "Field and access filters, row task, score interpretation by evidence type, tool and gate pairs, companion IDs, empty search and learning section. Cross-check https://michalie.github.io/autonomous-stem-agents-wiki/#asa-ai4sci-bench and https://michalie.github.io/bio-foundation-models-wiki/#bfm-geneb and #bfm-therapeutics-data-commons-tdc ."
+    },
+    "page/rare": {
+      "sha256": "e7855a7339dec711902c751dee17bc75eac084418d48dbd0c4f932d94728b78e",
+      "source": "templates/rare.html",
+      "identifier": null,
+      "locator": "Illustrative cluster diagram with the 990 common and 10 rare cells from the original opening example."
+    },
+    "page/results": {
+      "sha256": "3edf4a207ece66637dc18549e62f64918e0005bf4116ba788d4a006486dcb4e2",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "Selected names, comparison headings and source destinations. ProteinGym v1.0 Table A7, stability and activity."
+    },
+    "page/test": {
+      "sha256": "50a1c6f764b1316e3039aeaff4e5ad2de02dfa8691c45ca40182f4ce2d8f26d8",
+      "source": "templates/test.html",
+      "identifier": null,
+      "locator": "Testing route header, access definitions, filters and counts from fieldwork access records."
+    }
+  }
+}

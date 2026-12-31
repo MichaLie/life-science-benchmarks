@@ -1,0 +1,68 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Simplify discovery and improve interpretation on desktop and phone layouts.",
+  "limitations": "Editorial and interface review by AI. This does not constitute independent scientific review or a usability study with human participants.",
+  "checks": {
+    "identity_and_version": "The same projects, task IDs and links are used in each directory. A testing route is one option within a project. The entry and test counts therefore differ.",
+    "sources_and_corrections": "Rechecked the fieldwork and project joins. Explanations link to the relevant citation list or primary source. The EDAM page resolves directly.",
+    "claims_and_limits": "Template loops use the reviewed claims and limits. Match highlighting applies to printed names. The site distinguishes selected snapshots, complete external boards and provider claims.",
+    "access_and_rights": "Each route retains its original gate and scoring label. Preview, practice and example scopes stay with their own route. Missing testing information does not establish ineligibility.",
+    "metadata_and_links": "Reviewed navigation, filter state, empty cells, companion catalogue placement, search destinations, heading order, dates and links to supporting evidence.",
+    "dependent_pages": "Reviewed the templates against the catalogue exports, all six comparisons, the testing directory, the brief and guide layouts, and the unchanged teaching examples."
+  },
+  "records": {
+    "page/about": {
+      "sha256": "e5665cd16f0d0681cb1045e373b03d225a101fb2614d950b2e24c8e7e4523d87",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "templates/about.html. Catalogue interpretation, roles in testing and EDAM landing page."
+    },
+    "page/entry": {
+      "sha256": "6e0a227ab09fde920b3d1595b39b8761ce8393d47f7cac9c5b11aec1daf66786",
+      "source": "templates/entry.html",
+      "identifier": null,
+      "locator": "templates/entry.html. Study headers, test options, result links and evidence section."
+    },
+    "page/front": {
+      "sha256": "7865f955b64e6468d0823d257b8a8644adbd85864ca1aaeae794e8cfe2c9c52d",
+      "source": "templates/front.html",
+      "identifier": null,
+      "locator": "templates/front.html. Catalogue count, community preview and lookup links."
+    },
+    "page/index": {
+      "sha256": "8598de1a68dc2d86b316ec220fbe7999bfa54a8756e3ec1c9ea443c13f78111b",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "templates/index.html. Catalogue filters, task and interpretation cells, supporting links and optional learning section."
+    },
+    "page/rare": {
+      "sha256": "98a8cce4ae1806188669c90fab6258b03743a2ecfcde50cc297a999de8fa85f3",
+      "source": "templates/rare.html",
+      "identifier": null,
+      "locator": "templates/rare.html. Announcement of the alternative outcomes in the invented example."
+    },
+    "page/reading": {
+      "sha256": "0fc922d6fe0d3cb255f06ca10bf10d9d51078514edaeb6fc5bcc6280e022e63d",
+      "source": "templates/reading.html",
+      "identifier": null,
+      "locator": "templates/reading.html. Precision feedback in the existing marker exercise."
+    },
+    "page/results": {
+      "sha256": "acfba255e423b51512075fd4daeb0badaf58ef74388549009713b3ff0043168f",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "templates/results.html. Name lookup, source links, table identity and labels, selection notes and linked briefs."
+    },
+    "page/test": {
+      "sha256": "448c74e8b2365491c408677bfc738f05b44813421219ed71a9b8d0d60c9ada24",
+      "source": "templates/test.html",
+      "identifier": null,
+      "locator": "templates/test.html. Catalogue fields, testing scope, wording for previews and practice, method and model checks."
+    }
+  }
+}

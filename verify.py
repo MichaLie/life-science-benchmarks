@@ -1,7 +1,7 @@
 """Verify the generated site and linked catalogue without network access."""
 import csv, hashlib, json, re, tempfile
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, urlencode
 from bs4 import BeautifulSoup
 import yaml
 import uuid
@@ -135,6 +135,14 @@ def run():
     ensure(len(projects)==len(items)==len(exported)==len(meta['hasPart']),'Index count drift')
     overview=(build.ROOT/'README.md').read_text()
     check_readme(overview,pages,meta['url'].removesuffix('index.html'))
+    prefix=meta['url'].removesuffix('index.html') or 'docs/'
+    for domain in {p['domain'] for p in projects}:
+        group=[p for p in projects if p['domain']==domain]
+        url=prefix+'index.html?'+urlencode({'domain':domain})+'#catalogue'
+        names=', '.join(p['name'] for p in group)
+        total=sum(p['scorable'] for p in group)
+        ensure(f'| [{domain}]({url}) | {names} | {total} of {len(group)} |' in overview,
+               'Refresh the field overview in README for '+domain)
     guides=sum(r['format']=='Guide' for r in rows)
     for expected in [f"{c['status']} {c['version']}",f"Search all {len(projects)} entries",
                      f"{len(projects)} entries across {len({p['domain'] for p in projects})} fields",
@@ -166,6 +174,24 @@ def run():
         expected_id=uuid.uuid5(uuid.UUID(c['identifier']), 'index/'+p['slug']).urn
         ensure(p['identifier']==expected_id,'Inconsistent project UUID for '+p['slug'])
         entity=meta['hasPart'][i]
+        ensure(entity['description']==p['task']==item.select_one('.task').get_text(),'Task description differs for '+p['slug'])
+        explanation=item.select_one('.meaning').get_text(' ',strip=True)
+        ensure(p['question'] in explanation,'Missing project question for '+p['slug'])
+        evidence={a['href'] for a in item.select('.meaning .evidence-link')}
+        ensure(evidence,'Missing link to evidence for '+p['slug'])
+        if p['editions']:
+            for ed in p['editions']:
+                ensure(by[ed]['finding'] in explanation and by[ed]['limit'] in explanation,'Missing study context for '+ed)
+                ensure('benchmarks/'+ed+'.html#evidence' in evidence,'Incorrect evidence link for '+ed)
+        elif p['board']:
+            ensure(boards[p['board']]['limit'] in explanation,'Missing comparison limits for '+p['slug'])
+            ensure(boards[p['board']]['source'] in evidence,'Missing board source for '+p['slug'])
+        else:
+            ensure(all(routes[t]['check'] in explanation for t in p['tests']),'Missing route limits for '+p['slug'])
+            ensure(all(routes[t]['links'][0][1] in evidence for t in p['tests']),'Missing route source for '+p['slug'])
+        ensure([span.get_text() for span in item.select('.test-option span:not([aria-hidden])')]==
+               [routes[t]['tool']+' · '+routes[t]['gate'] for t in p['tests']],'Incorrect tool or access for '+p['slug'])
+        ensure(bool(item.select_one('.no-route'))==(not p['tests']),'Testing availability drift for '+p['slug'])
         ensure(entity['@id']==p['identifier']==entity['identifier'] and entity['url']==p['record'],'Project identifier or URL drift')
         ensure([a['@id'] for a in entity['hasPart']]==p['member_ids'],'JSON-LD membership drift')
         ensure(entity['license']==licence and all(a['license']==licence for a in entity['hasPart']),
@@ -250,6 +276,8 @@ def run():
         ensure(all(expected[k]==v for k,v in line.items()),'Access CSV drift')
         ensure(not any(re.match(r'^\s*[=+@-]',v) for v in line.values()),'Possible formula in access CSV')
     for path,doc in pages.items():
+        ensure(all(a['href'].startswith('https:') for a in doc.select('a[href]') if '↗' in a.get_text()),
+               'External-link arrow on an internal link in '+str(path))
         md=json.loads(doc.select_one('script[type="application/ld+json"]').string)
         ensure(md['@id'] not in identities,'Duplicate identifier')
         identities.add(md['@id'])

@@ -1,4 +1,4 @@
-"""Derive the two teaching comparisons from the reviewed snapshots, offline."""
+"""Derive two comparisons from the reviewed snapshots, offline."""
 import re
 from decimal import Decimal
 
@@ -26,7 +26,8 @@ def shared_scores(board):
         used, possible = map(int, coverage.split('/'))
         if count is None:
             count = possible - 1
-        if count < 1 or possible != count + 1 or used != possible - (component is None):
+        expected = count if component is None else possible
+        if count < 1 or possible != count + 1 or used != expected:
             raise ValueError('Inconsistent coverage for '+name)
         adjusted = overall if component is None else (
             overall * total - Decimal(str(component)) * removed

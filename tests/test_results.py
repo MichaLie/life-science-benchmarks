@@ -4,7 +4,40 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 import results
-from tools import check_latch, review
+from tools import check_latch, check_projection, review
+
+
+class LabelProjectionTests(unittest.TestCase):
+    def setUp(self):
+        self.board = dict(columns=['Method','Accuracy','Macro F1'], metric='Immune Cell Atlas', rows=[])
+        self.source = []
+        for i, (name, (method, param)) in enumerate(check_projection.CONFIGS.items()):
+            values = {} if i == 0 else dict(f1_macro=0, accuracy=0.25)
+            self.source.append(dict(method_name=method, paramset_name=param, dataset_name=check_projection.ATLAS,
+                                    succeeded=bool(values), scores=values))
+            self.board['rows'].append([name, *(['Missing','Missing'] if i == 0 else ['0.2500','0.0000'])])
+
+    def test_missing_is_neither_a_zero_nor_an_absent_row(self):
+        check_projection.verify(self.board, self.source)
+        self.board['rows'][0][1:] = ['0.0000','0.0000']
+        with self.assertRaisesRegex(ValueError, 'Displayed scores'):
+            check_projection.verify(self.board, self.source)
+        with self.assertRaisesRegex(ValueError, 'Absent source row'):
+            check_projection.verify(self.board, self.source[1:])
+
+    def test_reject_another_dataset_or_ambiguous_settings(self):
+        with self.assertRaisesRegex(ValueError, 'Duplicate configuration'):
+            check_projection.verify(self.board, self.source + [self.source[0]])
+        self.source[1]['dataset_name'] = 'another-dataset'
+        with self.assertRaisesRegex(ValueError, 'Absent source row'):
+            check_projection.verify(self.board, self.source)
+
+    def test_metrics_are_selected_by_name(self):
+        self.source[1]['scores'] = dict(f1_weighted=0, accuracy=0.25)
+        with self.assertRaisesRegex(ValueError, 'Invalid f1_macro'):
+            check_projection.verify(self.board, self.source)
+        with self.assertRaisesRegex(ValueError, 'Missing or inconsistent'):
+            check_projection.parse('<html></html>')
 
 
 class CoverageTests(unittest.TestCase):

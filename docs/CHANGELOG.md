@@ -2,9 +2,13 @@
 
 ## 0.7.0 · 31 December 2026 · Community preview
 
-We checked all six results tables. The two LatchBio boards have new leaders. The Capabilities example shows how the four leading configurations compare on the same 12 benchmarks. The original scores and the recalculation appear side by side. The two Vals tables still have different leaders. Captions identify the selected rows, including gaps and ties. The cell tracking and label projection values are unchanged.
+The catalogue now leads with the biological task, score interpretation and testing conditions for each entry. All 53 entries have a plain-language task description. The index JSON, CSV and linked metadata carry it too. The results page finds named models and methods in selected tables and links to the full sources. Learning resources remain available below the catalogue.
 
-BioMysteryBench has a public preview and a separate route to request the full v11 set. The five preview problems count towards the 90 in that set. The guide now lists 33 testing routes for 53 projects. We also clarified the scBench-Long weights and replaced an unreachable CAMEO archive link with current submission instructions and service notices.
+The Open Problems testing link now points to the code for the published v2.0.0 comparison and explains the v3.0.0 file format change. Three more projects link to the companion catalogues. GENEB identifies the preprint and the TDC link covers the broader platform.
+
+We checked all six results tables. The two LatchBio boards have new leaders. The Capabilities example shows how the four leading configurations compare on the same 12 benchmarks. The original scores and the recalculation appear side by side. The two Vals tables still have different leaders. Captions identify the selected rows, including gaps and ties. Cell tracking scores are unchanged. The label projection table now compares seven configurations on the Immune Cell Atlas. It distinguishes missing results from accuracy and macro F1. Source positions identify gaps in the Vals and cell tracking tables.
+
+BioMysteryBench has a public preview and a separate route to request the full v11 set. The five preview problems count towards the 90 in that set. Researchers can look up GENEB results and find local scoring instructions for GENEB and TDC ADMET. The catalogue now lists 35 testing routes across 33 of its 53 projects. We also clarified the scBench-Long weights and replaced an unreachable CAMEO archive link with current submission instructions and service notices.
 
 The review tool now checks DataCite when Crossref has no record for a DOI. A separate offline check reproduces the LatchBio example from the publisher’s V1 export. All 27 readings retain their earlier review dates and status.
 

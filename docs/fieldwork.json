@@ -89,17 +89,25 @@
       "tool": "Method or server",
       "scope": "Label projection v2.0.0 · method and metric interfaces",
       "question": "Can a new annotation method transfer labels to a different batch?",
-      "check": "This task measures how well labels transfer between batches. A genuinely new cell type may have no matching reference label. Inspect errors for the cell types that matter to you.",
-      "run": "Follow the component guide to package a method and test it against the task’s input and output definitions. Use the matching metrics and data for a benchmark score. Passing the component test only checks the interface.",
-      "checked": "2026-12-12",
+      "check": "Compare with other methods on the same held-out batch. The reference and test data use matching annotations. This setup cannot tell you whether a method will recognise a new cell type absent from the reference.",
+      "run": "For a comparison with the v2.0.0 results, use the v2.0.0 task, data and metrics. The v3.0.0 code uses Zarr stores in place of h5ad files. The method guide explains how to package a method. Passing a component test only checks the interface.",
+      "checked": "2026-12-31",
       "links": [
+        [
+          "Task & metrics · v2.0.0",
+          "https://github.com/openproblems-bio/task_label_projection/tree/v2.0.0"
+        ],
+        [
+          "Results · v2.0.0",
+          "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
+        ],
         [
           "Method guide",
           "https://openproblems.bio/documentation/create_component/add-a-method/"
         ],
         [
-          "Task & metrics",
-          "https://github.com/openproblems-bio/task_label_projection"
+          "What changed in v3.0.0",
+          "https://github.com/openproblems-bio/task_label_projection/releases/tag/v3.0.0"
         ],
         [
           "Results & releases",
@@ -143,6 +151,78 @@
       ],
       "guide": "proteingym",
       "identifier": "urn:uuid:c2f3e8aa-9328-5232-aa54-df9e6c222594"
+    },
+    {
+      "id": "geneb",
+      "identifier": "urn:uuid:2bfa0db0-c4d4-4137-8e9e-b127ea801c39",
+      "name": "GENEB",
+      "org": "GENEB",
+      "area": "Omics",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Model",
+      "scope": "DNA classification · full training set, ten-shot or one-shot",
+      "question": "How well does a DNA model work when labelled examples are scarce?",
+      "run": "You need access to the model and enough computing time to extract a representation for each sequence. GENEB keeps the model fixed and fits a logistic regression classifier to those representations. The local evaluation uses five random seeds.",
+      "check": "Choose a task and the same number of labelled examples on the results board. A higher Matthews correlation coefficient (MCC) means closer agreement with the labels. The macro average weights each category equally. The micro average weights each task equally. Fine-tuning the model would change the comparison.",
+      "checked": "2026-12-31",
+      "links": [
+        [
+          "Evaluation code and instructions",
+          "https://github.com/darlednik/GENEB"
+        ],
+        [
+          "Tasks and splits",
+          "https://huggingface.co/datasets/darlednik/geneb-tasks"
+        ],
+        [
+          "GENEB leaderboard",
+          "https://huggingface.co/spaces/darlednik/geneb-leaderboard"
+        ]
+      ],
+      "guide": "geneb",
+      "keywords": [
+        "genomics",
+        "DNA",
+        "frozen embeddings",
+        "few-shot"
+      ]
+    },
+    {
+      "id": "tdc-admet",
+      "identifier": "urn:uuid:fcca2160-d1e0-4a9b-8b14-27811dc8566d",
+      "name": "TDC ADMET",
+      "org": "Therapeutics Data Commons",
+      "area": "Proteins & molecules",
+      "access": "Self-score",
+      "gate": "Public",
+      "tool": "Model",
+      "scope": "One or more molecular properties · fixed test set for each property",
+      "question": "How well does my model predict one property on a different set of chemical structures?",
+      "run": "Choose the property you need. The TDC software provides the data split by chemical scaffold and scores your predictions locally. For a comparison with the leaderboard, keep the specified test set and report the mean and standard deviation from at least five independent runs.",
+      "check": "Compare the same dataset and metric. For example, lower mean absolute error is better for Caco2_Wang. Other properties use different measures. A team can report just one property, so check which ones it covered.",
+      "checked": "2026-12-31",
+      "links": [
+        [
+          "Scoring instructions",
+          "https://tdcommons.ai/benchmark/overview/"
+        ],
+        [
+          "Datasets and metrics",
+          "https://tdcommons.ai/benchmark/admet_group/overview/"
+        ],
+        [
+          "Caco2_Wang results",
+          "https://tdcommons.ai/benchmark/admet_group/01caco2/"
+        ]
+      ],
+      "guide": "tdc-admet",
+      "keywords": [
+        "drug discovery",
+        "molecular property prediction",
+        "scaffold split",
+        "ADMET"
+      ]
     },
     {
       "id": "cell-tracking",
@@ -1192,27 +1272,32 @@
       "metric": "Mean accuracy over three runs",
       "columns": [
         "Model",
+        "Source row",
         "Time per test",
         "Score"
       ],
       "rows": [
         [
           "Claude Fable 5.2",
+          "1",
           "4m 08s",
           "83.70%"
         ],
         [
           "Claude Sonnet 5.5",
+          "2",
           "18m 06s",
           "81.11%"
         ],
         [
           "GPT-6.2 Astra",
+          "3",
           "8m 30s",
           "80.74%"
         ],
         [
           "GPT-6.3 Astra",
+          "9",
           "13m 30s",
           "79.26%"
         ]
@@ -1236,22 +1321,26 @@
       "metric": "Overall score and complete tracks",
       "columns": [
         "Method",
+        "Overall rank",
         "Overall",
         "Complete tracks"
       ],
       "rows": [
         [
           "LUH-GE",
+          "1",
           "0.908",
           "0.206"
         ],
         [
           "KIT-GE (4)",
+          "2",
           "0.906",
           "0.059"
         ],
         [
           "AC (7)",
+          "5",
           "0.892",
           "0.086"
         ]
@@ -1280,39 +1369,63 @@
       "id": "single-cell",
       "area": "Single-cell biology",
       "name": "Open Problems · Label projection v2.0.0",
-      "question": "Which method can transfer my cell labels?",
-      "operator": "Open Problems compares annotation methods on held-out batches across six datasets. Its release lists 14 methods and three controls.",
-      "source": "https://www.openproblems.bio/benchmarks/label_projection/",
+      "question": "What changes when each cell type counts equally?",
+      "operator": "On the Immune Cell Atlas, methods transfer manual cell labels to a new batch. Accuracy counts cells equally. Macro F1 counts cell types equally.",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/",
       "updated": null,
-      "metric": "Selected checks on raw results",
+      "metric": "Immune Cell Atlas · raw scores",
       "columns": [
-        "Method ID",
-        "Missing results"
+        "Method",
+        "Accuracy",
+        "Macro F1"
       ],
       "rows": [
         [
-          "geneformer",
-          "100%"
+          "Logistic regression",
+          "0.8850",
+          "0.7793"
         ],
         [
-          "scgpt_finetuned",
-          "100%"
+          "Seurat TransferData",
+          "0.8269",
+          "0.6783"
         ],
         [
-          "scgpt_zeroshot",
-          "33%"
+          "scANVI",
+          "0.8926",
+          "0.7967"
+        ],
+        [
+          "scANVI + scArches",
+          "0.9035",
+          "0.7255"
+        ],
+        [
+          "scGPT (zero shot)",
+          "0.6787",
+          "0.4735"
+        ],
+        [
+          "Geneformer",
+          "Missing",
+          "Missing"
+        ],
+        [
+          "scGPT (fine-tuned)",
+          "Missing",
+          "Missing"
         ]
       ],
-      "takeaway": "First compare methods on datasets they both completed. Then ask how often they recovered the cell type you care about. A missing result and a wrong label mean different things.",
-      "limit": "These three rows come from the quality-control table, which flags nine errors overall. We have left out a headline winner. Overall accuracy gives every cell one vote. Macro F1 gives each class equal weight when averaging its F1 score, but even that average can hide a particular rare type.",
+      "takeaway": "Here scANVI with scArches has higher accuracy, while scANVI alone has higher macro F1. For a rare cell type, check its own recall. Geneformer and fine-tuned scGPT have no score on any of the six datasets.",
+      "limit": "The source reports 23% missing results for each metric across the six datasets. Geneformer, fine-tuned scGPT and scPRINT have no results. Zero-shot scGPT has four. The other datasets are Diabetic Kidney Disease, GTEX v9, HypoMap, Mouse Pancreatic Islet Atlas and Tabula Sapiens. The board’s scaled ranking answers a different question from the raw scores on one dataset.",
       "route": "open-problems",
       "checked": "2026-12-31",
       "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28",
-      "selection": "Three of the seven methods flagged for missing results.",
+      "selection": "Seven configurations on one dataset. Higher is better for both measures. Missing results tell us nothing about accuracy.",
       "evidence": [
         [
-          "Label projection v2.0.0",
-          "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
+          "All releases and quality checks",
+          "https://www.openproblems.bio/benchmarks/label_projection/"
         ]
       ]
     },
@@ -1380,23 +1493,28 @@
       "metric": "Three-test average",
       "columns": [
         "Model",
+        "Source row",
         "Score"
       ],
       "rows": [
         [
           "GPT-6.3 Astra",
+          "1",
           "73.83%"
         ],
         [
           "GPT-6.2 Astra",
+          "2",
           "71.77%"
         ],
         [
           "Claude Opus 5.6",
+          "3",
           "68.44%"
         ],
         [
           "Claude Fable 5.2",
+          "6",
           "65.17%"
         ]
       ],

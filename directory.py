@@ -3,14 +3,14 @@ from collections import Counter
 import re
 import uuid
 
-LENSES = {'':'All entries', 'compare':'Compare results', 'test':'Test my tool',
-          'guides':'Full guides', 'use':'Documented reuse', 'recent':'Recently added'}
+LENSES = {'':'All', 'compare':'With results', 'test':'Testing info',
+          'guides':'Worked guides', 'use':'Documented reuse', 'recent':'Recently added'}
 SCORABLE = {'Self-score', 'Subset', 'Submit'}
 EDAM = 'http://edamontology.org/'
 FIELDS = ['identifier','slug','name','domain','stage','question','design','uptake','report_years','edition_note',
           'result_kind','result_url','access','gates','tools','route_labels','test_urls','formats','reading_urls',
           'edam_uris','edam_labels','edam_note','edam_version',
-          'sources','record','editions','tests','board','member_ids','since','version','rights','license']
+          'sources','record','editions','tests','board','member_ids','since','version','rights','license','task']
 
 
 def comparison(spec, editions, tests):
@@ -71,7 +71,7 @@ def projects(specs, catalog, records, routes, boards, base, use, vocabulary):
     for s in specs:
         slug = s['slug']
         assert re.fullmatch('[a-z0-9-]+', slug) and version(s['since']) <= version(catalog['version'])
-        assert set(s) <= {'slug','since','editions','tests','board','domain','stage','design',
+        assert set(s) <= {'slug','name','task','since','editions','tests','board','domain','stage','design',
                           'comparison','board_link','study_link','edition_note','route_labels',
                           'related_tests','topic','unmapped'}, slug
         assert sum(k in s for k in ('board','board_link','study_link','comparison')) <= 1, slug
@@ -104,7 +104,7 @@ def projects(specs, catalog, records, routes, boards, base, use, vocabulary):
         flags = {'compare':bool(url), 'test':bool(tests), 'guides':'Guide' in formats,
                  'use':uptake != use[-1], 'recent':s['since']==latest_addition}
         yield dict(identifier=uuid.uuid5(namespace, 'index/'+slug).urn, slug=slug,
-                   name=first['name'], question=first['question'], domain=domain, stage=stage, design=design,
+                   name=s.get('name',first['name']), task=s['task'], question=first['question'], domain=domain, stage=stage, design=design,
                    uptake=uptake, since=s['since'], report_years=years, formats=formats, access=access, gates=[t["gate"] for t in tests],
                    tools=[t['tool'] for t in tests], edition_note=s.get('edition_note',''),
                    route_labels=[route_labels.get(t['id'],{'Index':'Collection','Subset':'Try a subset',

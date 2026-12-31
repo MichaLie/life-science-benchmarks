@@ -10,6 +10,7 @@
       "identifier": "urn:uuid:c5c3e0fa-2d82-5415-b055-a03846fe22ff",
       "slug": "virtual-cell",
       "name": "Virtual Cell Challenge",
+      "task": "Models predict how gene expression changes after a perturbation. The 2025 and 2026 challenges use different tasks and scores.",
       "question": "How many of your ten genes will hold up?",
       "domain": "Single-cell biology",
       "stage": "Prediction",
@@ -70,6 +71,7 @@
       "identifier": "urn:uuid:8481e2d7-785d-5b15-ae0c-5294e725e307",
       "slug": "proteingym",
       "name": "ProteinGym",
+      "task": "Predictors rank protein variants against experimental measurements such as stability or enzyme activity.",
       "question": "Which column matters for your enzyme?",
       "domain": "Proteins",
       "stage": "Prediction",
@@ -140,6 +142,7 @@
       "identifier": "urn:uuid:db8dfa38-f859-56e3-89d6-39edde659df8",
       "slug": "cellbench",
       "name": "CellBench",
+      "task": "Single-cell analysis pipelines reconstruct the paths and order of samples from mixtures of known proportions.",
       "question": "Can a method find the right path and still put cells in the wrong order?",
       "domain": "Single-cell biology",
       "stage": "Measurement",
@@ -195,6 +198,7 @@
       "identifier": "urn:uuid:0794a583-8556-5165-84af-a876e9b2d374",
       "slug": "scib",
       "name": "scIB",
+      "task": "Integration methods combine single-cell datasets. Separate scores track removal of batch effects and preservation of biological differences.",
       "question": "Which differences should survive atlas integration?",
       "domain": "Single-cell biology",
       "stage": "Pipeline",
@@ -250,6 +254,7 @@
       "identifier": "urn:uuid:63696732-9398-5d19-b201-bf0ba86f11ff",
       "slug": "scbench-long",
       "name": "scBench-Long",
+      "task": "Agents work through a single-cell investigation. Repeated attempts show how often they reach the same correct conclusion.",
       "question": "Could the same agent recover your result three times?",
       "domain": "Single-cell biology",
       "stage": "Agent evaluation",
@@ -321,6 +326,7 @@
       "identifier": "urn:uuid:f36ad60a-2a26-5cf4-b9af-1d227148f954",
       "slug": "openadmet-expansionrx",
       "name": "OpenADMET–ExpansionRx",
+      "task": "Teams predict measured drug properties for unseen compounds. The comparison covers both numerical error and ranking.",
       "question": "Can a model get the values right and the ranking wrong?",
       "domain": "Drug discovery",
       "stage": "Prediction",
@@ -374,7 +380,8 @@
     {
       "identifier": "urn:uuid:f9b35aa1-a946-52db-bfb1-62b7f5e5681a",
       "slug": "open-problems",
-      "name": "Open Problems",
+      "name": "Open Problems · Label projection",
+      "task": "Annotation methods transfer cell-type labels from a reference dataset to cells in a different batch.",
       "question": "Will cell labels transfer to another batch?",
       "domain": "Single-cell biology",
       "stage": "Pipeline",
@@ -429,7 +436,8 @@
       ],
       "sources": [
         "https://www.openproblems.bio/benchmarks/label_projection/",
-        "https://openproblems.bio/documentation/create_component/add-a-method/"
+        "https://github.com/openproblems-bio/task_label_projection/tree/v2.0.0",
+        "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
       ],
       "lenses": [
         "",
@@ -442,6 +450,7 @@
       "identifier": "urn:uuid:80c283fb-d75a-5efe-b571-d10e516b4339",
       "slug": "liu-single-cell",
       "name": "Liu et al.",
+      "task": "The study compares how closely agents reproduce a single-cell analysis and how well they recover its biological results.",
       "question": "If an agent reproduces a script, has it recovered the biology?",
       "domain": "Single-cell biology",
       "stage": "Agent evaluation",
@@ -494,6 +503,7 @@
       "identifier": "urn:uuid:1b17b5d6-f575-5534-bb28-ed889ae16c5a",
       "slug": "seqc",
       "name": "SEQC",
+      "task": "Reference RNA samples and mixtures reveal how consistently sequencing workflows measure changes in gene expression.",
       "question": "Can several labs agree and still get RNA abundance wrong?",
       "domain": "RNA & multi-omics",
       "stage": "Measurement",
@@ -546,6 +556,7 @@
       "identifier": "urn:uuid:d33a2c24-a69d-501e-bb33-a56f796f393d",
       "slug": "pye",
       "name": "PYE",
+      "task": "Plasma samples with known additions test how well mass spectrometry workflows detect proteins and estimate abundance ratios.",
       "question": "Which protein differences can labs measure consistently?",
       "domain": "Proteomics",
       "stage": "Measurement",
@@ -598,6 +609,7 @@
       "identifier": "urn:uuid:2f9010f4-952c-55a3-aa04-f94c0e56c189",
       "slug": "quartet",
       "name": "Quartet",
+      "task": "Measurements of shared reference samples reveal how well multi-omics methods distinguish donors across experimental batches.",
       "question": "Did the samples cluster by biology or by laboratory batch?",
       "domain": "RNA & multi-omics",
       "stage": "Measurement",
@@ -650,6 +662,7 @@
       "identifier": "urn:uuid:021839e3-2c7c-5386-9e84-555193d00f02",
       "slug": "giab",
       "name": "Genome in a Bottle",
+      "task": "Reference calls in defined genome regions let analysts check which small genetic variants a pipeline misses or reports incorrectly.",
       "question": "What counts as a matching variant call?",
       "domain": "Genomics",
       "stage": "Pipeline",
@@ -703,6 +716,7 @@
       "identifier": "urn:uuid:aa2c9ace-9e3c-596c-9c58-f8e0d46eaf70",
       "slug": "cami-ii",
       "name": "CAMI II",
+      "task": "Metagenomics software reconstructs genomes and estimates which microbes are present in simulated communities.",
       "question": "Does a good genus profile recover individual species?",
       "domain": "Microbiome",
       "stage": "Pipeline",
@@ -755,6 +769,7 @@
       "identifier": "urn:uuid:d14738d0-9919-5580-a0f5-90f819fe1827",
       "slug": "cell-tracking",
       "name": "Cell Tracking Challenge",
+      "task": "Algorithms outline cells and follow individual cells through microscopy videos. The challenge scores both the outlines and the tracks.",
       "question": "Can a nearly perfect tracking score hide broken trajectories?",
       "domain": "Bioimaging",
       "stage": "Pipeline",
@@ -833,6 +848,7 @@
       "identifier": "urn:uuid:384027b1-7e89-50c8-aad6-17ffea35659b",
       "slug": "geneb",
       "name": "GENEB",
+      "task": "A common set of DNA classification tasks compares genomic models with different amounts of labelled training data.",
       "question": "Will the same DNA model lead when you have fewer labels?",
       "domain": "Genomics",
       "stage": "Prediction",
@@ -845,23 +861,35 @@
       "formats": [
         "Brief"
       ],
-      "access": [],
-      "gates": [],
-      "tools": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Model"
+      ],
       "edition_note": "",
-      "route_labels": [],
-      "result_kind": "",
-      "result_url": "",
+      "route_labels": [
+        "Self-score"
+      ],
+      "result_kind": "Board",
+      "result_url": "https://huggingface.co/spaces/darlednik/geneb-leaderboard",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-geneb",
       "editions": [
         "geneb"
       ],
-      "tests": [],
+      "tests": [
+        "geneb"
+      ],
       "board": "",
       "reading_urls": [
         "https://michalie.github.io/life-science-benchmarks/benchmarks/geneb.html"
       ],
-      "test_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#geneb"
+      ],
       "edam_uris": [
         "http://edamontology.org/topic_0622"
       ],
@@ -871,20 +899,25 @@
       "edam_note": "",
       "edam_version": "1.25-20260626T1230Z",
       "member_ids": [
-        "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415"
+        "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415",
+        "urn:uuid:2bfa0db0-c4d4-4137-8e9e-b127ea801c39"
       ],
       "sources": [
-        "https://proceedings.mlr.press/v306/ledneva26b.html"
+        "https://proceedings.mlr.press/v306/ledneva26b.html",
+        "https://github.com/darlednik/GENEB"
       ],
       "lenses": [
-        ""
+        "",
+        "compare",
+        "test"
       ],
-      "scorable": false
+      "scorable": true
     },
     {
       "identifier": "urn:uuid:8b801a91-3b7e-5845-af2e-59bbca7f6620",
       "slug": "casp16",
       "name": "CASP16",
+      "task": "Teams predict the three-dimensional structure of individual proteins. Assessors compare submissions with experimental structures.",
       "question": "Will the team recognise its best structure?",
       "domain": "Proteins",
       "stage": "Prediction",
@@ -937,6 +970,7 @@
       "identifier": "urn:uuid:0c00e53c-8b33-5711-b795-c81317ed26e7",
       "slug": "cafa4",
       "name": "CAFA4",
+      "task": "Programs predict protein functions. Later experimental annotations provide a test of those predictions.",
       "question": "Are we predicting protein function or the next database update?",
       "domain": "Proteins",
       "stage": "Prediction",
@@ -989,6 +1023,7 @@
       "identifier": "urn:uuid:c47a30db-644f-54fb-969c-742cfed8d5b7",
       "slug": "iwildcam",
       "name": "iWildCam",
+      "task": "Image classifiers identify animal species in camera-trap photographs from locations absent from the training set.",
       "question": "What happens when the camera moves?",
       "domain": "Biodiversity",
       "stage": "Prediction",
@@ -1042,6 +1077,7 @@
       "identifier": "urn:uuid:21a977c5-a198-5971-b76a-c91d82227b05",
       "slug": "tdc-admet",
       "name": "TDC ADMET",
+      "task": "Models predict individual drug properties such as absorption or toxicity. Each property has its own comparison.",
       "question": "What does a result on one molecular property tell you about the rest?",
       "domain": "Drug discovery",
       "stage": "Prediction",
@@ -1052,23 +1088,35 @@
       "formats": [
         "Brief"
       ],
-      "access": [],
-      "gates": [],
-      "tools": [],
+      "access": [
+        "Self-score"
+      ],
+      "gates": [
+        "Public"
+      ],
+      "tools": [
+        "Model"
+      ],
       "edition_note": "",
-      "route_labels": [],
+      "route_labels": [
+        "Self-score"
+      ],
       "result_kind": "Board",
       "result_url": "https://tdcommons.ai/benchmark/admet_group/overview/",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-tdc-admet",
       "editions": [
         "tdc-admet"
       ],
-      "tests": [],
+      "tests": [
+        "tdc-admet"
+      ],
       "board": "",
       "reading_urls": [
         "https://michalie.github.io/life-science-benchmarks/benchmarks/tdc-admet.html"
       ],
-      "test_urls": [],
+      "test_urls": [
+        "https://michalie.github.io/life-science-benchmarks/test.html#tdc-admet"
+      ],
       "edam_uris": [
         "http://edamontology.org/topic_3336"
       ],
@@ -1078,22 +1126,26 @@
       "edam_note": "",
       "edam_version": "1.25-20260626T1230Z",
       "member_ids": [
-        "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da"
+        "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da",
+        "urn:uuid:fcca2160-d1e0-4a9b-8b14-27811dc8566d"
       ],
       "sources": [
-        "https://tdcommons.ai/benchmark/admet_group/overview/"
+        "https://tdcommons.ai/benchmark/admet_group/overview/",
+        "https://tdcommons.ai/benchmark/overview/"
       ],
       "lenses": [
         "",
         "compare",
+        "test",
         "use"
       ],
-      "scorable": false
+      "scorable": true
     },
     {
       "identifier": "urn:uuid:7c4e8968-7afd-56a3-ba66-fd3cbaebe5e9",
       "slug": "cache-1",
       "name": "CACHE Challenge 1",
+      "task": "Teams nominate compounds predicted to bind a domain of the LRRK2 protein. Experimental assays check the predictions.",
       "question": "What did the experimental follow-up actually confirm?",
       "domain": "Drug discovery",
       "stage": "Prediction",
@@ -1146,6 +1198,7 @@
       "identifier": "urn:uuid:ced3250c-ec6b-5e44-938e-d5a63bf01266",
       "slug": "lab-bench",
       "name": "LAB-Bench",
+      "task": "Language models answer biology research questions involving literature, figures, tables and sequences.",
       "question": "Could a model answer without seeing the options?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1199,6 +1252,7 @@
       "identifier": "urn:uuid:05c06691-7516-54f0-aeaf-56cdf3309039",
       "slug": "biobasicsbench",
       "name": "BioBasicsBench",
+      "task": "Agents interpret raw observations from routine laboratory experiments and draw conclusions from the data.",
       "question": "Can an agent tell when the evidence runs out?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1252,6 +1306,7 @@
       "identifier": "urn:uuid:1f440ebc-b8c0-5da4-8636-21da2207bebb",
       "slug": "lifescibench",
       "name": "LifeSciBench",
+      "task": "Experts specify what a good response to a life-science research task should contain. Scores distinguish partial credit from a pass.",
       "question": "How often does an answer with partial credit actually pass?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1304,6 +1359,7 @@
       "identifier": "urn:uuid:e524cc77-3a96-50d6-a038-b689beac065f",
       "slug": "bixbench",
       "name": "BixBench",
+      "task": "Agents analyse biological datasets in notebooks and answer questions about their results.",
       "question": "Can an agent recover an answer from the data alone?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1372,6 +1428,7 @@
       "identifier": "urn:uuid:f12b0525-efb7-5a37-8973-9533a668961b",
       "slug": "biomnibench-da",
       "name": "BiomniBench-DA",
+      "task": "Agents analyse biomedical data. The evaluation looks at the steps they took as well as their final answer.",
       "question": "Did the model improve, or did its working environment change?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1440,6 +1497,7 @@
       "identifier": "urn:uuid:0ce0a2fa-a07d-599b-a6a4-963c648588ba",
       "slug": "bioresearchbench",
       "name": "BioResearchBench",
+      "task": "Models tackle extended biology research questions that require interpreting evidence and deciding what to investigate next.",
       "question": "Could a full-credit answer still worry an expert?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1492,6 +1550,7 @@
       "identifier": "urn:uuid:7cac7c1a-a903-52d7-88b0-b64263c35263",
       "slug": "omics-michigan",
       "name": "OmicsBench · Michigan & AfterQuery",
+      "task": "Agents answer a sequence of linked questions about one study. Later decisions depend on earlier analyses.",
       "question": "If a first answer is wrong, can the agent recover before the next question depends on it?",
       "domain": "RNA & multi-omics",
       "stage": "Agent evaluation",
@@ -1551,6 +1610,7 @@
       "identifier": "urn:uuid:cfa51df9-db7b-5141-b9c9-2beedcbef9a8",
       "slug": "omicverse",
       "name": "OmicBench · OmicVerse",
+      "task": "Coding agents complete multi-omics analyses. The evaluator checks the results saved in the analysis files.",
       "question": "Does the final analysis object contain the right results, even if the write-up sounds convincing?",
       "domain": "RNA & multi-omics",
       "stage": "Agent evaluation",
@@ -1609,6 +1669,7 @@
       "identifier": "urn:uuid:4415306a-9024-544e-a621-5b7d872b735d",
       "slug": "omics-latch",
       "name": "OmicsBench v1 · LatchBio",
+      "task": "A combined score summarises how agents handle data across eight molecular analysis benchmarks.",
       "question": "How do agents fare across different kinds of molecular data?",
       "domain": "RNA & multi-omics",
       "stage": "Agent evaluation",
@@ -1668,6 +1729,7 @@
       "identifier": "urn:uuid:63b17c9e-9a9a-5bbf-9d54-50508b35a08f",
       "slug": "omics-seed",
       "name": "OmicsBench · SeedScientist",
+      "task": "Models predict properties from biological sequences and explain the evidence for their answers.",
       "question": "Can the model justify an answer about molecular sequences?",
       "domain": "Genomics",
       "stage": "Model evaluation",
@@ -1726,6 +1788,7 @@
       "identifier": "urn:uuid:0ee909b4-98ca-573a-99d6-0616c812f39f",
       "slug": "mystery",
       "name": "BioMysteryBench",
+      "task": "Agents infer missing information about a study from its biological data while working without the original publication.",
       "question": "Can it recover the missing metadata from biological measurements?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1795,6 +1858,7 @@
       "identifier": "urn:uuid:02c8eaa4-bf56-5d2b-b5d5-479413820d5f",
       "slug": "scbench",
       "name": "scBench",
+      "task": "Agents make a specific analysis decision from a snapshot of a single-cell RNA sequencing workflow.",
       "question": "Can my agent make a defensible decision from a single-cell dataset?",
       "domain": "Single-cell biology",
       "stage": "Agent evaluation",
@@ -1854,6 +1918,7 @@
       "identifier": "urn:uuid:a3c67562-b305-5805-9b69-2bc06e754059",
       "slug": "bix3",
       "name": "BixBench3",
+      "task": "Agents reproduce computational biology analyses from raw data, following specified methods and returning structured results.",
       "question": "Can my agent reproduce a whole analysis when I choose the methods?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1913,6 +1978,7 @@
       "identifier": "urn:uuid:4205802e-5f0d-54f3-ad04-bf8c4062f032",
       "slug": "bioxarena",
       "name": "BioXArena",
+      "task": "Coding agents build predictive models from biomedical data. The organisers score predictions against hidden labels.",
       "question": "Can an agent build a model that generalises to held-out biomedical data?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -1972,6 +2038,7 @@
       "identifier": "urn:uuid:9ac649ad-5ad3-5ef2-a682-44b26049e20f",
       "slug": "bioxpro",
       "name": "BioXArena-Pro",
+      "task": "Coding agents build biomedical prediction pipelines. Most tasks test them on entire groups left out of training.",
       "question": "Does a pipeline generalise when a whole biological group is held out?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -2030,6 +2097,7 @@
       "identifier": "urn:uuid:461731ea-976a-541a-82e7-1f2f7e1f61d7",
       "slug": "gpqa",
       "name": "GPQA Diamond",
+      "task": "Models answer graduate-level multiple-choice questions across biology, chemistry and physics.",
       "question": "Does a high science score predict a working bioinformatics tool?",
       "domain": "Mixed science",
       "stage": "Model evaluation",
@@ -2085,6 +2153,7 @@
       "identifier": "urn:uuid:702db1f1-9a7d-5b06-85eb-82d19a6368d8",
       "slug": "labbench2",
       "name": "LABBench2",
+      "task": "Agents find and interpret scientific information. The tasks distinguish retrieving evidence from reading material already supplied.",
       "question": "Can it find the right table, or only read one that I hand it?",
       "domain": "Bioinformatics",
       "stage": "Agent evaluation",
@@ -2144,6 +2213,7 @@
       "identifier": "urn:uuid:66422c1d-8472-5655-944f-f3dccdbbde91",
       "slug": "tbs",
       "name": "Terminal-Bench-Science 0.1",
+      "task": "Agents use a terminal to complete scientific computing tasks. Life sciences account for part of the test.",
       "question": "Can the agent produce a working scientific result in a terminal?",
       "domain": "Mixed science",
       "stage": "Agent evaluation",
@@ -2199,6 +2269,7 @@
       "identifier": "urn:uuid:f8b88372-072b-58b6-8ffb-45a0615f63b1",
       "slug": "ai4sci",
       "name": "AI4Sci-Bench",
+      "task": "Agents analyse scientific data and produce results that evaluators can check by running their code again.",
       "question": "Does the analysis still work when its code is run again?",
       "domain": "Mixed science",
       "stage": "Agent evaluation",
@@ -2254,6 +2325,7 @@
       "identifier": "urn:uuid:1649399f-6e49-5b0e-9f75-9e0aee3232f8",
       "slug": "cameo",
       "name": "CAMEO · fixed benchmarks",
+      "task": "Structure prediction methods submit models for a fixed set of protein targets for comparison with reference structures.",
       "question": "How does my structure prediction method fare on an existing set of targets?",
       "domain": "Proteins",
       "stage": "Prediction",
@@ -2312,6 +2384,7 @@
       "identifier": "urn:uuid:59f05be7-052e-5016-a2e1-7e2f8da4fdbf",
       "slug": "muta",
       "name": "MutaBench",
+      "task": "General and specialist models predict the effects of variants and other molecular properties across different assays.",
       "question": "Does the conclusion about general models survive in my specific task?",
       "domain": "Life sciences",
       "stage": "Model evaluation",
@@ -2367,6 +2440,7 @@
       "identifier": "urn:uuid:097f1025-0b56-5e18-9d1e-350a1afd45f3",
       "slug": "vials",
       "name": "ATLAS · Visual Life Sciences (VIALS)",
+      "task": "Models answer questions about visual evidence in life-science images.",
       "question": "Can it read the actual image in front of it?",
       "domain": "Bioimaging",
       "stage": "Model evaluation",
@@ -2426,6 +2500,7 @@
       "identifier": "urn:uuid:0cb57e1a-5572-50ee-b9c9-8242dca6be5e",
       "slug": "spatial",
       "name": "SpatialBench",
+      "task": "Agents interpret data at a decision point in a spatial transcriptomics analysis.",
       "question": "Can a tool interpret a spatial transcriptomics analysis at a decision point?",
       "domain": "Single-cell biology",
       "stage": "Agent evaluation",
@@ -2485,6 +2560,7 @@
       "identifier": "urn:uuid:32030c5e-8c89-5a87-925e-a9233e0ff8d7",
       "slug": "spatial-long",
       "name": "SpatialBench-Long",
+      "task": "Agents follow a spatial biology investigation through multiple analysis steps.",
       "question": "Can an agent sustain a longer spatial analysis?",
       "domain": "Single-cell biology",
       "stage": "Agent evaluation",
@@ -2544,6 +2620,7 @@
       "identifier": "urn:uuid:2b5e6418-fc76-5236-8204-0ba2c04474f5",
       "slug": "epibench",
       "name": "EpiBench",
+      "task": "Agents use data from an epigenomics workflow to answer a specific analysis question.",
       "question": "What does the agent do when the analysis reaches an epigenomics decision?",
       "domain": "Genomics",
       "stage": "Agent evaluation",
@@ -2603,6 +2680,7 @@
       "identifier": "urn:uuid:7964e371-1490-5e7c-a678-539ea36536fa",
       "slug": "variantbench",
       "name": "VariantBench",
+      "task": "Agents interpret genetic evidence in tasks involving variant discovery, statistical genetics and personal genomics.",
       "question": "Can an agent interpret genetic variation in the supplied evidence?",
       "domain": "Genomics",
       "stage": "Agent evaluation",
@@ -2662,6 +2740,7 @@
       "identifier": "urn:uuid:f6e4404f-4b94-538f-9edb-045cd6790799",
       "slug": "proteomics",
       "name": "ProteomicsBench · Bottom-Up",
+      "task": "Agents analyse mass spectrometry data, from checking data quality to identifying and quantifying proteins.",
       "question": "Does the tool notice when a plausible default analysis goes wrong?",
       "domain": "Proteomics",
       "stage": "Agent evaluation",
@@ -2721,6 +2800,7 @@
       "identifier": "urn:uuid:dc37742d-14b7-5a5f-95b8-0053b73d7781",
       "slug": "metagenomics",
       "name": "MetagenomicsBench",
+      "task": "Agents analyse metagenomic data and interpret what the results say about microbial communities.",
       "question": "Can the agent support a claim about a microbial community?",
       "domain": "Microbiome",
       "stage": "Agent evaluation",
@@ -2780,6 +2860,7 @@
       "identifier": "urn:uuid:87170f69-96ed-528b-b0cd-bb39506cb626",
       "slug": "ivmicroscopy",
       "name": "IVMicroscopyBench",
+      "task": "Agents identify and follow events in microscopy recordings of living tissues and organisms.",
       "question": "Can the agent follow an event in a microscopy video of living tissue?",
       "domain": "Bioimaging",
       "stage": "Agent evaluation",
@@ -2839,6 +2920,7 @@
       "identifier": "urn:uuid:98f66ec8-3ba4-59f3-aff3-cb92aaa521cd",
       "slug": "screen",
       "name": "ScreenBench",
+      "task": "Agents inspect screening records for deliberately introduced errors while analysing the data.",
       "question": "Would the agent notice a bad record if nobody warned it?",
       "domain": "Images & assays",
       "stage": "Agent evaluation",
@@ -2898,6 +2980,7 @@
       "identifier": "urn:uuid:e23069ca-0991-5192-b860-50af1ff43a2f",
       "slug": "oncology",
       "name": "OncologyBench",
+      "task": "Agents combine different sources of evidence to answer questions about cancer cases.",
       "question": "Can an agent integrate several lines of evidence into one decision?",
       "domain": "Oncology",
       "stage": "Agent evaluation",
@@ -2957,6 +3040,7 @@
       "identifier": "urn:uuid:800ee75a-07ff-5d33-abb3-8465fb59e5cd",
       "slug": "latch-capabilities",
       "name": "LatchBio · Capabilities V1",
+      "task": "A weighted score combines biological tasks for each model and its agent software. Coverage can differ between rows.",
       "question": "Which agents did well across biology?",
       "domain": "Life sciences",
       "stage": "Agent evaluation",
@@ -2999,6 +3083,7 @@
       "identifier": "urn:uuid:9510708a-ed7b-5489-a8d2-e9c991877e8f",
       "slug": "vals-science",
       "name": "Vals AI · Science Index",
+      "task": "This index averages three evaluations of scientific reasoning and analysis. BioMysteryBench is the biology component.",
       "question": "What happens when the job gets broader?",
       "domain": "Mixed science",
       "stage": "Agent evaluation",

@@ -19,6 +19,83 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('request',req=>{if(/^https?:/.test(req.url())) errors.push('Network request on page load '+req.url())});
   const visible=page.locator('#rows li:visible');
+  // A method developer can check eligibility without first finding a special view.
+  for (const width of [1366,390]) {
+    await page.setViewportSize({width,height:width===390?844:930});
+    await page.goto(local('index.html'));
+    assert.match(await page.innerText('.hero'),new RegExp(entries.length+' entries across '+new Set(entries.map(r=>r.domain)).size+' fields'));
+    assert.equal(await page.locator('.hero img').count(),0);
+    for (const href of ['results.html','test.html']) {
+      const box=await page.locator('.hero a[href="'+href+'"]').boundingBox();
+      assert(box&&box.y+box.height<page.viewportSize().height,href);
+    }
+    const first=await page.locator('#rows .task').first().boundingBox();
+    assert(first.y+first.height<page.viewportSize().height,'The opening screen must include a biological task');
+    assert(await page.locator('#learn').evaluate(l=>!!(document.querySelector('#catalogue').compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING)));
+    await page.selectOption('[name=domain]','Single-cell biology');
+    assert.match(await page.innerText('#item-open-problems'),/Method or server · Public/);
+    assert.match(await page.innerText('#item-scbench-long'),/Analysis agent · Public/);
+    assert.match(await page.innerText('#item-scib'),/No route listed/);
+    await page.selectOption('[name=tool]','Method or server');
+    assert.match(await page.innerText('#tip'),/documented testing routes only/);
+    assert(await page.isVisible('#item-open-problems'));
+    assert(!await page.isVisible('#item-scbench-long'));
+    const summary=page.locator('#item-open-problems .meaning summary');
+    await summary.press('Enter');
+    assert((await page.innerText('#item-open-problems')).includes(bySlug.get('open-problems').limit));
+    assert((await page.innerText('#item-open-problems')).includes(fw.boards.find(b=>b.id==='single-cell').takeaway));
+    await page.click('#item-open-problems .test-option a');
+    await page.locator('#open-problems .testbody').waitFor();
+    assert.match(await page.getAttribute('#open-problems .sources a','href'),/tree\/v2\.0\.0$/);
+    assert.match(await page.innerText('#open-problems'),/v3\.0\.0/);
+    await page.goto(local('index.html'));
+    for (const [name,id,key] of [['Geneformer','open-problems','single-cell'],['GEMME','proteingym','proteins']]){
+      await page.fill('[name=q]',name);
+      const target='results.html?q='+name+'#'+key;
+      assert.equal(await page.getAttribute('#item-'+id+' .record-name','href'),target);
+      assert.equal(await page.getAttribute('#item-'+id+' .paths-cell a','href'),target);
+      await page.click('#item-'+id+' .record-name');
+      assert(await page.isVisible('#'+key+' .match:visible'));
+      await page.goBack();
+      assert.equal(await page.inputValue('[name=q]'),name);
+      await page.click('#reset');
+      assert.equal(await page.getAttribute('#item-'+id+' .paths-cell a','href'),'results.html#'+key);
+    }
+    await page.fill('[name=q]','Gemini 4 Neon');
+    await page.click('#lookup-tip a');
+    await page.locator('#lookup').waitFor();
+    assert.equal(await page.inputValue('#lookup input'),'Gemini 4 Neon');
+    assert.match(await page.innerText('#matches'),/No match in the selected rows/);
+    assert(await page.isVisible('#sources a[href="#providers"]'));
+    assert.equal(await page.locator('#sources a[href^="https:"]:visible').count(),fw.boards.length+1);
+    await page.fill('#lookup input','Geneformer');
+    await page.click('#matching-boards a[href="#single-cell"]');
+    assert.equal(await page.innerText('#single-cell .numbers .match th'),'Geneformer');
+    assert.deepEqual(await page.locator('#single-cell .match td').allTextContents(),['Missing','Missing']);
+    assert.equal(await page.locator('#single-cell .match th').evaluate(el=>getComputedStyle(el).textDecorationLine),'none');
+    assert.match(await page.getAttribute('#single-cell .numbers a','href'),/label_projection\/v2\.0\.0\/$/);
+    assert(await page.isVisible('#single-cell a[href="benchmarks/open-problems.html"]'));
+    assert.match(await page.innerText('#single-cell .numbers'),/Missing results/);
+    await page.reload();
+    assert.equal(await page.locator('tr.match').count(),1);
+    await page.fill('#lookup input','GPT 6.3');
+    const grouped=fw.boards.filter(b=>b.rows.some(r=>r[0].includes('GPT-6.3')));
+    assert.deepEqual(await page.locator('#matching-boards a').evaluateAll(as=>as.map(a=>a.hash)),grouped.map(b=>'#'+b.id));
+    assert.equal(await page.locator('.board .numbers tbody tr:visible').count(),fw.boards.reduce((n,b)=>n+b.rows.length,0));
+    await page.fill('#lookup input','GEMME');
+    assert.equal(await page.locator('#matching-boards a').count(),1);
+    for(const mode of [1,2]){
+      await page.click('#proteins [for=mode'+mode+']');
+      assert.equal(await page.innerText('#proteins .match:visible b:first-child'),'GEMME');
+    }
+    await page.click('#clear-lookup');
+    assert.equal(await page.locator('.match').count(),0);
+    assert.equal(await page.inputValue('#lookup input'),'');
+    assert(await page.isVisible('#all-comparisons'));
+    await page.goto(local('test.html'));
+    assert((await page.locator('.testitem summary b').first().boundingBox()).y<page.viewportSize().height);
+  }
+  await page.setViewportSize({width:1366,height:930});
   await page.goto(local('index.html'));
   assert.equal(await visible.count(),entries.length);
   await page.keyboard.press('/');
@@ -44,9 +121,13 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await page.fill('input[name=q]','10.1038/s41592-019-0425-8');
   assert.equal(await visible.count(),1);
   await page.click('#reset');
+  await page.click('button[aria-controls="advanced"]');
+  assert.equal(await page.getAttribute('.more','aria-expanded'),'true');
   await page.click('[data-lens=guides]');
   assert.equal(await visible.count(),entries.filter(r=>r.formats.includes('Guide')).length);
-  await page.click('.advanced summary');
+  await page.click('.more');
+  assert.match(await page.innerText('#tip'),/Worked guides/);
+  await page.click('.more');
   await page.selectOption('[name=domain]','Single-cell biology');
   assert.equal(await visible.count(),4);
   await page.selectOption('#sort','az');
@@ -79,11 +160,14 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   assert(page.url().endsWith('results.html#investigation'));
   assert.match(await page.innerText('#investigation caption'),/Source rows/);
   await page.click('#investigation a[href="test.html#mystery"]');
+  await page.locator('#mystery .testbody').waitFor();
   assert(await page.isVisible('#mystery .testbody'));
   await page.click('#mystery a[href$="#mystery-full"]');
+  await page.locator('#mystery-full .testbody').waitFor();
   assert(await page.isVisible('#mystery-full .testbody'));
   assert.match(await page.innerText('#mystery-full'),/evaluation only/);
   await page.click('#mystery-full a[href$="#mystery"]');
+  await page.locator('#mystery .testbody').waitFor();
   assert(await page.isVisible('#mystery .testbody'));
   await page.goto(local('index.html')+'?view=test&q=BioMysteryBench&gate=Sign-in#catalogue');
   assert.equal(await visible.count(),1);
@@ -118,6 +202,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await page.reload();
   assert.equal(await visible.count(),entries.filter(r=>r.scorable).length);
   await page.click('#reset');
+  if(!await page.isVisible('[name=gate]'))await page.click('.more');
   await page.selectOption('[name=gate]','Hosted');
   await page.selectOption('[name=access]','Self-score');
   assert(!await page.isVisible('#item-cell-tracking'));
@@ -159,7 +244,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     const [boards,routes]=JSON.parse(document.querySelector('#extras-data').textContent);
     for(const p of projects){
       const row=document.getElementById('item-'+p.slug);
-      const queries=[p.identifier,p.name,...p.member_ids,...p.edam_uris,...p.edam_labels];
+      const queries=[p.identifier,p.name,p.task,...p.member_ids,...p.edam_uris,...p.edam_labels];
       for(const id of p.tests){
         const t=routes[id];
         queries.push(t.name,t.question,...t.links.map(l=>l[1]));
@@ -226,6 +311,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await page.selectOption('[name=when]','2023');
   assert.equal(await visible.count(),entries.filter(r=>r.report_years.includes(2023)).length);
   await page.selectOption('[name=when]','2026');
+  await page.click('#item-virtual-cell .meaning summary');
   const virtualLink=page.locator('#item-virtual-cell .catalogue-link');
   assert.match(await virtualLink.innerText(),/Bio Models · 2025/);
   assert.match(await page.getAttribute('#item-virtual-cell .record-name','href'),/virtual-cell-2026/);
@@ -237,11 +323,15 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await find('Virtual Cell Challenge',/Virtual Cell Challenge/,1);
   await find('LAB-Bench',/LAB-Bench/,2);
   assert.equal(await visible.locator('.catalogue-link').count(),1);
+  await page.click('#item-lab-bench .meaning summary');
   assert(await page.locator('#item-lab-bench .catalogue-link').isVisible());
+  assert(await page.locator('#item-lab-bench .meaning .evidence-link').first().isVisible());
   await find('BixBench3',/BixBench3/);
   await find('OmicBench',/OmicsBench/,4);
   assert.equal(await visible.locator('.catalogue-link').count(),1);
+  await page.click('#item-omics-michigan .meaning summary');
   assert(await page.locator('#item-omics-michigan .catalogue-link').isVisible());
+  assert(await page.locator('#item-omics-michigan .meaning .evidence-link').first().isVisible());
   await find('Docker',null);
   assert(await page.isVisible('#item-omics-michigan'));
   await page.click('#reset');
@@ -336,6 +426,19 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     }
     await page.click('#clear-tests');
   }
+  for (const domain of new Set(entries.filter(r=>r.tests.length).map(p=>p.domain))){
+    await page.selectOption('#finder [name=area]',domain);
+    const ids=entries.filter(p=>p.domain===domain).flatMap(p=>p.tests).sort();
+    assert.deepEqual(await hits.evaluateAll(nodes=>nodes.map(el=>el.id).sort()),ids);
+  }
+  await page.click('#clear-tests');
+  assert.match(await page.innerText('#cell-tracking summary'),/Practice · self-score/);
+  assert.match(await page.innerText('#mystery summary'),/public preview/);
+  for(const key of ['geneb','tdc-admet']){
+    await page.goto(local('test.html')+'#'+key);
+    assert.match(await page.innerText('#'+key+' summary'),/Score it yourself/);
+    assert(await page.isVisible('#'+key+' .sources a'));
+  }
   await page.fill('input[name=q]','zzz-missing-test');
   assert(await page.isVisible('#none-found'));
   await page.click('#clear-tests');
@@ -367,11 +470,12 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   assert(page.url().endsWith('about.html#fair'));
   const dated=await browser.newPage();
   const day=86400000;
-  for(const n of [6,7]){
-    const now=Date.parse(fw.modified)+n*day;
+  for(const checked of new Set(fw.boards.map(b=>b.checked)))for(const n of [6,7]){
+    const now=Date.parse(checked)+n*day;
     await dated.clock.setFixedTime(new Date(now));
     await dated.goto(local('results.html'));await dated.reload();
     assert.equal(await dated.locator('.stale:visible').count(),fw.boards.filter(r=>now-Date.parse(r.checked)>=7*day).length);
+    for(const b of fw.boards)assert.equal(await dated.isVisible('#'+b.id+' .stale'),now-Date.parse(b.checked)>=7*day);
   }
   await dated.close();
   const files=['index.html','test.html','results.html','basics.html','walkthrough.html','about.html','reading.html','questions.html',...comparisons.map(x=>'compare/'+x.slug+'.html'),...records.map(r=>'benchmarks/'+r.slug+'.html')];
@@ -396,6 +500,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   const home='https://michalie.github.io/';
   const models='bio-foundation-models-wiki/#bfm-',agents='autonomous-stem-agents-wiki/#asa-';
   const companions={
+    ai4sci:agents+'ai4sci-bench',geneb:models+'geneb','tdc-admet':models+'therapeutics-data-commons-tdc',
     'virtual-cell':models+'virtual-cell-challenge',proteingym:models+'proteingym',
     'open-problems':models+'open-problems-in-single-cell-analysis',
     'lab-bench':agents+'lab-bench',scbench:agents+'scbench','scbench-long':agents+'scbench-long',
@@ -404,6 +509,10 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     spatial:agents+'spatialbench',tbs:agents+'terminal-bench-science'
   };
   assert.equal(await offline.locator('#rows .catalogue-link').count(),Object.keys(companions).length);
+  assert.equal(await offline.locator('#rows .task:visible').count(),entries.length);
+  assert.equal(await offline.locator('#rows .test-option span:visible').count(),fw.access.length);
+  await offline.click('#item-proteingym .meaning summary');
+  assert((await offline.innerText('#item-proteingym')).includes(bySlug.get('proteingym').finding));
   for(const [slug,ref] of Object.entries(companions)){
     const row=offline.locator('#item-'+slug), link=row.locator('.catalogue-link');
     assert.equal(await link.getAttribute('href'),home+ref,slug);

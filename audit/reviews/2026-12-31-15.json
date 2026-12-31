@@ -1,0 +1,44 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Separate unscored configurations and identify the specific Open Problems task in the catalogue.",
+  "limitations": "Descriptive ordering only. No causal inference from the differences or from missing values. No independent scientific review.",
+  "checks": {
+    "identity_and_version": "The project name specifies the task. Its slug, underlying reading, dataset and configuration identifiers are unchanged.",
+    "sources_and_corrections": "Compared both copies of the release data and rechecked the QC counts and four metric names. The seven rows agree with the source by method name and setting.",
+    "claims_and_limits": "Five measured rows come first. The last two have no reported scores for any dataset. Both metrics are higher for better agreement. The illustrative ordering is specific to one dataset.",
+    "access_and_rights": "The primary release and scoring instructions remain public. No data permissions or eligibility changes.",
+    "metadata_and_links": "The expanded index links to the same snapshot. The full-results links and provider reports are kept distinct. Updated the README field listing.",
+    "dependent_pages": "Compared the task heading, field membership, brief and snapshot interpretation, result labels and search destinations. Checked the five observed and two missing configurations separately."
+  },
+  "records": {
+    "board/single-cell": {
+      "sha256": "3835ded3d02bf32ca2aa26bc5220fddbf7b13ddc208ada75a367d4af48cdc840",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/",
+      "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28",
+      "locator": "Open Problems v2.0.0, Leaderboard raw values for cellxgene_census/immune_cell_atlas and QC Indicator table. Read all six rows per method and setting."
+    },
+    "project/open-problems": {
+      "sha256": "f781352929323b9745ba502d26d518603285a2680cb664543fdfe08c2b848ac2",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "Open Problems, Label projection. Match the first reading and task name to the v2.0.0 board."
+    },
+    "page/index": {
+      "sha256": "2ffeccaef16752d80e9c2407e2efa7cccf7631d3111e68231d564d68743f81c8",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "templates/index.html, single-cell explanation and link to the raw comparison alongside the six-dataset summary."
+    },
+    "page/results": {
+      "sha256": "fe1a95698caf73fc103897b718a2f55cf13afb739d4664f6d206f734ae3555d7",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "templates/results.html, provider reports link within the models and agents group."
+    }
+  }
+}

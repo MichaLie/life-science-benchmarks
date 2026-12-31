@@ -1,10 +1,11 @@
 <section id="rare" class="rare">
 <div class="eyebrow">One minute &nbsp; / &nbsp; Invented example</div>
 <h2>99% accurate. Did it find any rare cells?</h2>
+<img src="assets/clusters.svg" width="425" height="178" alt="The ten rare cells form a small cluster beside 990 common cells.">
 <p>There are 990 common cells and 10 rare ones. Two methods each label 990 cells correctly. You want to study the rare cells. Would you be equally happy with either method?</p>
 <fieldset>
 <legend>Choose a method to see its mistakes</legend>
-<div class="switch">
+<div class="switch" aria-live="polite">
 <input id="rare-a" type="radio" name="rare" checked><label for="rare-a">Method A · 99%</label>
 <input id="rare-b" type="radio" name="rare"><label for="rare-b">Method B · 99%</label>
 {% for found in [0,10] %}

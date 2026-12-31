@@ -107,6 +107,7 @@
         "identifier",
         "slug",
         "name",
+        "task",
         "question",
         "domain",
         "stage",
@@ -147,6 +148,11 @@
         "name": {
           "type": "string",
           "minLength": 1
+        },
+        "task": {
+          "type": "string",
+          "minLength": 20,
+          "description": "What the benchmark or study measures, in plain language. The scope of a specific edition can be narrower."
         },
         "question": {
           "type": "string",

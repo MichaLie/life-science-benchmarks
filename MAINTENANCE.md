@@ -25,6 +25,16 @@ python3 -m tools.check_latch /path/to/latch-v1.json
 
 Recheck the interpretation, source positions and references in the README and About page. If the missing tests or scoring rules change, revisit the calculation before using the example again.
 
+### Checking cell annotation results
+
+Save the source HTML of the [Open Problems label projection release](https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/) outside the repository. Record the version and checksum. The following check reads the raw scores embedded in the page for the Immune Cell Atlas. It matches both the method and its parameter setting, including the two scGPT configurations.
+
+```sh
+python3 -m tools.check_projection /path/to/label-projection-v2.0.0.html
+```
+
+Separately recheck the full release’s quality indicators, the six dataset names, the direction of both comparisons and the tested version of the method interface. A missing row, a run with no score and a score of zero have distinct meanings. Open the results page on a phone and check that all three remain distinguishable.
+
 ## Proposed rhythm
 
 - **Weekly trial** — Review the six snapshots from four publishers. Track time and material changes. A check date is earned by inspecting the source. No automatic updates are configured.
@@ -61,6 +71,9 @@ The catalogue itself is the reusable dataset. The [AI for Science portal](https:
 
 ### Keep the index complete
 
+- Write a short `task` description for each project in [projects.json](data/projects.json). State what the test measures in terms a biologist can recognise. Check it against every linked edition. Keep edition-specific findings, scores and dates with the source record. The index exports preserve the original question alongside the task.
+- Keep the collapsible field directory in the README in catalogue order within each field. Count distinct projects with any self-scoring, subset or submission route. A project with two options still counts once.
+- Check the default row with no filters. The system, access condition and scoring option must refer to the same route. A missing route means that the catalogue has no documented option. Try a published name and an absent name in the results search. Confirm that the original comparison, dates and links to the full results stay available.
 - Assign each reading slug, access ID and board ID to exactly one project. Use `editions` (preferred reading first), `tests` and `board`. Keep the project slug stable because it determines the row UUID and URL. A related guide, shared name or task in a collection is insufficient evidence of project identity.
 - Set `since` to the version that first lists the project in the main index. Keep it when updating a score or adding a route. Use the same version in both datasets, CITATION.cff and the change history.
 - Readings supply field, stage and design. For entries without readings, set the domain and review the inferred stage and design. Report years come only from readings. Never use an access check as the publication date.

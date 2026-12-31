@@ -1,14 +1,24 @@
 {% extends "base.html" %}
 {% block body %}
-<div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>{{r.domain}} &nbsp; / &nbsp; {{r.stage}}</span></div>
+<div class="back"><a href="../index.html#catalogue" id="back">← Benchmark catalogue</a> <span>{{r.domain}} &nbsp; / &nbsp; {{r.stage}}</span></div>
 <article class="sheet{% if not r.guide is defined %} short{% endif %}">
-<div class="byline"><strong>{{r.name}}{% if r.name=='Virtual Cell Challenge' %} {{r.edition}}{% endif %}</strong>{% if r.name!='Virtual Cell Challenge' %}<span>{{r.edition}}</span>{% endif %}<span>{{r.source_type}}{% if r.report_year %} · {{r.report_year}}{% endif %}</span><span>{{r.format}}</span>{% if r.event=="Live page" %}<span>Paper · {{r.reference_year}}</span>{% endif %}</div>
+<div class="byline">{% if r.name!='Virtual Cell Challenge' %}<span>{{r.edition}}</span>{% endif %}<span>{{r.source_type}}{% if r.report_year %} · {{r.report_year}}{% endif %}</span><span>{{r.format}}</span>{% if r.event=="Live page" %}<span>Paper · {{r.reference_year}}</span>{% endif %}</div>
+<h1>{{r.name}}{% if r.name=='Virtual Cell Challenge' %} {{r.edition}}{% endif %}</h1>
+<p class="intro entry-task">{{project_for[r.slug].task}}</p>
+{% set project=project_for[r.slug] %}
+{% if project.edition_note %}<p class="hint">{{project.edition_note}}</p>{% endif %}
+{% if project.tests or project.board or related_tests[r.slug] %}
+<div class="next entry-links">
+{% for id in project.tests %}<a href="../test.html#{{id}}">{{project.route_labels[loop.index0]}} · {{tests[id].gate}} →</a>{% endfor %}
+{% if project.board %}<a href="../results.html#{{project.board}}">View results · {{boards[project.board].checked|nice}} →</a>{% elif project.result_kind=='Board' %}<a href="{{project.result_url}}">Results board ↗</a>{% endif %}
+{% for id in related_tests[r.slug] %}<a href="../test.html#{{id}}">Different task set · {{tests[id].name}} →</a>{% endfor %}
+</div>{% endif %}
 {% if r.guide is defined %}
 {% set g=r.guide %}{% set a=g.aside %}
-<h1>{{g.title}}</h1>
 <div class="layout">
 <div class="prose">
-<p class="intro">{{g.lead}}</p>
+<h2 class="entry-question">{{g.title}}</h2>
+<p>{{g.lead}}</p>
 <p>{{g.context}}</p>
 <table id="comparison" aria-describedby="caption">
 <thead><tr>{% for h in g.table.columns %}<th scope="col">{{h}}</th>{% endfor %}</tr></thead>
@@ -27,7 +37,7 @@
 {% if a['items'] %}<dl>{% for label,definition in a['items'] %}<div><dt>{{label}}</dt><dd>{{definition}}</dd></div>{% endfor %}</dl>{% endif %}
 {% if a.demo is defined %}
 <fieldset><legend>Choose what the model has to predict.</legend>
-<div class="switch">
+<div class="switch" aria-live="polite">
 {% for mode in a.demo %}<input type="radio" name="split" id="mode{{loop.index}}"{% if loop.first %} checked{% endif %}><label for="mode{{loop.index}}">{{mode.label}}</label>{% endfor %}
 {% for mode in a.demo %}
 {% set holes=[1,4,8,13,22,29,30,35,36,45,50,53,55,63,69,72,76,80,89,95,96,98,111,118] if loop.first else range(48,72) %}
@@ -39,23 +49,14 @@
 </aside>
 </div>
 {% else %}
-<h1>{{r.question}}</h1>
+<h2 class="entry-question">{{r.question}}</h2>
 <div class="layout">
 <div class="prose"><h2>What the comparison showed</h2><p>{{r.finding}}</p>
 <h2>Where the evidence stops</h2><p>{{r.limit}}</p>
 <div class="trust"><h2>Before trusting a score</h2><p>{{r.check}}</p></div></div>
-<aside><div class="eyebrow">Community use</div><h2>{{r.uptake}}</h2>{% if r.design_note %}<p><b>{{r.design}}.</b> {{r.design_note}}</p>{% endif %}<p>{{r.basis}}</p><a class="small" href="../about.html#use">What these labels mean ↗</a></aside>
+<aside><div class="eyebrow">Community use</div><h2>{{r.uptake}}</h2>{% if r.design_note %}<p><b>{{r.design}}.</b> {{r.design_note}}</p>{% endif %}<p>{{r.basis}}</p><a class="small" href="../about.html#use">What these labels mean →</a></aside>
 </div>
 {% endif %}
-{% set project=project_for[r.slug] %}
-{% if project.edition_note %}<p class="hint">{{project.edition_note}}</p>{% endif %}
-{% if project.tests or project.board or related_tests[r.slug] %}
-<div class="next">
-{% for id in project.tests %}<a href="../test.html#{{id}}">{{project.route_labels[loop.index0]}} · {{tests[id].name if project.tests|length==1 else project.name}} →</a>{% endfor %}
-{% if project.board %}<a href="../results.html#{{project.board}}">See the dated comparison →</a>{% endif %}
-{% for id in related_tests[r.slug] %}<a href="../test.html#{{id}}">Different task set · {{tests[id].name}} →</a>{% endfor %}
-</div>{% endif %}
-{% for pair in pairs %}<a class="paired" href="../compare/{{pair.slug}}.html"><span class="eyebrow">Read together · {{by[pair.sides[0].record].name}}{% if by[pair.sides[0].record].name==by[pair.sides[1].record].name %} {{by[pair.sides[0].record].edition}} &amp; {{by[pair.sides[1].record].edition}}{% else %} &amp; {{by[pair.sides[1].record].name}}{% endif %}</span><b>{{pair.title}} →</b></a>{% endfor %}
 <details id="evidence"{% if r.format=='Brief' %} open{% endif %}><summary>Check the evidence <span class="summary-count">{{r.sources|length}} source{% if r.sources|length!=1 %}s{% endif %}</span></summary>
 <div class="notes"><div>{% if r.guide is defined %}{% for p in r.guide.notes %}<p>{{p}}</p>{% endfor %}{% else %}<p><b>{{r.event}}{% if r.reference_year %} · Companion paper {{r.reference_year}}{% endif %}</b></p><p>{{r.name}} · {{r.edition}}. The linked material can change. Check the cited edition before reusing a result.</p>{% endif %}</div>
 <ol>{% for s in r.sources %}<li><a href="{{s.url}}">{{s.title}}</a><small>{{s.role}}{% if s.year is defined %} · {{s.year}} · {{s.component}}{% if s.author_overlap=='Shared authors' %} · Shares authors with the original paper{% endif %}{% endif %}</small><small>{{s.locator}}</small></li>{% endfor %}</ol></div>
@@ -65,6 +66,7 @@
 <p>{{c.steward}}. {{r.name}} ({{r.edition}}). <em>Life Science Benchmarks</em>, v{{c.version}}. {{c.status}}. {{r.reviewed|nice}}. Original text · <a href="{{c.license}}">CC BY 4.0</a>.</p>
 <p>Record ID <code>{{r.identifier}}</code> · <a href="{{r.edam.uri}}">{{r.edam.label}} (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
 {% for item in r.changes|reverse %}<p>{{item.date|nice}} · {{item.note}}</p>{% endfor %}</details>
+{% for pair in pairs %}<a class="paired" href="../compare/{{pair.slug}}.html"><span class="eyebrow">Read together · {{by[pair.sides[0].record].name}}{% if by[pair.sides[0].record].name==by[pair.sides[1].record].name %} {{by[pair.sides[0].record].edition}} &amp; {{by[pair.sides[1].record].edition}}{% else %} &amp; {{by[pair.sides[1].record].name}}{% endif %}</span><b>{{pair.title}} →</b></a>{% endfor %}
 <div class="review">Editorial check {{r.reviewed|nice}} · {{r.review}}{% if r.slug in route %} <a href="../walkthrough.html#{{r.slug}}">Single-cell walkthrough →</a>{% endif %}</div>
 </article>
 {% if related %}<div class="next"><span>Read next</span>{% for other in related %}<a href="{{other.slug}}.html">{{other.name}}{% if other.name==r.name %} {{other.edition}}{% endif %} →</a>{% endfor %}</div>{% endif %}

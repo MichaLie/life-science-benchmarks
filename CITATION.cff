@@ -14,4 +14,4 @@ identifiers:
   - type: other
     value: "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
     description: "Stable catalogue identifier"
-abstract: "A curated field guide to biological benchmarks, results and interpretive limits. Community preview. Independent scientific review is pending."
+abstract: "A searchable catalogue of life science benchmarks, the tasks they measure, model and method results, and access conditions for testing tools. Community preview. Independent scientific review is pending."

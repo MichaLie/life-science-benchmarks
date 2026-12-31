@@ -18,11 +18,11 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast">
 <a class="brand" href="{{root}}index.html"><img src="{{root}}assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
-<nav aria-label="Main">{% for key,label in [('index','Search index'),('results','Compare'),('test','Test a tool'),('reading','Check a claim'),('basics','How it works'),('about','About & data')] %}
+<nav aria-label="Main">{% for key,label in [('index','Benchmarks'),('results','Results'),('test','Test a tool'),('about','About & data')] %}
 <a href="{{root}}{{key}}.html{% if key=="index" %}#catalogue{% endif %}"{% if nav==key %} aria-current="page"{% endif %}>{{label}}</a>
 {% endfor %}</nav>
 </header>
 <main id="main" class="wrap">{% block body %}{% endblock %}</main>
-<footer class="wrap"><div><strong>{{ c.title }}</strong> · {{ c.status }} v{{ c.version }} · {{ c.modified|nice }}<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="{{c.license}}">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
-<div class="footerlinks"><a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a><a href="{{root}}about.html#fair">FAIR status · preview</a><a href="{{root}}index.json">Index JSON</a><a href="{{root}}index.csv">Index CSV</a><a href="{{root}}about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+<footer class="wrap"><div><strong>{{ c.title }}</strong> · {{ c.status }} v{{ c.version }} · {{ c.modified|nice }}<br>Independent catalogue for life scientists. Scientific review pending.<br>Original writing and metadata · <a href="{{c.license}}">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a><a href="{{root}}index.html#learn">Learning resources</a><a href="{{root}}about.html#fair">FAIR status · preview</a><a href="{{root}}index.json">Index JSON</a><a href="{{root}}index.csv">Index CSV</a><a href="{{root}}about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
 </body></html>

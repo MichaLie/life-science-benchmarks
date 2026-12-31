@@ -35,7 +35,7 @@ def dump(obj):
     return json.dumps(obj,ensure_ascii=False,indent=2)+'\n'
 
 def art():
-    """A fixed schematic of 990 common and 10 rare cells for the opening puzzle."""
+    """A fixed schematic of 990 common and 10 rare cells for the accuracy example."""
     rand=random.Random(18)
     points=[]
     for cx,cy,sx,sy,rot,n,color in [(94,110,33,12,-.54,270,'#12677b'),
@@ -141,6 +141,12 @@ def build(base=''):
     audit.check(c,fw,specs,vocab)
     projects=list(directory.projects(specs,c,byslug,tests,boards,base,USE,vocab))
     project_for={key:p for p in projects for key in p['editions']}
+    test_project={key:p for p in projects for key in p['tests']}
+    # Existing area links share the finder with the more specific catalogue fields.
+    for label in {t['area'] for t in tests.values()} & {p['domain'] for p in test_project.values()}:
+        assert {k for k,t in tests.items() if t['area']==label} == {
+            k for k,p in test_project.items() if p['domain']==label
+        }, 'Ambiguous testing filter for '+label
     reading_for={key:p['editions'][0] for p in projects if p['editions'] for key in p['tests']}
     related_tests={key:s.get('related_tests',[]) for s in specs for key in s.get('editions',[])}
     index={k:c[k] for k in ('title','version','rights','modified','license','identifier')}
@@ -213,7 +219,7 @@ def build(base=''):
         if p['board']:
             parts.append(field_entity(boards[p['board']],'results'))
         return {'@id':p['identifier'],'@type':'CreativeWork','identifier':p['identifier'],
-                'name':p['name'],'url':p['record'],'description':p['question'],
+                'name':p['name'],'url':p['record'],'description':p['task'],
                 'about':[{'@type':'DefinedTerm','@id':uri,'name':label,
                           'inDefinedTermSet':{'@id':vocab['source']}}
                          for uri,label in zip(p['edam_uris'],p['edam_labels'])],
@@ -227,7 +233,7 @@ def build(base=''):
         distributions.append({'@type':'DataDownload','@id':base+path,'contentUrl':base+path,
             'encodingFormat':'application/json' if path.endswith('.json') else 'text/csv',
             'name':name,'license':licence,'contentSize':str((OUT/path).stat().st_size)+' bytes',DCAT+'downloadURL':{'@id':base+path}})
-    desc='A searchable index of life science benchmarks, tool tests and results, with guides to interpreting scores and evidence of reuse.'
+    desc='Find benchmarks by biological task. Check results for a model or method, see who can run each test and understand what a score means.'
     meta={'@context':CONTEXT,'@type':'Dataset','@id':c['identifier'],'identifier':c['identifier'],
           'name':c['title'],'url':base+'index.html','description':desc,'version':c['version'],
           'dateModified':c['modified'],'inLanguage':'en','creator':{'@type':'Person','name':c['steward']},
@@ -245,7 +251,7 @@ def build(base=''):
         pages.append(path)
         view=env.get_template(template).render(
             c=c,rows=rows,by=byslug,tests=tests,boards=boards,labels=ACCESS,route=ROUTE,projects=projects,
-            project_for=project_for,reading_for=reading_for,related_tests=related_tests,vocab=vocab,
+            project_for=project_for,test_project=test_project,reading_for=reading_for,related_tests=related_tests,vocab=vocab,
             unmapped=[p for p in projects if not p['edam_uris']],
             domains=sorted({r['domain'] for r in projects}),stages=sorted({r['stage'] for r in projects}),
             kinds=sorted({r['design'] for r in projects}),year=year,lenses=directory.LENSES,scorable=sorted(directory.SCORABLE),
@@ -281,9 +287,9 @@ def build(base=''):
         render('compare.html' if pair else path,path,nav='questions' if pair else section,
                title=title,metadata=page,description=aim,pair=pair,minutes=minutes)
 
-    teaching_page('results','Compare models and methods',
-                  'Read dated comparisons by task, see who ran each evaluation and visit the latest results.')
-    teaching_page('test','Test my own tool',
+    teaching_page('results','Model and method results',
+                  'Look up a model or method in selected comparisons, see who ran each evaluation and visit the full results.')
+    teaching_page('test','Testing options and access',
                   'Find datasets, scoring routes and access conditions for research tools and agents.')
     teaching_page('basics','How benchmarks work',
                   'Distinguish a benchmark from a leaderboard, recognise exposure to test questions and ask what remains hidden.',

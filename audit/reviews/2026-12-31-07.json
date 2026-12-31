@@ -1,0 +1,26 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Match the Open Problems label projection route to the published comparison.",
+  "limitations": "Documentation check only. Data and environment availability for a fresh run remain untested. Code release dates do not date the results page.",
+  "checks": {
+    "identity_and_version": "The public comparison is labelled v2.0.0. The v3.0.0 code release of 29 December 2026 has a different interface.",
+    "sources_and_corrections": "Read the v2.0.0 task tree and release, method contribution instructions, both versions of the results URL and the v3.0.0 release notes. The intermediate v2.1.0 code tag is also distinct from the board.",
+    "claims_and_limits": "The v2.0.0 examples use h5ad. The later tag changes storage and output interfaces. Passing interface tests alone provides no biological performance estimate.",
+    "access_and_rights": "The tagged task, guide and published comparison opened publicly. Existing data conditions apply. No installation, submission or new rights.",
+    "metadata_and_links": "The route UUID, method category, public gate and self-scoring classification remain unchanged. The primary URL now pins the code.",
+    "dependent_pages": "Reviewed the annotation project, testing route, comparison metrics, reading and access export mapping. The six-dataset QC values still belong to v2.0.0."
+  },
+  "records": {
+    "route/open-problems": {
+      "sha256": "b2c592bc865276920d193ebc13a363848efe97184be9c69dc364c46062dbdbed",
+      "source": "https://github.com/openproblems-bio/task_label_projection/tree/v2.0.0",
+      "identifier": "urn:uuid:7706012e-cbf2-5210-ad11-0aa0f68d6b72",
+      "locator": "Open Problems task_label_projection v2.0.0 README, Label projection, input definitions and metrics. Compare the public release at https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/ and the Breaking Changes at https://github.com/openproblems-bio/task_label_projection/releases/tag/v3.0.0 ."
+    }
+  }
+}

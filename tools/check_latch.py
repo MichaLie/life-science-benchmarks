@@ -15,7 +15,10 @@ def verify(board, source):
     included = [b for b in source['benchmarks']
                 if b['assessment'] == 'capabilities' and not b['excludeFromOverall']]
     weights = {b['id']: b['overallWeightEvaluationCount'] for b in included}
-    omitted, = [b['id'] for b in included if b['label'] == check['excluded']]
+    omissions = [b['id'] for b in included if b['label'] == check['excluded']]
+    if len(omissions) != 1:
+        raise ValueError('Expected exactly one benchmark with the excluded label')
+    omitted = omissions[0]
     if (len(weights) != len(included) or any(b['weight'] != 1 for b in included)
             or sum(weights.values()) != check['total_weight'] or weights[omitted] != check['excluded_weight']):
         raise ValueError('Check component weights and eligibility')

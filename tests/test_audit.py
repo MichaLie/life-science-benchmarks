@@ -109,6 +109,17 @@ class AuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'label mismatch'):
             directory.mapping({'slug':'invalid','editions':[r['slug']]},[r],self.vocab)
 
+    def test_task_descriptions_required_and_reviewed(self):
+        index=audit.read(build.OUT/'index.json')
+        row=index['projects'][0]
+        row.pop('task')
+        with self.assertRaises(ValidationError):
+            build.validate_index(index)
+        spec=self.specs[0]
+        spec['task']='A different description of the same benchmark.'
+        pending=audit.check(self.catalog,self.fw,self.specs,self.vocab,report=True)
+        self.assertEqual(set(pending),{'project/'+spec['slug']})
+
     def test_index_schema_rejects_unexplained_omission_and_duplicates(self):
         index=audit.read(build.OUT/'index.json')
         row=index['projects'][0]

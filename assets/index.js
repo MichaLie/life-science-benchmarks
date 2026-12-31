@@ -4,6 +4,11 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const form = $('#filters');
 
+// WebKit can leave focus on the document after a click on a radio label.
+// Keep the control ready for the next arrow key without jumping the page.
+for (const radio of $$('.switch input[type=radio]')){
+  radio.onchange=()=>radio.focus({preventScroll:true});
+}
 if($('#print'))$('#print').onclick=()=>window.print();
 function showSection(){
   const target=document.getElementById(location.hash.slice(1));
@@ -30,6 +35,69 @@ function matchExtra(text,q){
   const keys=terms(q);
   return keys.length && keys.every(k=>words.some(w=>w===k||(k.length>=3&&w.startsWith(k))));
 }
+// Name lookups use only the labels printed with scores, never a mention in prose.
+function matchesName(name, query) {
+  const words = s => s.toLowerCase().match(/[\p{L}]+|\d+(?:\.\d+)*/gu) || [];
+  const parts=words(query), label=words(name);
+  return parts.length>0 && parts.every(p=>label.some(w=>w===p||(/^\p{L}{3}/u.test(p)&&w.startsWith(p))));
+}
+
+if ($('#lookup')) {
+  const lookup=$('#lookup'), input=lookup.elements.q;
+  const clear=$('#clear-lookup'), links=$('#matching-boards'), sources=$('#sources');
+  // Keep the complete table and setup visible. One protein appears in both assay views.
+  const groups=$$('.board').map(section=>({
+    section,
+    rows:Array.from(section.querySelectorAll('.numbers tbody tr, .stripe'))
+  })).filter(group=>group.rows.length);
+  function lookupName(update) {
+    const q=input.value.trim();
+    clear.hidden=!q;
+    links.replaceChildren();
+    for (const {section,rows} of groups) {
+      const names=new Set();
+      for (const row of rows) {
+        const label=row.firstElementChild.textContent;
+        const found=!!q && matchesName(label,q);
+        row.classList.toggle('match',found);
+        if(found)names.add(label);
+      }
+      if(!names.size)continue;
+      const a=document.createElement('a');
+      a.href='#'+section.id;
+      a.textContent=section.dataset.title+' →';
+      links.append(a);
+    }
+    const count=links.childElementCount;
+    $('#matches').textContent=!q?'':count?
+      'Matches in '+count+(count===1?' comparison.':' comparisons.')+' Open a comparison for the highlighted rows. Other results may appear on the full boards.':
+      'No match in the selected rows. The full results may include this name.';
+    sources.open=!!q&&!count;
+    $('#all-comparisons').hidden=!!q;
+    if(update){
+      const search=q?'?'+new URLSearchParams({q}):'';
+      try {history.replaceState(null,'',location.pathname+search)} catch {}
+    }
+  }
+  const restore=()=>{
+    input.value=new URLSearchParams(location.search).get('q')||'';
+    lookupName(false);
+    if(location.hash==='#sources')sources.open=true;
+  };
+  input.oninput=()=>lookupName(true);
+  lookup.onsubmit=e=>{e.preventDefault();lookupName(true)};
+  clear.onclick=()=>{input.value='';sources.open=false;lookupName(true);input.focus()};
+  window.addEventListener('pageshow',restore);
+  window.addEventListener('popstate',restore);
+  restore();
+}
+
+const searchForm=form || $('#finder') || $('#lookup');
+if(searchForm)document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.isContentEditable&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){
+    e.preventDefault();searchForm.elements.q.focus();
+  }
+});
 // Lessons are suggestions, never extra rows in the result count or export.
 function suggestReading(query) {
   const box=$('#more-results');
@@ -56,6 +124,12 @@ if (form) {
   const [boards,tests]=JSON.parse($('#extras-data').textContent);
   const elements = $$('#rows li');
   const lenses = $$('.quick button');
+  const more = $('.more'), advanced = $('#advanced');
+  function expand(show){
+    advanced.hidden=!show;
+    more.setAttribute('aria-expanded',String(show));
+  }
+  more.onclick=()=>expand(advanced.hidden);
   const sort = $('#sort');
   const cols = ['q','domain','stage','design','uptake','when','access','gate','tool','result_kind'];
   const normalize = s => String(s).toLowerCase().normalize('NFD')
@@ -80,13 +154,13 @@ if (form) {
   const filler = new Set('a an the do does did have had is are was were can could would should what which how why when where my your i we to in for on and at of with or if it be you from that this will has help find deal compare any there up by as'.split(' '));
   // Keep URLs and administrative fields out of prose. AI, GO and F1 should not
   // match a domain name, a verb in a paragraph or a few characters in a UUID.
-  const index = data.map(r => {
+  const index = data.map((r,i) => {
     const readings=r.editions.map(key=>editions.get(key));
     const routes=r.tests.map(key=>tests[key]);
     const b=boards[r.board];
     const tags=[r.name,r.slug,r.stage,r.domain,r.access,r.result_kind,r.edam_labels,r.tools];
     if(['Agent evaluation','Model evaluation'].includes(r.stage))tags.push('AI','artificial intelligence');
-    const text=[r.question,r.design,r.route_labels];
+    const text=[r.task,r.question,r.design,r.route_labels];
     const ids=[r.identifier,...r.member_ids,...r.edam_uris];
     const years=new Set(r.report_years);
     for(const e of readings) {
@@ -108,8 +182,11 @@ if (form) {
       ids.push(b.source,...(b.evidence||[]).map(s=>s[1]));
       if(b.updated)years.add(Number(b.updated.slice(0,4)));
     }
+    const snapshot=elements[i].querySelector('.paths-cell a[href^="results.html#"]');
+    const rows=b?.rows || (r.slug==='proteingym'?readings[0].guide.table.rows:[]);
     return {
       readings, routes, years, ids:ids.map(x=>x.toLowerCase()),
+      names:rows.map(row=>row[0]),snapshot,base:snapshot?.getAttribute('href'),
       tags:new Set([...tokenize(flatten(tags)),tokenize(r.name).join('')]),
       words:new Set(tokenize(flatten(text)))
     };
@@ -184,9 +261,13 @@ if (form) {
       try {history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash);}
       catch { /* Restricted file viewers can still filter in memory. */ }
     }
-    const search=makeSearch(params.get('q')||'');
-    const rows=data.map((r,i)=>({r,i,score:search(r,i)}));
-    sort.options[0].textContent=params.has('q')?'Best match':'Guide order';
+    const q=params.get('q')||'';
+    const search=makeSearch(q);
+    const rows=data.map((r,i)=>{
+      const named=!!q && index[i].names.some(name=>matchesName(name,q));
+      return {r,i,named,score:named?Math.max(1,search(r,i)):search(r,i)};
+    });
+    sort.options[0].textContent=params.has('q')?'Best match':'Catalogue order';
     const when=params.get('when');
     const chosenYear=when||(params.get('q')||'').match(/\b(?:19|20)\d{2}\b/)?.[0];
     const access=params.get('access');
@@ -199,7 +280,6 @@ if (form) {
       (access==='scorable'?scorable.has(t.access):t.access===access));
     const matches = ({r,i,score}) => score>=0 &&
       ['domain','stage','design','uptake','result_kind'].every(k=>!params.has(k)||params.get(k)===r[k]) &&
-      (!hasTestFilter||index[i].routes.some(matchRoute)) &&
       (!when||index[i].readings.some(e=>when===String(e.report_year)||
         (when===e.event&&(!e.report_year||String(e.report_year)===form.dataset.year))));
     const newest = r=>Math.max(0,...r.report_years);
@@ -213,24 +293,32 @@ if (form) {
     }[sort.value];
     if(cmp)rows.sort((a,b)=>cmp(a.r,b.r)||a.i-b.i);
     else rows.sort((a,b)=>b.score-a.score || a.i-b.i);
-    const candidates=rows.filter(matches);
+    const pool=rows.filter(matches);
+    const candidates=pool.filter(({i})=>!hasTestFilter||index[i].routes.some(matchRoute));
     filtered=candidates.filter(({r})=>r.lenses.includes(lens));
     const visible=new Set(filtered.map(e=>e.i));
     const list=$('#rows');
-    for (const {i} of rows) {
+    for (const [position,{i}] of rows.entries()) {
       const node=elements[i];
       node.hidden=!visible.has(i);
-      list.append(node);
+      if(list.children[position]!==node)list.insertBefore(node,list.children[position]);
     }
     const n=filtered.length;
     for(const btn of lenses){
       btn.setAttribute('aria-pressed',String(lens===btn.dataset.lens));
-      btn.querySelector('b').textContent=candidates.filter(({r})=>r.lenses.includes(btn.dataset.lens)).length;
+      const count=candidates.filter(({r})=>r.lenses.includes(btn.dataset.lens)).length;
+      btn.querySelector('b').textContent=count;
+      // Choosing documented reuse can itself clear a conflicting uptake filter.
+      btn.disabled=!count && !!btn.dataset.lens && lens!==btn.dataset.lens&&!conflict(btn.dataset.lens);
     }
     for(const [a,path,hash] of readingLinks){
       a.setAttribute('href',path+(query?'?from='+encodeURIComponent(query):'')+(hash?'#'+hash:''));
     }
-    suggestReading(params.get('q')||'');
+    suggestReading(q);
+    const lookup=$('#lookup-tip');
+    const named=rows.some(row=>row.named);
+    lookup.hidden=!q||!!n&&!named;
+    lookup.querySelector('a').href='results.html?'+new URLSearchParams({q});
     $('#results').textContent=(n===rows.length?n:n+' of '+rows.length)+' entries';
     $('#empty').hidden=!!n||!$('#more-results').hidden;
     $('#test-tip').hidden=lens!=='test'||!n;
@@ -238,7 +326,8 @@ if (form) {
     $('#methods').hidden=!!tool||!filtered.some(({r})=>r.tools.includes('Method or server'));
     $('.column-labels').hidden=!n;
     $('.bar .tools').hidden=!n;
-    if(!push&&cols.slice(1).some(k=>params.has(k)))$('.advanced').open=true;
+    if(!push&&($$('.advanced select').some(el=>params.has(el.name))||
+        $$('.advanced button').some(btn=>btn.dataset.lens===lens)))expand(true);
     const hintLink=$('#resource-hint');
     const resource=outward.find(([re])=>re.test(params.get('q')||''));
     hintLink.hidden=!!n||!resource;
@@ -255,19 +344,25 @@ if (form) {
     if(lens==='recent')messages.push('Most recent additions to the index · v'+data.find(r=>r.lenses.includes('recent')).since+'. Publication dates may be earlier.');
     if(lens==='compare')messages.push('Snapshots show a dated comparison. Boards open the source. Provider links show results reported by model developers.');
     if(terms(params.get('q')||'').includes('omicsbench'))messages.push('Check the organisation. Several projects use almost the same name.');
-    const selected=cols.slice(1).map(k=>form.elements[k]).filter(el=>el.value).map(el=>el.selectedOptions[0].textContent);
+    const selected=$$('.advanced select').filter(el=>el.value).map(el=>el.selectedOptions[0].textContent);
+    const hiddenView=$('.advanced button[aria-pressed=true]');
+    if(hiddenView)selected.push(hiddenView.firstChild.textContent.trim());
+    if(hasTestFilter){
+      const excluded=pool.filter(({r})=>!r.tests.length).length;
+      messages.push('Tool and scoring filters cover documented testing routes only.'+
+        (excluded?' '+excluded+(excluded===1?' entry has':' entries have')+' no route listed.':''));
+    }
     if(/\b(?:19|20)\d{2}\b/.test(params.get('q')||''))messages.push('Search includes editions, citations and board updates. Use Report date for the year a guide or brief covers.');
     if(selected.length)messages.push(selected.join(' · '));
     if(showUse)messages.push('Multiple reuse studies means at least two cited applications. Authors and versions may overlap. Unassessed entries may also be widely used.');
     if(when||['latest','oldest'].includes(sort.value))messages.push('Dates refer to reports covered in guides and briefs. Entries without a report date sort last.');
     hint.textContent=messages.join(' ');
     hint.hidden=!messages.length;
-    for(const {i,r} of filtered){
+    for(const {i,r,named} of filtered){
       const el=elements[i];
+      const {snapshot,base}=index[i];
+      if(snapshot)snapshot.setAttribute('href',named?base.replace('#','?'+new URLSearchParams({q})+'#'):base);
       const options=el.querySelectorAll('.test-option');
-      options.forEach(option=>{
-        option.querySelector('span').hidden=lens!=='test'&&!hasTestFilter;
-      });
       // Keep every route and edition visible, but open the one the reader asked for.
       const title=el.querySelector('.record-name');
       const readings=el.querySelectorAll('.paths-cell:last-child a');
@@ -280,7 +375,9 @@ if (form) {
       let target=reading||test||result;
       if(lens==='compare'||(params.has('result_kind')&&lens!=='test'&&lens!=='guides'))target=result;
       else if(lens==='test'||(hasTestFilter&&lens!=='guides'))target=test;
+      else if(named&&!lens&&!when&&snapshot)target=snapshot;
       title.setAttribute('href',target.getAttribute('href'));
+      title.setAttribute('aria-label',r.name+' · '+target.textContent.trim()+(target.protocol==='https:'&&target.origin!==location.origin?' · external source':''));
       const note=el.querySelector('.detail-note');
       const info=[];
       if(params.has('design'))info.push(r.design);
@@ -290,11 +387,11 @@ if (form) {
   }
   $('#methods').onclick=()=>{
     form.elements.tool.value='Method or server';
-    $('.advanced').open=true; refresh(); form.elements.tool.focus({preventScroll:true});
+    refresh(); form.elements.tool.focus({preventScroll:true});
   };
   $('#scorable').onclick=()=>{
     form.elements.access.value='scorable';
-    $('.advanced').open=true; refresh(); form.elements.access.focus({preventScroll:true});
+    refresh(); form.elements.access.focus({preventScroll:true});
   };
   function reset(){
     form.reset(); sort.value=''; lens='';refresh();form.elements.q.focus({preventScroll:true});
@@ -314,11 +411,6 @@ if (form) {
   };
   window.addEventListener('popstate',restore);
   window.addEventListener('pageshow',restore);
-  document.addEventListener('keydown',e=>{
-    if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){
-      e.preventDefault();form.elements.q.focus();
-    }
-  });
   $('#export').onclick=()=>{
     const fields=JSON.parse($('#export-cols').textContent);
     const quote=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
@@ -351,7 +443,7 @@ window.addEventListener('afterprint',()=>shut.forEach(el=>el.open=false));
 if($('#finder')){
   const finder=$('#finder');
   const fields=['q','area','tool','access','gate'];
-  const tests=$$('.testitem').map(item=>({item,text:[item.id,item.dataset.identifier,item.dataset.area,
+  const tests=$$('.testitem').map(item=>({item,text:[item.id,item.dataset.identifier,item.dataset.area,item.dataset.domain,
     item.dataset.tool,item.dataset.access,item.dataset.keywords,item.textContent].join(' ')}));
   function filterTests(update){
     const params=new URLSearchParams();
@@ -362,7 +454,8 @@ if($('#finder')){
     const q=params.get('q');
     let n=0;
     for(const {item,text} of tests){
-      const match=fields.slice(1).every(k=>!params.has(k)||params.get(k)===item.dataset[k]);
+      const match=fields.slice(1).every(k=>!params.has(k)||params.get(k)===item.dataset[k]||
+        (k==='area'&&params.get(k)===item.dataset.domain));
       item.hidden=!match||!!(q&&!matchExtra(text,q));
       if(!item.hidden)n++;
     }
@@ -393,11 +486,6 @@ if($('#finder')){
   finder.oninput=()=>filterTests(true);
   finder.onsubmit=e=>{e.preventDefault();filterTests(true)};
   $('#clear-tests').onclick=()=>{finder.reset();filterTests(true);finder.elements.q.focus()};
-  document.addEventListener('keydown',e=>{
-    if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){
-      e.preventDefault();finder.elements.q.focus();
-    }
-  });
   window.addEventListener('popstate',restoreTests);
   window.addEventListener('hashchange',restoreTests);
   restoreTests();

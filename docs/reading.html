@@ -16,11 +16,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast">
 <a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
-<nav aria-label="Main"><a href="index.html#catalogue">Search index</a>
-<a href="results.html">Compare</a>
+<nav aria-label="Main"><a href="index.html#catalogue">Benchmarks</a>
+<a href="results.html">Results</a>
 <a href="test.html">Test a tool</a>
-<a href="reading.html" aria-current="page">Check a claim</a>
-<a href="basics.html">How it works</a>
 <a href="about.html">About &amp; data</a>
 </nav>
 </header>
@@ -32,10 +30,11 @@
 <section id="rare" class="rare">
 <div class="eyebrow">One minute &nbsp; / &nbsp; Invented example</div>
 <h2>99% accurate. Did it find any rare cells?</h2>
+<img src="assets/clusters.svg" width="425" height="178" alt="The ten rare cells form a small cluster beside 990 common cells.">
 <p>There are 990 common cells and 10 rare ones. Two methods each label 990 cells correctly. You want to study the rare cells. Would you be equally happy with either method?</p>
 <fieldset>
 <legend>Choose a method to see its mistakes</legend>
-<div class="switch">
+<div class="switch" aria-live="polite">
 <input id="rare-a" type="radio" name="rare" checked><label for="rare-a">Method A · 99%</label>
 <input id="rare-b" type="radio" name="rare"><label for="rare-b">Method B · 99%</label>
 <div class="demo rare-1">
@@ -57,7 +56,7 @@
 <fieldset><legend>Try a different shortlist</legend>
 <label for="n">Markers reported <output id="size" for="n">40</output></label>
 <input type="range" min="10" max="100" step="1" value="40" id="n">
-<div class="metrics"><div><b id="precision">25%</b> Precision <small id="frac">10 of 40 reported</small></div><div><b>83.3%</b> Recall <small>10 of 12 reference markers</small></div></div>
+<div class="metrics"><div aria-live="polite" aria-atomic="true"><b id="precision">25%</b> Precision <small id="frac">10 of 40 reported</small></div><div><b>83.3%</b> Recall <small>10 of 12 reference markers</small></div></div>
 <small>Illustrative counts. The ten matches and twelve reference markers stay fixed. A marker absent from the reference may still warrant investigation.</small>
 </fieldset></form>
 <div class="worksheet"><p><b>Try it on paper.</b> If you report 40 markers and ten match the reference, precision is 10/40 = 25%. Recall is 10/12 = 83.3%.</p><p>Suppose you report only 20 markers and keep all ten matches. Which number moves?</p><p class="small">Answer · Precision doubles to 50%. Recall stays at 83.3%.</p></div>
@@ -72,6 +71,6 @@
 <div class="trust"><h2>A sentence to take to lab meeting</h2><p>“On these samples, with this information available, the method did better than this alternative at this particular job. Here is what we still need to check in our study.”</p></div>
 <p><a href="walkthrough.html">Try the single-cell walkthrough →</a></p>
 </article></main>
-<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.7.0 · 31 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
-<div class="footerlinks"><a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a><a href="about.html#fair">FAIR status · preview</a><a href="index.json">Index JSON</a><a href="index.csv">Index CSV</a><a href="about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.7.0 · 31 Dec 2026<br>Independent catalogue for life scientists. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a><a href="index.html#learn">Learning resources</a><a href="about.html#fair">FAIR status · preview</a><a href="index.json">Index JSON</a><a href="index.csv">Index CSV</a><a href="about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
 </body></html>

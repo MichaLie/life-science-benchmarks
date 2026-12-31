@@ -16,21 +16,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast">
 <a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="35" alt="">Life Science Benchmarks</a>
-<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Search index</a>
-<a href="../results.html">Compare</a>
+<nav aria-label="Main"><a href="../index.html#catalogue" aria-current="page">Benchmarks</a>
+<a href="../results.html">Results</a>
 <a href="../test.html">Test a tool</a>
-<a href="../reading.html">Check a claim</a>
-<a href="../basics.html">How it works</a>
 <a href="../about.html">About &amp; data</a>
 </nav>
 </header>
-<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark index</a> <span>Single-cell biology &nbsp; / &nbsp; Prediction</span></div>
+<main id="main" class="wrap"><div class="back"><a href="../index.html#catalogue" id="back">← Benchmark catalogue</a> <span>Single-cell biology &nbsp; / &nbsp; Prediction</span></div>
 <article class="sheet">
-<div class="byline"><strong>Virtual Cell Challenge 2026</strong><span>Report · 2026</span><span>Guide</span></div>
-<h1>How many of your ten genes will hold up?</h1>
+<div class="byline"><span>Report · 2026</span><span>Guide</span></div>
+<h1>Virtual Cell Challenge 2026</h1>
+<p class="intro entry-task">Models predict how gene expression changes after a perturbation. The 2025 and 2026 challenges use different tasks and scores.</p>
 <div class="layout">
 <div class="prose">
-<p class="intro">You can afford to follow up ten genes after a knockdown. “The winning model scored 0.44,” a colleague says. “Does that mean four or five of its picks will pan out?”</p>
+<h2 class="entry-question">How many of your ten genes will hold up?</h2>
+<p>You can afford to follow up ten genes after a knockdown. “The winning model scored 0.44,” a colleague says. “Does that mean four or five of its picks will pan out?”</p>
 <p>The leaderboard can’t tell you that. The score averages six measures across three human cell lines. Two of them tell very different stories.</p>
 <table id="comparison" aria-describedby="caption">
 <thead><tr><th scope="col">What did the prediction get right?</th><th scope="col">Winner’s score</th></tr></thead>
@@ -46,7 +46,7 @@
 <h2 id="closer">“It didn’t replicate.” Did it?</h2>
 <p>Split the cells at random. One gene’s expression rises in both halves. In one, the change falls just short of statistical significance.</p><p>On the plot you can see how close your gene came. On the list, it’s gone.</p><p>Arc ran that comparison across six cell lines.</p><dl><div><dt>93–95%</dt><dd>For genes significant in one half, how often did the other half agree on direction?</dd></div><div><dt>35–43%</dt><dd>Of the genes significant in either half, how many appeared on both lists?</dd></div></dl><p>The winning model flagged too many genes. On separate validation lines it called about 500 genes significant per target. Experimental medians ranged from 22 to 44.</p></aside>
 </div>
-<a class="paired" href="../compare/cell-lines.html"><span class="eyebrow">Read together · Virtual Cell Challenge 2025 &amp; 2026</span><b>Will a prediction travel to a new cell line? →</b></a><details id="evidence"><summary>Check the evidence <span class="summary-count">3 sources</span></summary>
+<details id="evidence"><summary>Check the evidence <span class="summary-count">3 sources</span></summary>
 <div class="notes"><div><p>What teams saw. Arc supplied control cells and the targets for each line. “Zero-shot” describes what Arc released. Teams could use external data. An earlier public screen had even covered 21 targets in U-87MG, one of the three test lines. Teams predicted 400 cell profiles per knockdown. The scoring excluded the target gene itself.</p><p>FlowState took second place using public data. It scored slightly higher than the winner on PDS (0.8363) and just below the mean reference on Jaccard (−0.0018). The two teams used different methods, so their rankings cannot isolate the value of private data.</p><p>Which lines? AC16, MOLM13 and U-87MG determined the final ranking. The overprediction example comes from the separate validation lines Cal-33, HeLa and Jurkat. On those lines the ten leading entries also captured little of the response specific to each line. Arc reports slopes of 0.02–0.13 for that component, compared with 1.02 for a split-half reference.</p><p>Which numbers can I compare? BioInsight AI Lab scored 0.4399 overall. The two numbers in the table are normalised test scores. Neither is a percentage of genes recovered. The percentages in the sidebar describe the experimental data themselves across all six lines.</p><p>Arc used five random splits. Direction agreement counts calls where the other half had a defined, nonzero change. The raw Jaccard index divides the number of genes shared by the two lists by the number on either list, counting each gene once. The reported range covers the line averages. Testing a ranked shortlist in a new experiment is a suggested check. The conversation is illustrative.</p></div>
 <ol><li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">Virtual Cell Challenge 2026: Winners and Wrap-Up</a><small>Primary comparison</small><small>What we asked this year, The six metrics, Results (both tables), Where models fell short.</small></li><li><a href="https://doi.org/10.64898/2026.11.17.767214">Model evaluation metrics of Virtual Cell Challenge 2026</a><small>Scoring methods</small><small>§§2.1–2.2, 3.2, 4.2 Fig. 4.2, §§5.2–5.4, discussion pp. 14–15, Supplementary Notes 1–2.</small></li><li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up">Virtual Cell Challenge 2025 Wrap-Up: Winners and Reflections</a><small>Context</small><small>Sections 3–5, especially “The Generalist Prize” and “PDS Behaviors”.</small></li></ol></div>
 </details>
@@ -54,9 +54,9 @@
 <p>Michaela Liegertová. Virtual Cell Challenge (2026). <em>Life Science Benchmarks</em>, v0.7.0. Community preview. 12 Dec 2026. Original text · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Record ID <code>urn:uuid:4a67d444-1598-4729-af32-12de21fbf286</code> · <a href="http://edamontology.org/topic_4028">Single-cell sequencing (EDAM)</a> · <a href="../catalog.json">Catalogue</a></p>
 <p>12 Dec 2026 · v0.2.0 · Added searchable terms.</p><p>12 Dec 2026 · First local edition. Scientific sign-off pending.</p></details>
-<div class="review">Editorial check 12 Dec 2026 · Editorial draft <a href="../walkthrough.html#virtual-cell-2026">Single-cell walkthrough →</a></div>
+<a class="paired" href="../compare/cell-lines.html"><span class="eyebrow">Read together · Virtual Cell Challenge 2025 &amp; 2026</span><b>Will a prediction travel to a new cell line? →</b></a><div class="review">Editorial check 12 Dec 2026 · Editorial draft <a href="../walkthrough.html#virtual-cell-2026">Single-cell walkthrough →</a></div>
 </article>
 <div class="next"><span>Read next</span><a href="virtual-cell-2025.html">Virtual Cell Challenge 2025 →</a><a href="cellbench.html">CellBench →</a><a href="scib.html">scIB →</a></div></main>
-<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.7.0 · 31 Dec 2026<br>Independent guide for researchers and the ELIXIR community. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
-<div class="footerlinks"><a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
+<footer class="wrap"><div><strong>Life Science Benchmarks</strong> · Community preview v0.7.0 · 31 Dec 2026<br>Independent catalogue for life scientists. Scientific review pending.<br>Original writing and metadata · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/MichaLie/life-science-benchmarks">GitHub</a> · <a href="https://github.com/MichaLie/life-science-benchmarks/issues/new">Suggest a correction</a></div>
+<div class="footerlinks"><a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a><a href="../index.html#learn">Learning resources</a><a href="../about.html#fair">FAIR status · preview</a><a href="../index.json">Index JSON</a><a href="../index.csv">Index CSV</a><a href="../about.html#changes">Changes</a><a href="#top">Top ↑</a></div></footer>
 </body></html>

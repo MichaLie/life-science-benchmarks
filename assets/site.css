@@ -29,8 +29,8 @@ h1 { font-size: clamp(32px, 3.2vw, 44px); letter-spacing: normal }
 h2 { font-size: clamp(23px, 2.15vw, 29px) }
 h3 { font-size: 21px }
 b,strong { font-weight: 650 }
-em,i { font-style: normal }
-em { font-weight: 600 }
+.pic i,.stripe i,.rare-dots i { font-style: normal }
+h1,h2 { letter-spacing: -.018em }
 p,dd { text-wrap: pretty }
 p+p { margin-top: 1em }
 a,.text-btn { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: #87afb8 }
@@ -48,13 +48,13 @@ code { font: 14px/1.5 ui-monospace,Menlo,monospace; overflow-wrap: anywhere }
 small,.small,.quiet,.footnote,.review,.duration,.print-credit,.hint { font-size: 15px; line-height: 1.55; color: var(--muted) }
 small,.small { display: block }
 .eyebrow,.byline,.stamp,.column-labels,.badge { color: var(--link); font-size: 15px; font-weight: 600; line-height: 1.5 }
-.mast,nav,.brand,footer,.footerlinks,.line,.tools,.bar,.count,.back,.byline,.next,.downloads,
-.review,.metrics,.shelf,.shelf>div,.bridges,.jump,.sources,.testlinks,.source-row,.stamp,.trail,.explain {
+.mast,nav,.brand,footer,.footerlinks,.viewbar,.tools,.bar,.count,.back,.byline,.next,.downloads,
+.review,.metrics,.bridges,.jump,.sources,.testlinks,.source-row,.stamp,.trail,.explain {
   display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px
 }
-.mast,footer,.bar,.line,.back,.review,.shelf,.stamp,.explain { justify-content: space-between }
+.mast,footer,.bar,.viewbar,.back,.review,.stamp,.explain { justify-content: space-between }
 .mast { border-bottom: 1px solid var(--line); padding-block: 18px }
-.brand,nav a,.record,.back a,.next a,.doors a,.puzzle,.path-list a,.paired { text-decoration: none }
+.brand,nav a,.record,.back a,.next a,.path-list a,.paired { text-decoration: none }
 .brand { color: var(--ink); font-size: 21px; font-weight: 650; line-height: 1.3; gap: 10px }
 .brand img { width: 32px; height: auto }
 nav { font-size: 15px; gap: 4px clamp(15px,2.1vw,32px); font-weight: 500 }
@@ -67,43 +67,44 @@ footer.wrap { margin-top: 54px; border-top: 1px solid var(--line); padding: 24px
 .next a,.back a { font-weight: 550 }
 .footnote { padding-block: 20px 4px; max-width: 96ch }
 
-/* Opening example and the three decisions */
-.hero {
-  display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);
-  gap: 6%; align-items: center; padding: clamp(34px,3.2vw,48px) 0;
-}
-.hero h1 { font-size: clamp(32px,3.4vw,48px); margin: 9px 0 16px; line-height: 1.2 }
-.hero h1 em { color: var(--link); font-weight: inherit; white-space: nowrap }
-.hero p { font-size: clamp(17px,1.35vw,19px); line-height: 1.62; max-width: 63ch }
-.hero p strong { color: var(--ink) }
-.puzzle { text-align: center; align-self: center; font-size: 16px; line-height: 1.55; color: var(--body) }
-.puzzle img { width: 100%; max-width: 415px; height: auto; margin: 0 auto 5px; display: block }
-.puzzle b { color: var(--alert) }
-.puzzle i { color: var(--link); margin-left: 2px }
-.puzzle:hover span { text-decoration: underline }
-.doors {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
-  background: var(--wash); padding: 27px 0; border-radius: 6px
-}
-.doors a { display: block; padding: 0 clamp(20px,2.15vw,32px); color: var(--body) }
-.doors a+a { border-left: 1px solid #d4e2e8 }
-.doors h2 { display: flex; justify-content: space-between; align-items: center; gap: 9px; font-size: clamp(18px,1.45vw,21px); color: var(--link); line-height: 1.35 }
-.doors h2 span,.arrow { font-size: 21px; font-weight: 400; line-height: 1; color: var(--link) }
-.doors a:hover h2,.path-list a:hover h2,.paired:hover b { color: var(--active); text-decoration: underline }
-.doors p { font-size: 16px; margin-top: 8px; line-height: 1.55; max-width: 40ch }
-.shelf { font-size: 15px; margin: 20px 0 42px }
-.shelf>div { gap: 10px clamp(12px,2vw,30px) }
-.fair-label { font-weight: 600; text-decoration: none }
-.fair-label span { font-weight: 400; color: var(--muted) }
-.fair-label:hover { text-decoration: underline }
+/* Start with the catalogue and its two lookups. */
+.hero { padding: clamp(24px,2.4vw,36px) 0 24px }
+.hero h1 { margin: 4px 0 8px; line-height: 1.18 }
+.hero p { font-size: clamp(17px,1.35vw,19px); line-height: 1.5 }
+.hero .eyebrow span { color: var(--muted); font-weight: 400 }
+.path-list a:hover h2,.paired:hover b { color: var(--active); text-decoration: underline }
+.arrow { font-size: 21px; font-weight: 400; line-height: 1; color: var(--link) }
+.learning { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 24px }
+.learning h2 { font-size: 19px }
+.learning .jump { margin-top: 10px }
+.rare img { width: min(100%, 400px); height: auto; margin: 12px auto; display: block }
 
 /* Index and search */
-.line { align-items: baseline; margin-bottom: 17px }
-.line h2 { font-size: 27px }
-#filters { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 20px; align-items: start; position: relative }
+.viewbar { grid-column: 1/-1; border-bottom: 1px solid var(--line); gap: 5px 16px }
+.viewbar a { font-size: 14px; padding: 5px 0 }
+#filters { display: grid; grid-template-columns: minmax(0,1fr) 185px 170px 185px 114px; gap: 8px 12px; align-items: start }
+#filters select { padding: 0 8px }
+#lookup-tip { margin-top: 15px; line-height: 1.55 }
+#lookup-tip a { margin-right: 10px; font-weight: 600 }
+#lookup { margin-top: 20px; display: flex; gap: 0 20px; flex-wrap: wrap; align-items: center; max-width: 840px }
+#lookup .find { flex: 1; min-width: min(100%,300px) }
+#lookup button { padding: 9px 0; font-size: 15px }
+#matches,#matching-boards { width: 100%; font-size: 16px }
+#matches:not(:empty) { margin-top: 16px }
+#matching-boards { display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 600 }
+#matching-boards:not(:empty) { margin-top: 8px }
+.all-boards { border: 0; margin-top: 3px; max-width: var(--column) }
+.all-boards summary { width: fit-content; padding-block: 10px }
+.all-boards h2 { font-size: 16px; margin-top: 16px }
+.all-boards .jump { margin: 5px 0 12px; gap: 6px 20px }
+.all-boards+.jump { margin-top: 8px }
+.numbers tr.match>*,.stripe.match { background: var(--tint) }
+.numbers tr.match th,.stripe.match { box-shadow: inset 3px 0 var(--link); padding-left: 12px }
+.numbers tr.match th,.stripe.match b:first-child { font-weight: 700 }
+
 .find,#filters select,#finder select {
   display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; background: #fff;
-  border: 1px solid #96aeb9; border-radius: 5px; padding: 0 14px; height: 48px; font-size: 16px; text-overflow: ellipsis
+  border: 1px solid #6c8794; border-radius: 5px; padding: 0 14px; min-height: 48px; font-size: 16px; text-overflow: ellipsis
 }
 .find input { padding: 0; width: 100%; min-width: 0; outline: none; border: 0; background: transparent; text-overflow: ellipsis }
 .find svg { color: var(--link); flex: none }
@@ -117,19 +118,17 @@ summary::after { content: '+'; margin-left: auto; font-size: 21px; font-weight: 
 details[open] summary::after { content: '−' }
 details[open] { padding-bottom: 22px }
 .summary-count { font-weight: 400; color: var(--muted); font-size: 15px }
-.advanced,.advanced[open] { border: 0; margin: 0; padding: 0 }
-.advanced summary { height: 48px; padding-block: 0; font-size: 16px }
-.advanced>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 14px }
-.advanced[open] { grid-column: 1/-1 }
-.advanced[open] summary { position: absolute; right: 0; top: 0 }
-#filters:has(.advanced[open]) .find { grid-column: 1/-1; width: calc(100% - 152px) }
-.advanced[open]>div { margin-top: 0 }
-.quick { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 0 clamp(16px,2.55vw,36px) }
+.more { min-height: 48px; font-size: 16px; color: var(--link); display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 600; line-height: 1.3 }
+.more::after { content: '+'; font-size: 21px; font-weight: 400 }
+.more[aria-expanded=true]::after { content: '−' }
+.advanced { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; padding: 12px 14px 0; background: var(--note) }
+.quick { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px clamp(16px,2.25vw,32px) }
 .quick button { font-size: 16px; line-height: 1.45; color: var(--muted); padding-block: 9px; border-bottom: 2px solid transparent }
-.quick button:hover,.quick button[aria-pressed=true] { border-color: var(--link); color: var(--link) }
+.quick button:enabled:hover,.quick button[aria-pressed=true] { border-color: var(--link); color: var(--link) }
 .quick button[aria-pressed=true] { font-weight: 600 }
+.quick button:disabled { opacity: 1; color: #647580; border-color: transparent; font-weight: 400 }
 .quick b { font-size: .92em; font-weight: 500; margin-left: 3px }
-.bar { margin: 18px 0 15px; font-size: 15px; color: var(--muted) }
+.bar { margin: 10px 0; font-size: 15px; color: var(--muted) }
 .tools select { padding: 3px 4px; background: none; border: 0; font-weight: 550; color: var(--body); max-width: 100% }
 .tools { gap: 12px 20px }
 .hint { margin: 8px 0 16px }
@@ -143,22 +142,33 @@ details[open] { padding-bottom: 22px }
 #rows { list-style: none }
 #rows li { border-bottom: 1px solid var(--line) }
 .record,.column-labels {
-  display: grid; align-items: center; grid-template-columns: minmax(0,2.55fr) minmax(165px,1fr) 125px 155px 103px;
-  padding: 19px 16px; gap: 20px
+  display: grid; align-items: center; grid-template-columns: minmax(0,2.55fr) minmax(163px,1fr) 116px 182px 104px;
+  padding: 16px; gap: 20px
 }
 .column-labels { background: var(--wash); color: #355062; padding-block: 12px; font-size: 15px }
-.record { color: var(--body) }
+.record { color: var(--body); align-items: start }
 .paths-cell { display: grid; justify-items: start; gap: 7px; font-size: 15px; line-height: 1.5 }
-.paths-cell a { font-weight: 550 }
-.test-option span { display: block; color: var(--muted); font-size: 14px }
-.path-kind { display: none }
+.paths-cell a,.evidence-link { display: inline-block; font-weight: 550; min-height: 25px }
+.evidence-link { margin: 6px 0 }
+.leadcell h3 { font-size: inherit; line-height: 1.3 }
+.test-option small { margin-top: 3px; font-size: 14px; line-height: 1.45 }
+.test-option span { display: block; color: var(--muted); font-size: 14px; margin-top: 3px }
+.interpret-question { font-weight: 600; color: var(--ink) }
+.snapshot-date,.no-route { color: var(--muted); font-size: 14px }
+@media(min-width:761px) { .path-kind { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden } }
 .missing { color: var(--muted) }
 .record-name:hover { text-decoration: underline }
 .record:hover { background: var(--note) }
 .record-name { text-decoration: none; font-size: 19px; font-weight: 650; color: var(--ink); line-height: 1.4 }
 .record:hover .record-name { color: var(--link) }
 .badge { color: var(--link); font-size: 14px; font-weight: 500 }
-.question { font-size: 16px; margin-top: 4px; line-height: 1.5 }
+.task { font-size: 16px; margin-top: 4px; line-height: 1.45 }
+.meaning,.meaning[open] { border: 0; margin: 5px 0 0; padding: 0; font-size: 15px; line-height: 1.52 }
+.meaning summary { color: var(--muted); padding: 3px 0; width: fit-content; gap: 9px; font-size: 15px }
+.meaning summary:hover,.meaning[open] summary { color: var(--link) }
+.meaning summary::after { font-size: 17px; color: inherit }
+.meaning p { margin: 7px 0 0; max-width: 66ch }
+.meaning p:last-child { padding-bottom: 5px }
 .domain { font-size: 15px; line-height: 1.45 }
 .record strong { font-weight: 550 }
 .domain span { color: var(--muted); display: block; margin-top: 4px }
@@ -172,13 +182,18 @@ details[open] { padding-bottom: 22px }
 .sheet,.paths,.hub { max-width: 1170px; margin-inline: auto }
 .feature { max-width: min(100%, 76ch); margin: clamp(32px,4vw,60px) auto; font-size: 18px; line-height: 1.68 }
 .sheet { padding-block: 10px 24px }
+.sheet h1:has(+.entry-task) { margin-bottom: 12px }
+.sheet .entry-task { max-width: 77ch }
+.entry-question { margin: 28px 0 16px; max-width: 48ch; font-size: clamp(22px,2.1vw,27px) }
+.entry-links { justify-content: flex-start; margin: 14px 0 }
+
 .paths,.section-title { padding-top: clamp(32px,4vw,56px) }
 .sheet h1,.feature h1,.paths h1,.section-title h1 { margin: 10px 0 22px; max-width: 36ch }
 .feature h1,.sheet h1 { font-size: clamp(31px,3vw,40px) }
 .byline { color: var(--muted); font-weight: 400; gap: 5px 16px }
 .byline strong { color: var(--link); font-size: 17px }
 .byline span { display: flex; align-items: center; gap: 16px }
-.byline span+span::before { content: ''; width: 3px; height: 3px; background: #8ca4b0; border-radius: 50% }
+.byline span+span::before { content: "·" }
 .layout { display: grid; grid-template-columns: minmax(0,1.56fr) minmax(0,1fr); gap: clamp(28px,4vw,60px); align-items: start }
 .prose,.duo p,.join p,.comparison .trust p,.pilot p { font-size: 18px; line-height: 1.66 }
 .intro,.section-title>p { font-size: 20px; line-height: 1.55; color: var(--ink); max-width: 69ch }
@@ -239,9 +254,9 @@ td { font-weight: 600; color: var(--ink) }
 fieldset { border: 0; min-width: 0; margin-top: 20px }
 legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12px }
 .switch { display: flex; flex-wrap: wrap; gap: 9px; position: relative }
-.switch label { flex: 1; display: grid; place-items: center; text-align: center; font-size: 15px; line-height: 1.4; font-weight: 550; padding: 9px 6px; border-radius: 4px; background: #fff; border: 1px solid #9db5bf }
+.switch label { flex: 1; display: grid; place-items: center; text-align: center; font-size: 15px; line-height: 1.4; font-weight: 550; padding: 9px 6px; border-radius: 4px; background: #fff; border: 1px solid #6c8794 }
 .switch label:hover { border-color: var(--link) }
-.switch input:checked+label { color: #fff; background: var(--link); border-color: var(--link) }
+.switch input:checked+label { color: var(--active); background: var(--tint); border-color: var(--link); box-shadow: inset 0 -2px var(--link); font-weight: 650 }
 .demo { width: 100%; margin-top: 8px }
 #mode1:checked~.mode2,#mode2:checked~.mode1,#rare-a:checked~.rare-2,#rare-b:checked~.rare-1 { display: none }
 .pic { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 4px }
@@ -275,13 +290,21 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 }
 .board h2 { font-size: clamp(24px,2.1vw,29px); margin: 10px 0 16px }
 .board:target .eyebrow { color: var(--active) }
+.focus-question { font-weight: 600; color: var(--ink) }
+.focus-question+p { margin-top: 6px }
 .board .answer { font-weight: 500; color: var(--ink) }
 .numbers { min-width: 0 }
-.numbers table { margin: 14px 0 }
+.numbers table { margin: 14px 0; border-block: 1px solid #96aeb9 }
+.numbers th,.numbers td { padding-inline: 8px }
+.numbers tr:last-child td,.numbers tbody tr:last-child th { border-bottom-color: #96aeb9 }
 .numbers caption { caption-side: bottom; text-align: left; padding-top: 9px; color: var(--muted); font-size: 15px }
 #same-tests tbody td:last-child { background: var(--wash) }
 .numbers th,.worked th { overflow-wrap: anywhere }
 .numbers fieldset { margin-top: 0 }
+.numbers td.missing { font-weight: 400; font-style: italic }
+.numbers tr:not(:has(.missing))+tr:has(.missing)>* { border-top: 2px solid #96aeb9 }
+#single-cell thead th:not(:first-child) { white-space: nowrap }
+#single-cell th:first-child { overflow-wrap: normal }
 .numbers .demo small { margin-bottom: 10px }
 .stamp { gap: 6px 12px; color: var(--ink) }
 .stamp span { font-weight: 400; color: var(--muted) }
@@ -305,21 +328,25 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 /* Testing directory */
 .key,.key[open] { border: 0; padding: 0; margin-top: 17px; max-width: var(--column) }
 #finder { display: grid; grid-template-columns: minmax(255px,1.65fr) repeat(4,minmax(0,1fr)); gap: 10px }
-#finder select,#filters select { padding: 0 10px; font-size: 15px }
+#finder select,#filters select {
+  appearance: none; font-size: 15px; padding: 0 32px 0 10px; height: 48px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23355062' stroke-width='1.8' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 10px center / 16px no-repeat;
+}
 #finder+.bar { margin-bottom: 22px }
 .directory { border-bottom: 1px solid var(--line) }
 .testitem,.testitem[open] { margin: 0; padding: 0 }
-.testitem summary {
+.test-head,.testitem summary {
   display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr) minmax(0,.95fr) 20px;
   padding: 21px 14px; gap: 24px; color: var(--body); font-size: 16px; font-weight: 400; line-height: 1.5;
 }
+.test-head { font-size: 15px; color: #355062; background: var(--wash); font-weight: 600; padding-block: 12px }
 .testitem summary:hover,.testitem[open] summary { background: var(--wash) }
 .testitem summary b { display: block; color: var(--ink); margin-bottom: 6px; font-size: 19px; line-height: 1.38 }
 .testitem .scope,.testitem .route { font-size: 15px }
 .testitem .route { color: var(--muted) }
 .testitem .route strong { display: block; color: var(--link); margin-bottom: 4px; font-size: 16px }
 .testbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 21px 48px; padding: 24px 14px 30px }
-.testbody h2 { font-size: 19px; margin-bottom: 8px }
+.testbody h3 { font-size: 19px; margin-bottom: 8px }
 .testbody p { font-size: 17px }
 .sources,.testlinks { grid-column: 1/-1 }
 .testlinks { font-size: 15px }
@@ -333,29 +360,18 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 @media(max-width:1130px) {
   body { padding-inline: 4vw }
   .mast nav { gap: 5px 16px }
-  .doors a { padding-inline: 18px }
-  .puzzle span { display: block; text-wrap: balance }
-  .hero { gap: 4%; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr) }
-  .hero h1 { font-size: 3.65vw }
+  #filters { grid-template-columns: repeat(3,minmax(0,1fr)) 115px }
+  #filters .find { grid-column: 1/-1 }
   .record,.column-labels { grid-template-columns: minmax(0,2fr) minmax(150px,.95fr) 111px 117px 98px; gap: 15px; padding-inline: 9px }
   #finder { grid-template-columns: repeat(4,minmax(0,1fr)) }
   #finder .find { grid-column: 1/-1 }
-  .testitem summary { gap: 16px; padding-inline: 10px }
+  .test-head,.testitem summary { gap: 16px; padding-inline: 10px }
   .layout { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr) }
   th,td { padding: 10px 8px }
-}
-@media(min-width:761px) and (max-width:1010px) {
-  .doors a { grid-row: span 2; grid-template-rows: subgrid; display: grid }
-  .doors h2 { align-self: start }
 }
 @media(max-width:960px) {
   .mast { gap: 8px; padding: 15px 0 10px }
   .mast nav { gap: 4px 20px }
-  .hero h1 { font-size: 32px }
-  .hero { gap: 3%; padding-block: 34px }
-  .shelf { gap: 13px 20px; margin-bottom: 32px }
-  .doors h2 { font-size: 18px }
-  .doors p { font-size: 15px }
   .record,.column-labels { grid-template-columns: minmax(0,1fr) 137px 97px 100px 87px; gap: 13px; padding-inline: 6px }
   .domain,.paths-cell,.column-labels { font-size: 14px }
   .record-name { font-size: 18px }
@@ -365,7 +381,7 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .sheet,.hub { max-width: 760px }
   .layout aside { padding: 24px }
   .duo,.path-list { gap: 0 28px }
-  .advanced>div { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .test-head { display: none }
   #finder select,#filters select { font-size: 16px }
   .testitem summary { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) 20px }
   .testitem summary>span:first-child { grid-row: 1/3 }
@@ -374,30 +390,22 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 }
 @media(max-width:760px) {
   body { padding-inline: clamp(16px,4.2vw,24px) }
-  .mast nav { font-size: 14px; gap: 0 17px }
+  .mast nav { font-size: 14px; gap: 8px 17px }
   .brand { font-size: 20px }
-  .hero { display: block; padding-block: 28px 20px }
-  .hero h1 { font-size: clamp(31px,6.6vw,36px); margin: 7px 0 13px }
-  .hero p { font-size: 17px; line-height: 1.53 }
-  .puzzle { display: block; text-align: left; margin-top: 13px }
-  .puzzle img { display: none }
-  .puzzle span { text-wrap: pretty }
-  .doors { grid-template-columns: 1fr; padding: 0 18px }
-  .doors a { padding: 14px 0 }
-  .doors a+a { border: 0; border-top: 1px solid var(--line) }
-  .doors h2 { font-size: 19px }
-  .doors p { max-width: 55ch; margin-top: 4px; font-size: 16px; line-height: 1.45 }
-  .shelf,.shelf>div { gap: 10px 16px }
-  .line { gap: 6px; margin-bottom: 14px }
-  .line h2 { font-size: 24px }
-  .line a { font-size: 14px }
-  .advanced>div,#finder { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  #filters { display: flex; flex-direction: column; gap: 10px; align-items: stretch }
-  #filters:has(.advanced[open]) .find { width: 100% }
-  .advanced summary,.advanced[open] summary { position: static; height: auto; width: fit-content; padding: 5px 0 }
-  .advanced[open]>div { margin: 8px 0 }
+  .hero { padding-block: 18px }
+  .hub .section-title { padding-block: 20px }
+  .hub .section-title>p { font-size: 16px }
+  .key { margin-top: 10px }
+  #finder+.bar { margin-bottom: 12px }
+  .hero .eyebrow { font-size: 14px }
+  .more { justify-content: flex-start; gap: 10px; padding: 0 6px }
+  .hero h1 { font-size: clamp(28px,6.6vw,34px); margin: 6px 0 10px }
+  .hero p { font-size: 16px; line-height: 1.5 }
+  .advanced,#finder { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; align-items: center }
   .find kbd,.column-labels { display: none }
-  .quick { gap: 4px 20px }
+  .quick { gap: 8px 20px }
+  .quick button,.meaning summary,.explain summary,.catalogue-link,.paths-cell a,.tools a,.tools button { min-height: 36px; padding-block: 6px }
   .quick button { font-size: 15px; padding-block: 6px }
   .bar,.tools { gap: 9px 16px }
   .record { grid-template-columns: 1fr; gap: 8px; padding: 18px 0 }
@@ -405,6 +413,10 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .domain { margin-bottom: 4px; color: var(--muted) }
   .domain span { display: inline-block; margin-left: 7px }
   .domain .detail-note { display: block; margin-left: 0 }
+  .test-option span { margin-top: 0 }
+  .bar { margin-block: 6px 9px }
+  .paths-cell:has(.test-option) { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 6px 15px }
+  .test-option { grid-column: 2 }
   .paths-cell { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 15px; font-size: 15px }
   .paths-cell:has(.missing) { display: none }
   .path-kind { display: inline; min-width: 90px; color: var(--muted) }
@@ -422,7 +434,7 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .board { padding: 25px 0; gap: 19px }
   .numbers,table { max-width: 100% }
   table { font-size: 15px }
-  th,td { padding: 10px 5px }
+  th,td,.numbers th,.numbers td { padding: 10px 5px }
   thead th { font-size: 14px; overflow-wrap: anywhere }
   .stripe { font-size: 15px }
   .trail,.bridges,.explain,.testlinks,.sources { gap: 9px 16px }
@@ -446,9 +458,16 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   footer.wrap { margin-top: 32px }
 }
 @media(max-width:510px) {
-  .mast nav { width: 100%; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 0 8px }
-  .mast nav a { width: fit-content; padding-block: 6px }
-  .quick { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 21px }
+  .mast nav { width: 100%; display: grid; grid-template-columns: repeat(4,auto); justify-content: space-between; gap: 0 8px }
+  .mast nav a { width: fit-content; padding-block: 7px }
+  .quick { gap: 8px 16px }
+  .viewbar .quick { width: 100%; justify-content: space-between }
+  .viewbar a { display: none }
+  #catalogue .count:has(#reset[hidden]) { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden }
+  .bar { row-gap: 3px }
+  .advanced { grid-template-columns: 1fr; padding: 10px }
+  .advanced select { grid-column: 1 }
+  #filters select:has(option:checked:not([value=""])),#finder select:has(option:checked:not([value=""])) { grid-column: 1/-1 }
   .quick button { text-align: left; width: fit-content; font-size: 14px }
   .bar .tools { justify-content: space-between; width: 100%; font-size: 14px }
   .tools select { padding: 3px 0 }
@@ -464,17 +483,30 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 @media(max-width:360px) {
   .brand { font-size: 17px; gap: 6px }
   .mast nav { font-size: 13px; column-gap: 6px }
-  .doors h2 { font-size: 17px }
-  .quick { gap: 0 10px }
+  .mast nav { grid-template-columns: repeat(4,auto); column-gap: 5px }
+  .quick { gap: 8px 10px }
+  .hero .eyebrow span { display: none }
+  .numbers thead th { font-size: 13px }
+  .find svg { display: none }
+  #finder select,#filters select { padding-inline: 7px 23px; background-position: right 5px center }
   .quick button { font-size: 13px }
+  .quick b { margin-left: 1px }
   .bar .tools { gap: 9px }
   .paths-cell { gap: 5px 9px }
   .testitem summary { padding-inline: 4px }
   .prose table { font-size: 13px }
-  th,td { padding: 9px 4px }
-  .tools select { max-width: 130px }
+  th,td,.numbers th,.numbers td { padding: 9px 4px }
+  .tools select { max-width: 144px }
 }
 
+
+@media (forced-colors:active) {
+  #finder select,#filters select { appearance: auto; background-image: none; padding-inline: 5px }
+  .numbers tr.match,.stripe.match,.switch input:checked+label,.quick button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px }
+  .stripe span { border: 1px solid CanvasText }
+  .stripe i { background: Highlight; forced-color-adjust: none }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto } }
 
 /* A4 handouts keep the worked values and space for discussion. */
 @media print {
@@ -482,7 +514,7 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
   body { zoom: .88; background: white; padding: 0 }
   nav,.mast,.back,footer.wrap,.next,.switch label,.with-js,.puzzle,.steps .num,summary::after,
-  .skip,.doors,.shelf,.jump,.bridges,.explain a,.rare legend,.testlinks a,.paired,.extended,
+  .skip,.learning,.jump,.bridges,.explain a,.rare legend,.testlinks a,.paired,.extended,
   .comparison .facilitator,.trail>a { display: none }
   .sheet,.feature { border: 0; padding: 8px 0 0; margin: 0; max-width: none }
   .sheet h1,.feature h1 { font-size: 30px; margin: 10px 0 14px }

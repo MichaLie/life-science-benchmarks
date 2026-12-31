@@ -1,24 +1,40 @@
 {% extends "base.html" %}{% block body %}
 <article class="hub">
-<header class="section-title"><div class="eyebrow">Compare models &amp; methods</div>
-<h1>Which result fits your work?</h1>
-<p>Pick a job before you pick a winner. These are selected rows from the last comparisons we checked. Follow each source for today’s results.</p>
-<div class="jump">{% for b in boards.values() %}<a href="#{{b.id}}">{{b.area}}</a>{% endfor %}<a href="#proteins">Proteins</a><a href="#providers">Provider reports</a></div>
+<header class="section-title"><div class="eyebrow">Model and method results</div>
+<h1>Look up a model or method</h1>
+<p>Search selected rows from {{boards|length}} dated comparisons and the ProteinGym study. Compare scores within the same task, version and software setup.</p>
+<form class="with-js" id="lookup" role="search" autocomplete="off">
+<div class="find"><input name="q" type="search" aria-label="Model or method name" placeholder="Try Geneformer or GPT-6.3" aria-keyshortcuts="/"><kbd>/</kbd></div>
+<button type="button" class="text-btn" id="clear-lookup" hidden>Clear search ×</button>
+<p id="matches" role="status" aria-live="polite"></p>
+<div id="matching-boards"></div>
+</form>
+<details class="all-boards" id="sources"><summary>Full results from the organisers</summary>
+<p>These sources can list more systems or newer results. Some scores refer to a particular combination of model, software and budget.</p>
+{% for label,ids in [('Models and agents',['biology','investigation','long','science']),('Specialist methods',['imaging','single-cell'])] %}
+<h2>{{label}}</h2><div class="jump">{% for id in ids %}<a href="{{boards[id].source}}">{{boards[id].name}} ↗</a>{% endfor %}
+{% if loop.first %}<a href="#providers">Provider reports ↓</a>{% endif %}
+{% if loop.last %}<a href="https://proteingym.org/benchmarks">ProteinGym ↗</a>{% endif %}</div>
+{% endfor %}
+<p class="quiet"><a href="index.html?view=compare#catalogue">All catalogue entries with results →</a></p>
+</details>
+<div class="jump" id="all-comparisons">{% for b in boards.values() %}<a href="#{{b.id}}">{{b.area}}</a>{% endfor %}<a href="#proteins">Proteins</a><a href="#providers">Provider reports</a></div>
 </header>
 {% for b in boards.values() %}
-<section class="board" id="{{b.id}}" data-checked="{{b.checked}}">
+<section class="board" id="{{b.id}}" data-title="{{b.name}}" data-checked="{{b.checked}}">
 <div>
-<div class="eyebrow">{{b.area}} &nbsp; / &nbsp; {{b.name}}</div>
-<h2>{{b.question}}</h2>
+<div class="eyebrow">{{b.area}}</div>
+<h2 id="{{b.id}}-name">{{b.name}}</h2>
+<p class="focus-question">{{b.question}}</p>
 <p>{{b.operator}}</p>
 <p class="answer">{{b.takeaway}}</p>
 </div>
 <div class="numbers">
-<div class="stamp">{{b.metric}}<span>{% if b.updated %}Board {{b.updated|nice}}{% else %}Release date unconfirmed{% endif %}</span></div>
-<table aria-label="{{b.name}} · {{b.metric}}">
+<div class="stamp" id="{{b.id}}-metric">{{b.metric}}<span>{% if b.updated %}Board {{b.updated|nice}}{% else %}Release date unconfirmed{% endif %}</span></div>
+<table aria-labelledby="{{b.id}}-name {{b.id}}-metric">
 {% if b.selection is defined %}<caption>{{b.selection}}</caption>{% endif %}
 <thead><tr>{% for col in b.columns %}<th scope="col">{{col}}</th>{% endfor %}</tr></thead>
-<tbody>{% for row in b.rows %}<tr><th scope="row">{{row[0]}}</th>{% for cell in row[1:] %}<td>{{cell}}</td>{% endfor %}</tr>{% endfor %}</tbody>
+<tbody>{% for row in b.rows %}<tr><th scope="row">{{row[0]}}</th>{% for cell in row[1:] %}<td{% if cell=='Missing' %} class="missing"{% endif %}>{{cell}}</td>{% endfor %}</tr>{% endfor %}</tbody>
 </table>
 <div class="stamp"><a href="{{b.source}}">Current source board ↗</a><span>Checked {{b.checked|nice}}</span></div>
 <small class="stale" hidden>Review due. Use the source for current standings.</small>
@@ -26,7 +42,7 @@
 <div class="explain"><details><summary>How to read this comparison</summary><p>{{b.limit}}</p>
 {% if b.evidence is defined %}<p>{% for label,url in b.evidence %}<a href="{{url}}">{{label}} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</details>
 <div class="bridges"><a href="test.html#{{b.route}}">{{'Try scBench samples' if b.id=='biology' else 'Test one component' if b.id=='science' else labels[tests[b.route].access]}} →</a>
-{% if b.id=='imaging' %}<a href="test.html#cell-tracking">Practise on labelled videos →</a><a href="benchmarks/cell-tracking.html">2023 study →</a>{% elif b.id=='single-cell' %}<a href="reading.html#rare">Check a rare-cell claim →</a>{% elif b.id=='science' %}<a href="#investigation">See the biology result ↑</a>{% elif b.id=='investigation' %}<a href="#science">Compare the Science Index ↓</a>{% elif b.id=='biology' %}<a href="#long">Zoom in on single-cell agents ↓</a>{% else %}<a href="benchmarks/scbench-long.html">Read the original study guide →</a>{% endif %}</div></div>
+{% if b.id=='imaging' %}<a href="test.html#cell-tracking">Practise on labelled videos →</a><a href="benchmarks/cell-tracking.html">2023 study →</a>{% elif b.id=='single-cell' %}<a href="benchmarks/open-problems.html">Label projection brief →</a><a href="reading.html#rare">Check a rare-cell claim →</a>{% elif b.id=='science' %}<a href="#investigation">See the biology result ↑</a>{% elif b.id=='investigation' %}<a href="#science">Compare the Science Index ↓</a>{% elif b.id=='biology' %}<a href="#long">Zoom in on single-cell agents ↓</a>{% else %}<a href="benchmarks/scbench-long.html">Read the original study guide →</a>{% endif %}</div></div>
 {% if b.coverage_check is defined %}
 {% set check=b.coverage_check %}{% set shared=shared_scores(b) %}
 <details class="worked" id="same-tests">
@@ -57,13 +73,14 @@
 </section>
 {% endfor %}
 {% set pt=by['proteingym'].guide.table %}
-<section class="board" id="proteins">
-<div><div class="eyebrow">Proteins &nbsp; / &nbsp; ProteinGym v1.0 · 2023</div>
-<h2>Which column did they crop?</h2>
-<p>A colleague sends a screenshot. ProteinMPNN is ahead of GEMME. You’re interested in activity. Ask for the column heading.</p>
+<section class="board" id="proteins" data-title="ProteinGym v1.0">
+<div><div class="eyebrow">Proteins · 2023</div>
+<h2>ProteinGym v1.0</h2>
+<p class="focus-question">Which predictor ranks protein variants better?</p>
+<p>ProteinMPNN leads on stability. GEMME leads on activity. A higher Spearman correlation means the predicted order agrees more closely with the experimental ranking.</p>
 <p class="answer">The order flips across two groups of assays. These averages cannot tell you whether the winner would change on the same enzyme.</p></div>
 <div class="numbers"><fieldset><legend>Compare two models by Spearman rank correlation</legend>
-<div class="switch">{% for name in pt.columns[1:] %}{% set i=loop.index %}
+<div class="switch" aria-live="polite">{% for name in pt.columns[1:] %}{% set i=loop.index %}
 <input type="radio" name="protein" id="mode{{i}}" {% if loop.first %}checked{% endif %}><label for="mode{{i}}">{{name}}</label>
 {% endfor %}
 {% for name in pt.columns[1:] %}{% set i=loop.index %}
@@ -84,5 +101,5 @@
 {% endfor %}</div>
 </section>
 <div class="footnote">These snapshots are manually checked. Sources can change between checks. We label our own calculations separately. Small differences alone cannot establish a reliable lead. <a href="basics.html#open">What if a model has seen the test?</a> · <a href="fieldwork.json" download>Download the comparison and access data</a></div>
-<div class="next"><span>More comparisons</span><a href="https://fireworks.ai/specialized-intelligence-index/life-sciences">Fireworks · Life Sciences ↗</a><a href="https://openebench.bsc.es/">OpenEBench ↗</a><a href="questions.html">Six paired readings →</a></div>
+<div class="next"><span>More comparisons</span><a href="https://fireworks.ai/specialized-intelligence-index/life-sciences">Fireworks · Life Sciences ↗</a><a href="https://openebench.bsc.es/">OpenEBench ↗</a><a href="index.html?view=compare#catalogue">All results in the catalogue →</a></div>
 </article>{% endblock %}

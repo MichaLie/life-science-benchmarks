@@ -1,0 +1,182 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Plain-language task descriptions for 27 projects represented by testing routes or comparison snapshots.",
+  "limitations": "Public documentation and existing route evidence only. The review does not certify third-party software, eligibility or current execution costs.",
+  "checks": {
+    "identity_and_version": "Compared every grouping with its prior members. Slugs, first versions, identifiers and membership remain unchanged. Each task describes the project at the level supported across its listed editions.",
+    "sources_and_corrections": "Compared data cards, organiser documentation, repository descriptions, board task definitions and the existing access notes. Checked overlapping OmicsBench names by source and operator.",
+    "claims_and_limits": "Distinguished stand-alone and multi-step tasks, hidden labels, full collections and specific subject areas. The biology and mixed-science indices retain their own aggregation rules.",
+    "access_and_rights": "Compared descriptions with released samples and access scopes. Public examples and gated releases remain distinct. No gated materials were accessed.",
+    "metadata_and_links": "Checked every task for alignment with the same project, fields, stable IDs and membership. The task is an additive export field. The reader question is preserved.",
+    "dependent_pages": "Reviewed the catalogue rows, reading summary headers, score explanations, comparison and testing links, data schema, CSV and structured description mappings."
+  },
+  "records": {
+    "project/omics-michigan": {
+      "sha256": "e183969bc80f1603ef6f35e4712ad4e0ab71589fe132d770fe685ff93af612ba",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, omics-michigan.task. Summarises the shared subject of route/omics-michigan, Public tasks and scope (3 public tasks · 97 study-scale tasks in the paper)."
+    },
+    "project/omicverse": {
+      "sha256": "9b6905ec2ee08d055c2c249df9a88f09a9cb5d56dec4e7d6cbbede875285cfbb",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, omicverse.task. Summarises the shared subject of route/omicverse, Tasks & grading and scope (44 specified tasks · 38 in the v1.0 comparison)."
+    },
+    "project/omics-latch": {
+      "sha256": "a81ceeac8b797ed281e2e15c550f5013fde695458812ca31c870c566f78b6432",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, omics-latch.task. Summarises the shared subject of route/omics-latch, Collection and scope (784 tasks pooled from 8 benchmarks)."
+    },
+    "project/omics-seed": {
+      "sha256": "f3a4f988198c2d03f49a2321959452885974af4796b8937aa9a8cded15c9f991",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, omics-seed.task. Summarises the shared subject of route/omics-seed, Evaluation code and scope (1,160 questions · 6 sequence tasks)."
+    },
+    "project/mystery": {
+      "sha256": "17d0648817fbb21fd402d3ab8255cbf88b5cb1afcc9c91fa118573d76ce43f96",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, mystery.task. Summarises the shared subject of route/mystery, Preview & rubric and scope (5 public problems · v11 preview) / route/mystery-full, Full set and access conditions and scope (90 problems · v11 · evaluation only) / board/investigation, operator, question and metric."
+    },
+    "project/scbench": {
+      "sha256": "a40b63ff93b96cea9164a93f2794396b08a2415990413913bd07ab7a01483705",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, scbench.task. Summarises the shared subject of route/scbench, Examples & runner and scope (6 examples · 195 V1 evaluations)."
+    },
+    "project/bix3": {
+      "sha256": "4973da834ac4a9983464f9ef991cd76bf244892c3ead12f8c256aaa19f64a9e4",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, bix3.task. Summarises the shared subject of route/bix3, Runner requirements and scope (20 study-scale tasks · 138 outputs)."
+    },
+    "project/bioxarena": {
+      "sha256": "7f75f08f62af55a791db25218525641fe53d992703194fb8c5b9865dc8cced3f",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, bioxarena.task. Summarises the shared subject of route/bioxarena, Runner & revision log and scope (76 tasks · 9 domains · private test labels)."
+    },
+    "project/bioxpro": {
+      "sha256": "e8aeb4b364803d6b0613aa1ddc1d12c20b8f4f341fc3867d4fbd735fa77990cc",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, bioxpro.task. Summarises the shared subject of route/bioxpro, Runner & data links and scope (64 tasks · 8 domains)."
+    },
+    "project/gpqa": {
+      "sha256": "8f8842f8bee47e184110312394f46252f14aa6bd06f682cb7c89b2cb4e8b70cf",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, gpqa.task. Summarises the shared subject of route/gpqa, Runner & revision and scope (198 questions · 19 biology items in NIST’s breakdown)."
+    },
+    "project/labbench2": {
+      "sha256": "d47ae813091947633e0143330de7fd78a65c563a8141fec2da9c198ffb43b78a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, labbench2.task. Summarises the shared subject of route/labbench2, Custom agent runner and scope (About 1,900 tasks · external agents supported)."
+    },
+    "project/tbs": {
+      "sha256": "9b96516d75cd59fa1b2afd4fb771e53360879f82f224b9409da882f2af939c86",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, tbs.task. Summarises the shared subject of route/tbs, Official runner and scope (19 life-science tasks · 70 in v0.1.0)."
+    },
+    "project/ai4sci": {
+      "sha256": "98cec78848328e34e6156b20351648090122982a039053205f524681e173231b",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, ai4sci.task. Summarises the shared subject of route/ai4sci, Release & split and scope (9 life-science tasks in 33 released · 27 in 100 evaluated)."
+    },
+    "project/cameo": {
+      "sha256": "af005a496095194ba9fa05b5c3d0e3198e3cdcf969b3a34972d3a3c05686587a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, cameo.task. Summarises the shared subject of route/cameo, Fixed sets and scope (Fixed target sets · prediction upload via API)."
+    },
+    "project/muta": {
+      "sha256": "33e056d0e693567d9d747d69ab2c63acd2011d1af862e11085919ec4d270a81b",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, muta.task. Summarises the shared subject of route/muta, Scoring code and scope (206 assays and endpoints · 40 in Core)."
+    },
+    "project/vials": {
+      "sha256": "f819f3523d8059fca184708bae4dd08edd8559e7d7197c9ea75767370b3012b5",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, vials.task. Summarises the shared subject of route/vials, Pipeline and scope (161 image questions)."
+    },
+    "project/spatial": {
+      "sha256": "d35e15627d47df73f7e2e08e077d16e9fa78a22c02eecd3754d6347a92d8bac7",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, spatial.task. Summarises the shared subject of route/spatial, Sample & runner and scope (Sample available · V1 board uses 115)."
+    },
+    "project/spatial-long": {
+      "sha256": "e2800324eaf2aa067fad5d42606b3204561af822e95fdeec5f8babb3dde17a58",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, spatial-long.task. Summarises the shared subject of route/spatial-long, Public repository and scope (4 examples · 24 originally · 21 on V1 board)."
+    },
+    "project/epibench": {
+      "sha256": "11dc6b75d969f479d5dca415043c600388647d93f59a5dfe83fc5c5f33a6264c",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, epibench.task. Summarises the shared subject of route/epibench, Examples and scope (7 examples · 106 V1 evaluations)."
+    },
+    "project/variantbench": {
+      "sha256": "4481231fb8f2e981e211e4bb2c2b07a39daf214893e67d94e146d95085a070a2",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, variantbench.task. Summarises the shared subject of route/variantbench, Release notes and scope (8 examples · 118 V1 evaluations)."
+    },
+    "project/proteomics": {
+      "sha256": "2ca50235bf2c81e30c41b5bd4d4372d703f4b020d243f91ff0b4f4ebdc95607f",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, proteomics.task. Summarises the shared subject of route/proteomics, Practice package and scope (3 practice tasks outside the scored 49)."
+    },
+    "project/metagenomics": {
+      "sha256": "d0032b937d836979bf22a91830c490a7a227bce276df2d4537d7b248f36629f1",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, metagenomics.task. Summarises the shared subject of route/metagenomics, Examples and scope (4 public examples · 100 V1 evaluations)."
+    },
+    "project/ivmicroscopy": {
+      "sha256": "1d914e964524aa0f4cf56b23008f06924638bfba1d57c29e014f52a48b8fb758",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, ivmicroscopy.task. Summarises the shared subject of route/ivmicroscopy, Examples and scope (5 public examples · 25 V1 evaluations)."
+    },
+    "project/screen": {
+      "sha256": "305887a272c12fe5aa9e02b4a60bbce0f57348065d7124cf106729c19d1da04d",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, screen.task. Summarises the shared subject of route/screen, Study & access and scope (182 tasks · planted discrepancies)."
+    },
+    "project/oncology": {
+      "sha256": "75bc45e31530e080b2db6d5202dd9f0dab2ebc5635bd30f8bd60465e1eba8b68",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, oncology.task. Summarises the shared subject of route/oncology, Public examples and scope (2 practice tasks outside the scored 25)."
+    },
+    "project/latch-capabilities": {
+      "sha256": "ce15087cb8b528368928d793cf1be9e1b8049a9a33249377cec8795d06aa7340",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, latch-capabilities.task. Summarises the shared subject of board/biology, operator, question and metric."
+    },
+    "project/vals-science": {
+      "sha256": "ff8c1218205927d9ad477e439b4f37333bfa793b0aee64af90f222520c1a87b3",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json, vals-science.task. Summarises the shared subject of board/science, operator, question and metric."
+    }
+  }
+}

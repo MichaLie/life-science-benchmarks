@@ -1,9 +1,10 @@
 {% extends "base.html" %}{% block body %}
 <article class="hub">
-<header class="section-title"><div class="eyebrow">Test my own tool</div>
-<h1>Which benchmark can I run?</h1>
-<p>Choose a task that could expose a mistake you care about. Open a row for the files, scoring route, costs to check and limits. We checked the documentation and releases. We haven’t run these tests.</p>
+<header class="section-title"><div class="eyebrow">{{tests|length}} testing routes across {{projects|selectattr('tests')|list|length}} projects</div>
+<h1>Test your tool</h1>
+<p>Check which data you can use and who scores the result. A public sample may cover only a few tasks.</p>
 <details class="key"><summary>What can I score myself?</summary>
+<p>Choose “Method or server” for an analysis pipeline, “Model” for predictions or representations, and an agent for multi-step analysis or coding. We checked the documentation without running the tests.</p>
 <dl class="dictionary">
 <div><dt>Score it yourself</dt><dd>A documented route to score a defined release or development set. You may still need an account, computing time, an external judge or a paid service.</dd></div>
 <div><dt>Try a subset</dt><dd>Enough material for a pilot, sometimes with a separate reviewer. Some practice tasks sit entirely outside the scored set.</dd></div>
@@ -15,17 +16,27 @@
 <form id="finder" class="with-js" role="search" autocomplete="off">
 <div class="find"><input name="q" type="search" aria-label="Search tests" placeholder="Search tests, e.g. OmicsBench" aria-keyshortcuts="/"><kbd>/</kbd></div>
 {% for field,title in [('tool','All tools'),('area','All fields'),('access','Scoring route'),('gate','Access')] %}
-<select name="{{field}}" aria-label="{{title}}"><option value="">{{'Scoring' if field=='access' else title}}</option>
-{% for value in tests.values()|map(attribute=field)|unique|sort %}<option value="{{value}}">{{labels.get(value,value) if field=='access' else value}}</option>{% endfor %}</select>
+<select name="{{field}}" aria-label="{{title}}"><option value="">{{title}}</option>
+{% set values=tests.values()|map(attribute=field)|unique|sort %}
+{% if field=='area' %}
+{% set fields=test_project.values()|map(attribute='domain')|unique|sort %}
+<optgroup label="Catalogue fields">{% for value in fields %}<option value="{{value}}">{{value}}</option>{% endfor %}</optgroup>
+<optgroup label="Broader topics">{% for value in values if value not in fields %}<option value="{{value}}">{{value}}</option>{% endfor %}</optgroup>
+{% else %}
+{% for value in values %}<option value="{{value}}">{{labels.get(value,value) if field=='access' else value}}</option>{% endfor %}
+{% endif %}</select>
 {% endfor %}</form>
-<div class="bar with-js"><div class="count"><span id="found" role="status"></span> <button type="button" class="text-btn" id="clear-tests" hidden>Clear filters ×</button></div><div class="tools">Try <a href="?q=omicsbench#finder">OmicsBench · 4 similar names</a><a href="?access=Self-score#finder">self-scoring</a><a href="?q=single-cell#finder">single-cell</a><a href="?tool=Method+or+server#finder">methods</a></div></div>
+<div class="bar with-js"><div class="count"><span id="found" role="status"></span> <button type="button" class="text-btn" id="clear-tests" hidden>Clear filters ×</button></div><div class="tools"><a href="?access=Self-score#finder">Self-scoring</a><a download href="access.csv">Download CSV ↓</a></div></div>
 <p id="omics-note" class="hint" hidden>Four projects have similar names. Michigan and AfterQuery test linked decisions. OmicVerse checks saved analysis objects. LatchBio pools eight benchmarks. SeedScientist asks sequence questions.</p>
 <noscript>All {{tests|length}} records follow. Open any row for details.</noscript>
 <section class="directory" aria-label="Testing routes">
+<h2 class="sr">Testing routes</h2>
+<div class="test-head" aria-hidden="true"><span>Benchmark &amp; task</span><span>What’s available</span><span>Scoring &amp; access</span></div>
 {% for r in tests.values() %}
-<details class="testitem" id="{{r.id}}" data-tool="{{r.tool}}" data-keywords="{{r.get('keywords',[])|join(' ')}}" data-area="{{r.area}}" data-access="{{r.access}}" data-gate="{{r.gate}}" data-identifier="{{r.identifier}}">
-<summary><span><b>{{r.name}}</b><span>{{r.question}}</span></span><span class="scope">{{r.scope}}</span><span class="route"><strong>{{labels[r.access]}}</strong>{{r.gate}} · {{r.tool}}</span></summary>
-<div class="testbody"><div><h2>What you can do</h2><p>{{r.run}}</p></div><div><h2>Before trusting a score</h2><p>{{r.check}}</p></div>
+{% set project=test_project[r.id] %}
+<details data-domain="{{project.domain}}" class="testitem" id="{{r.id}}" data-tool="{{r.tool}}" data-keywords="{{r.get('keywords',[])|join(' ')}}" data-area="{{r.area}}" data-access="{{r.access}}" data-gate="{{r.gate}}" data-identifier="{{r.identifier}}">
+<summary><span><b>{{r.name}}{{' · public preview' if r.id=='mystery'}}</b><span>{{project.task}}</span></span><span class="scope">{{r.scope}}</span><span class="route"><strong>{{'Practice · self-score' if r.id=='cell-tracking' else labels[r.access]}}</strong>{{r.gate}} · {{r.tool}}</span></summary>
+<div class="testbody"><div><h3>{{r.question}}</h3><p>{{r.run}}</p></div><div><h3>Before comparing scores</h3><p>{{r.check}}</p></div>
 <div class="sources">{% for text,url in r.links %}<a href="{{url}}">{{text}} ↗</a>{% endfor %}</div>
 <div class="testlinks"><small>{{r.org}} · Checked {{r.checked|nice}}</small><a href="test.html#{{r.id}}">Link to this test</a>
 {% if r.id=='cell-tracking-official' %}<a href="test.html#cell-tracking">Practise locally →</a>{% elif r.id=='cell-tracking' %}<a href="test.html#cell-tracking-official">Official submission →</a>{% endif %}

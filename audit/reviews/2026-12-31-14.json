@@ -1,0 +1,44 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Use the same broad testing groups for new entries and preserve distinct project fields.",
+  "limitations": "Topics aid navigation. The same role may not cover every application of a model.",
+  "checks": {
+    "identity_and_version": "The two route IDs, project IDs, names and editions are unchanged.",
+    "sources_and_corrections": "Rechecked the source summaries against the GENEB sequence classification tasks and TDC molecular benchmarks.",
+    "claims_and_limits": "Only the broad topic labels changed. The field filter still distinguishes Genomics from Drug discovery. No result or eligibility change.",
+    "access_and_rights": "No change to the access or rights claims. Public documentation remains linked.",
+    "metadata_and_links": "Compared the testing area with the original project domain for every route. Existing area filters keep their broad meaning.",
+    "dependent_pages": "Checked the filter joins, access export and project membership for GENEB and TDC ADMET. The build rejects conflicting uses of the same label."
+  },
+  "records": {
+    "route/geneb": {
+      "sha256": "2893dd655d7f665c1cf1ee5117646b5954051771c156b0994750d28bf2adb02d",
+      "source": "https://github.com/darlednik/GENEB",
+      "identifier": "urn:uuid:2bfa0db0-c4d4-4137-8e9e-b127ea801c39",
+      "locator": "GENEB README, task and category summaries. The route belongs to Omics, like the other genomic tests."
+    },
+    "route/tdc-admet": {
+      "sha256": "3bb913caaee4479bc904a2506c8acdf15cb860ff4bb4e8702455cbaafc46aa0c",
+      "source": "https://tdcommons.ai/benchmark/overview/",
+      "identifier": "urn:uuid:fcca2160-d1e0-4a9b-8b14-27811dc8566d",
+      "locator": "TDC ADMET Benchmark Group, property and dataset table. The route belongs to Proteins & molecules."
+    },
+    "project/geneb": {
+      "sha256": "194b134c35fa4947944ea1a75e972b7e372295df4b99fec43fd39be4c2717241",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "Genomics field from the GENEB reading. The narrower field in this directory is separate from the Omics topic."
+    },
+    "project/tdc-admet": {
+      "sha256": "816df6a1d2f62b996af6865f3d2e1fea1b0d95aef9f29242ac3382e806ff52c9",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "Drug discovery field from the TDC ADMET reading. Its testing group also covers other molecular benchmarks."
+    }
+  }
+}

@@ -17,7 +17,7 @@
   "identifier": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
   "name": "Life Science Benchmarks",
   "url": "https://michalie.github.io/life-science-benchmarks/index.html",
-  "description": "A searchable index of life science benchmarks, tool tests and results, with guides to interpreting scores and evidence of reuse.",
+  "description": "Find benchmarks by biological task. Check results for a model or method, see who can run each test and understand what a score means.",
   "version": "0.7.0",
   "dateModified": "2026-12-31",
   "inLanguage": "en",
@@ -46,7 +46,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "83142 bytes",
+      "contentSize": "90722 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/index.json"
       },
@@ -63,7 +63,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "42380 bytes",
+      "contentSize": "48764 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/index.csv"
       }
@@ -119,7 +119,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "56033 bytes",
+      "contentSize": "60385 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/fieldwork.json"
       }
@@ -133,7 +133,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "13931 bytes",
+      "contentSize": "14763 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/access.csv"
       }
@@ -146,7 +146,7 @@
       "identifier": "urn:uuid:c5c3e0fa-2d82-5415-b055-a03846fe22ff",
       "name": "Virtual Cell Challenge",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-virtual-cell",
-      "description": "How many of your ten genes will hold up?",
+      "description": "Models predict how gene expression changes after a perturbation. The 2025 and 2026 challenges use different tasks and scores.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -319,7 +319,7 @@
       "identifier": "urn:uuid:8481e2d7-785d-5b15-ae0c-5294e725e307",
       "name": "ProteinGym",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-proteingym",
-      "description": "Which column matters for your enzyme?",
+      "description": "Predictors rank protein variants against experimental measurements such as stability or enzyme activity.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -461,7 +461,7 @@
       "identifier": "urn:uuid:db8dfa38-f859-56e3-89d6-39edde659df8",
       "name": "CellBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-cellbench",
-      "description": "Can a method find the right path and still put cells in the wrong order?",
+      "description": "Single-cell analysis pipelines reconstruct the paths and order of samples from mixtures of known proportions.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -565,7 +565,7 @@
       "identifier": "urn:uuid:0794a583-8556-5165-84af-a876e9b2d374",
       "name": "scIB",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-scib",
-      "description": "Which differences should survive atlas integration?",
+      "description": "Integration methods combine single-cell datasets. Separate scores track removal of batch effects and preservation of biological differences.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -669,7 +669,7 @@
       "identifier": "urn:uuid:63696732-9398-5d19-b201-bf0ba86f11ff",
       "name": "scBench-Long",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-scbench-long",
-      "description": "Could the same agent recover your result three times?",
+      "description": "Agents work through a single-cell investigation. Repeated attempts show how often they reach the same correct conclusion.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -813,7 +813,7 @@
       "identifier": "urn:uuid:f36ad60a-2a26-5cf4-b9af-1d227148f954",
       "name": "OpenADMET–ExpansionRx",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-openadmet-expansionrx",
-      "description": "Can a model get the values right and the ranking wrong?",
+      "description": "Teams predict measured drug properties for unseen compounds. The comparison covers both numerical error and ranking.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -924,9 +924,9 @@
       "@id": "urn:uuid:f9b35aa1-a946-52db-bfb1-62b7f5e5681a",
       "@type": "CreativeWork",
       "identifier": "urn:uuid:f9b35aa1-a946-52db-bfb1-62b7f5e5681a",
-      "name": "Open Problems",
+      "name": "Open Problems · Label projection",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-open-problems",
-      "description": "Will cell labels transfer to another batch?",
+      "description": "Annotation methods transfer cell-type labels from a reference dataset to cells in a different batch.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1011,17 +1011,23 @@
           "name": "Open Problems · Label projection",
           "identifier": "urn:uuid:7706012e-cbf2-5210-ad11-0aa0f68d6b72",
           "url": "https://michalie.github.io/life-science-benchmarks/test.html#open-problems",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Can a new annotation method transfer labels to a different batch?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
           },
           "http://www.w3.org/ns/prov#wasDerivedFrom": [
             {
+              "@id": "https://github.com/openproblems-bio/task_label_projection/tree/v2.0.0"
+            },
+            {
+              "@id": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
+            },
+            {
               "@id": "https://openproblems.bio/documentation/create_component/add-a-method/"
             },
             {
-              "@id": "https://github.com/openproblems-bio/task_label_projection"
+              "@id": "https://github.com/openproblems-bio/task_label_projection/releases/tag/v3.0.0"
             },
             {
               "@id": "https://www.openproblems.bio/benchmarks/label_projection/"
@@ -1035,16 +1041,16 @@
           "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#single-cell",
           "dateModified": "2026-12-31",
-          "description": "Which method can transfer my cell labels?",
+          "description": "What changes when each cell type counts equally?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
           },
           "http://www.w3.org/ns/prov#wasDerivedFrom": [
             {
-              "@id": "https://www.openproblems.bio/benchmarks/label_projection/"
+              "@id": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
             },
             {
-              "@id": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
+              "@id": "https://www.openproblems.bio/benchmarks/label_projection/"
             }
           ]
         }
@@ -1060,7 +1066,7 @@
       "identifier": "urn:uuid:80c283fb-d75a-5efe-b571-d10e516b4339",
       "name": "Liu et al.",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-liu-single-cell",
-      "description": "If an agent reproduces a script, has it recovered the biology?",
+      "description": "The study compares how closely agents reproduce a single-cell analysis and how well they recover its biological results.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1146,7 +1152,7 @@
       "identifier": "urn:uuid:1b17b5d6-f575-5534-bb28-ed889ae16c5a",
       "name": "SEQC",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-seqc",
-      "description": "Can several labs agree and still get RNA abundance wrong?",
+      "description": "Reference RNA samples and mixtures reveal how consistently sequencing workflows measure changes in gene expression.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1228,7 +1234,7 @@
       "identifier": "urn:uuid:d33a2c24-a69d-501e-bb33-a56f796f393d",
       "name": "PYE",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-pye",
-      "description": "Which protein differences can labs measure consistently?",
+      "description": "Plasma samples with known additions test how well mass spectrometry workflows detect proteins and estimate abundance ratios.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1310,7 +1316,7 @@
       "identifier": "urn:uuid:2f9010f4-952c-55a3-aa04-f94c0e56c189",
       "name": "Quartet",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-quartet",
-      "description": "Did the samples cluster by biology or by laboratory batch?",
+      "description": "Measurements of shared reference samples reveal how well multi-omics methods distinguish donors across experimental batches.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1390,7 +1396,7 @@
       "identifier": "urn:uuid:021839e3-2c7c-5386-9e84-555193d00f02",
       "name": "Genome in a Bottle",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-giab",
-      "description": "What counts as a matching variant call?",
+      "description": "Reference calls in defined genome regions let analysts check which small genetic variants a pipeline misses or reports incorrectly.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1519,7 +1525,7 @@
       "identifier": "urn:uuid:aa2c9ace-9e3c-596c-9c58-f8e0d46eaf70",
       "name": "CAMI II",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-cami-ii",
-      "description": "Does a good genus profile recover individual species?",
+      "description": "Metagenomics software reconstructs genomes and estimates which microbes are present in simulated communities.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1608,7 +1614,7 @@
       "identifier": "urn:uuid:d14738d0-9919-5580-a0f5-90f819fe1827",
       "name": "Cell Tracking Challenge",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-cell-tracking",
-      "description": "Can a nearly perfect tracking score hide broken trajectories?",
+      "description": "Algorithms outline cells and follow individual cells through microscopy videos. The challenge scores both the outlines and the tracks.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1783,7 +1789,7 @@
       "identifier": "urn:uuid:384027b1-7e89-50c8-aad6-17ffea35659b",
       "name": "GENEB",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-geneb",
-      "description": "Will the same DNA model lead when you have fewer labels?",
+      "description": "A common set of DNA classification tasks compares genomic models with different amounts of labelled training data.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1849,6 +1855,29 @@
           "inLanguage": "en",
           "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
+        },
+        {
+          "@id": "urn:uuid:2bfa0db0-c4d4-4137-8e9e-b127ea801c39",
+          "@type": "CreativeWork",
+          "name": "GENEB",
+          "identifier": "urn:uuid:2bfa0db0-c4d4-4137-8e9e-b127ea801c39",
+          "url": "https://michalie.github.io/life-science-benchmarks/test.html#geneb",
+          "dateModified": "2026-12-31",
+          "description": "How well does a DNA model work when labelled examples are scarce?",
+          "license": {
+            "@id": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          "http://www.w3.org/ns/prov#wasDerivedFrom": [
+            {
+              "@id": "https://github.com/darlednik/GENEB"
+            },
+            {
+              "@id": "https://huggingface.co/datasets/darlednik/geneb-tasks"
+            },
+            {
+              "@id": "https://huggingface.co/spaces/darlednik/geneb-leaderboard"
+            }
+          ]
         }
       ],
       "license": {
@@ -1862,7 +1891,7 @@
       "identifier": "urn:uuid:8b801a91-3b7e-5845-af2e-59bbca7f6620",
       "name": "CASP16",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-casp16",
-      "description": "Will the team recognise its best structure?",
+      "description": "Teams predict the three-dimensional structure of individual proteins. Assessors compare submissions with experimental structures.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -1941,7 +1970,7 @@
       "identifier": "urn:uuid:0c00e53c-8b33-5711-b795-c81317ed26e7",
       "name": "CAFA4",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-cafa4",
-      "description": "Are we predicting protein function or the next database update?",
+      "description": "Programs predict protein functions. Later experimental annotations provide a test of those predictions.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2020,7 +2049,7 @@
       "identifier": "urn:uuid:c47a30db-644f-54fb-969c-742cfed8d5b7",
       "name": "iWildCam",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-iwildcam",
-      "description": "What happens when the camera moves?",
+      "description": "Image classifiers identify animal species in camera-trap photographs from locations absent from the training set.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2109,7 +2138,7 @@
       "identifier": "urn:uuid:21a977c5-a198-5971-b76a-c91d82227b05",
       "name": "TDC ADMET",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-tdc-admet",
-      "description": "What does a result on one molecular property tell you about the rest?",
+      "description": "Models predict individual drug properties such as absorption or toxicity. Each property has its own comparison.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2195,6 +2224,29 @@
           "inLanguage": "en",
           "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
+        },
+        {
+          "@id": "urn:uuid:fcca2160-d1e0-4a9b-8b14-27811dc8566d",
+          "@type": "CreativeWork",
+          "name": "TDC ADMET",
+          "identifier": "urn:uuid:fcca2160-d1e0-4a9b-8b14-27811dc8566d",
+          "url": "https://michalie.github.io/life-science-benchmarks/test.html#tdc-admet",
+          "dateModified": "2026-12-31",
+          "description": "How well does my model predict one property on a different set of chemical structures?",
+          "license": {
+            "@id": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          "http://www.w3.org/ns/prov#wasDerivedFrom": [
+            {
+              "@id": "https://tdcommons.ai/benchmark/overview/"
+            },
+            {
+              "@id": "https://tdcommons.ai/benchmark/admet_group/overview/"
+            },
+            {
+              "@id": "https://tdcommons.ai/benchmark/admet_group/01caco2/"
+            }
+          ]
         }
       ],
       "license": {
@@ -2208,7 +2260,7 @@
       "identifier": "urn:uuid:7c4e8968-7afd-56a3-ba66-fd3cbaebe5e9",
       "name": "CACHE Challenge 1",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-cache-1",
-      "description": "What did the experimental follow-up actually confirm?",
+      "description": "Teams nominate compounds predicted to bind a domain of the LRRK2 protein. Experimental assays check the predictions.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2303,7 +2355,7 @@
       "identifier": "urn:uuid:ced3250c-ec6b-5e44-938e-d5a63bf01266",
       "name": "LAB-Bench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-lab-bench",
-      "description": "Could a model answer without seeing the options?",
+      "description": "Language models answer biology research questions involving literature, figures, tables and sequences.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2394,7 +2446,7 @@
       "identifier": "urn:uuid:05c06691-7516-54f0-aeaf-56cdf3309039",
       "name": "BioBasicsBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-biobasicsbench",
-      "description": "Can an agent tell when the evidence runs out?",
+      "description": "Agents interpret raw observations from routine laboratory experiments and draw conclusions from the data.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2472,7 +2524,7 @@
       "identifier": "urn:uuid:1f440ebc-b8c0-5da4-8636-21da2207bebb",
       "name": "LifeSciBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-lifescibench",
-      "description": "How often does an answer with partial credit actually pass?",
+      "description": "Experts specify what a good response to a life-science research task should contain. Scores distinguish partial credit from a pass.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2553,7 +2605,7 @@
       "identifier": "urn:uuid:e524cc77-3a96-50d6-a038-b689beac065f",
       "name": "BixBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-bixbench",
-      "description": "Can an agent recover an answer from the data alone?",
+      "description": "Agents analyse biological datasets in notebooks and answer questions about their results.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2678,7 +2730,7 @@
       "identifier": "urn:uuid:f12b0525-efb7-5a37-8973-9533a668961b",
       "name": "BiomniBench-DA",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-biomnibench-da",
-      "description": "Did the model improve, or did its working environment change?",
+      "description": "Agents analyse biomedical data. The evaluation looks at the steps they took as well as their final answer.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2781,7 +2833,7 @@
       "identifier": "urn:uuid:0ce0a2fa-a07d-599b-a6a4-963c648588ba",
       "name": "BioResearchBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioresearchbench",
-      "description": "Could a full-credit answer still worry an expert?",
+      "description": "Models tackle extended biology research questions that require interpreting evidence and deciding what to investigate next.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2861,7 +2913,7 @@
       "identifier": "urn:uuid:7cac7c1a-a903-52d7-88b0-b64263c35263",
       "name": "OmicsBench · Michigan & AfterQuery",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-omics-michigan",
-      "description": "If a first answer is wrong, can the agent recover before the next question depends on it?",
+      "description": "Agents answer a sequence of linked questions about one study. Later decisions depend on earlier analyses.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2925,7 +2977,7 @@
       "identifier": "urn:uuid:cfa51df9-db7b-5141-b9c9-2beedcbef9a8",
       "name": "OmicBench · OmicVerse",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-omicverse",
-      "description": "Does the final analysis object contain the right results, even if the write-up sounds convincing?",
+      "description": "Coding agents complete multi-omics analyses. The evaluator checks the results saved in the analysis files.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -2977,7 +3029,7 @@
       "identifier": "urn:uuid:4415306a-9024-544e-a621-5b7d872b735d",
       "name": "OmicsBench v1 · LatchBio",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-omics-latch",
-      "description": "How do agents fare across different kinds of molecular data?",
+      "description": "A combined score summarises how agents handle data across eight molecular analysis benchmarks.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3035,7 +3087,7 @@
       "identifier": "urn:uuid:63b17c9e-9a9a-5bbf-9d54-50508b35a08f",
       "name": "OmicsBench · SeedScientist",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-omics-seed",
-      "description": "Can the model justify an answer about molecular sequences?",
+      "description": "Models predict properties from biological sequences and explain the evidence for their answers.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3087,7 +3139,7 @@
       "identifier": "urn:uuid:0ee909b4-98ca-573a-99d6-0616c812f39f",
       "name": "BioMysteryBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-mystery",
-      "description": "Can it recover the missing metadata from biological measurements?",
+      "description": "Agents infer missing information about a study from its biological data while working without the original publication.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3188,7 +3240,7 @@
       "identifier": "urn:uuid:02c8eaa4-bf56-5d2b-b5d5-479413820d5f",
       "name": "scBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-scbench",
-      "description": "Can my agent make a defensible decision from a single-cell dataset?",
+      "description": "Agents make a specific analysis decision from a snapshot of a single-cell RNA sequencing workflow.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3243,7 +3295,7 @@
       "identifier": "urn:uuid:a3c67562-b305-5805-9b69-2bc06e754059",
       "name": "BixBench3",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-bix3",
-      "description": "Can my agent reproduce a whole analysis when I choose the methods?",
+      "description": "Agents reproduce computational biology analyses from raw data, following specified methods and returning structured results.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3298,7 +3350,7 @@
       "identifier": "urn:uuid:4205802e-5f0d-54f3-ad04-bf8c4062f032",
       "name": "BioXArena",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioxarena",
-      "description": "Can an agent build a model that generalises to held-out biomedical data?",
+      "description": "Coding agents build predictive models from biomedical data. The organisers score predictions against hidden labels.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3356,7 +3408,7 @@
       "identifier": "urn:uuid:9ac649ad-5ad3-5ef2-a682-44b26049e20f",
       "name": "BioXArena-Pro",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioxpro",
-      "description": "Does a pipeline generalise when a whole biological group is held out?",
+      "description": "Coding agents build biomedical prediction pipelines. Most tasks test them on entire groups left out of training.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3411,7 +3463,7 @@
       "identifier": "urn:uuid:461731ea-976a-541a-82e7-1f2f7e1f61d7",
       "name": "GPQA Diamond",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-gpqa",
-      "description": "Does a high science score predict a working bioinformatics tool?",
+      "description": "Models answer graduate-level multiple-choice questions across biology, chemistry and physics.",
       "about": [],
       "keywords": [
         "Mixed science",
@@ -3463,7 +3515,7 @@
       "identifier": "urn:uuid:702db1f1-9a7d-5b06-85eb-82d19a6368d8",
       "name": "LABBench2",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-labbench2",
-      "description": "Can it find the right table, or only read one that I hand it?",
+      "description": "Agents find and interpret scientific information. The tasks distinguish retrieving evidence from reading material already supplied.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3524,7 +3576,7 @@
       "identifier": "urn:uuid:66422c1d-8472-5655-944f-f3dccdbbde91",
       "name": "Terminal-Bench-Science 0.1",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-tbs",
-      "description": "Can the agent produce a working scientific result in a terminal?",
+      "description": "Agents use a terminal to complete scientific computing tasks. Life sciences account for part of the test.",
       "about": [],
       "keywords": [
         "Mixed science",
@@ -3576,7 +3628,7 @@
       "identifier": "urn:uuid:f8b88372-072b-58b6-8ffb-45a0615f63b1",
       "name": "AI4Sci-Bench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-ai4sci",
-      "description": "Does the analysis still work when its code is run again?",
+      "description": "Agents analyse scientific data and produce results that evaluators can check by running their code again.",
       "about": [],
       "keywords": [
         "Mixed science",
@@ -3628,7 +3680,7 @@
       "identifier": "urn:uuid:1649399f-6e49-5b0e-9f75-9e0aee3232f8",
       "name": "CAMEO · fixed benchmarks",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-cameo",
-      "description": "How does my structure prediction method fare on an existing set of targets?",
+      "description": "Structure prediction methods submit models for a fixed set of protein targets for comparison with reference structures.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3686,7 +3738,7 @@
       "identifier": "urn:uuid:59f05be7-052e-5016-a2e1-7e2f8da4fdbf",
       "name": "MutaBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-muta",
-      "description": "Does the conclusion about general models survive in my specific task?",
+      "description": "General and specialist models predict the effects of variants and other molecular properties across different assays.",
       "about": [],
       "keywords": [
         "Life sciences",
@@ -3732,7 +3784,7 @@
       "identifier": "urn:uuid:097f1025-0b56-5e18-9d1e-350a1afd45f3",
       "name": "ATLAS · Visual Life Sciences (VIALS)",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-vials",
-      "description": "Can it read the actual image in front of it?",
+      "description": "Models answer questions about visual evidence in life-science images.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3790,7 +3842,7 @@
       "identifier": "urn:uuid:0cb57e1a-5572-50ee-b9c9-8242dca6be5e",
       "name": "SpatialBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-spatial",
-      "description": "Can a tool interpret a spatial transcriptomics analysis at a decision point?",
+      "description": "Agents interpret data at a decision point in a spatial transcriptomics analysis.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3845,7 +3897,7 @@
       "identifier": "urn:uuid:32030c5e-8c89-5a87-925e-a9233e0ff8d7",
       "name": "SpatialBench-Long",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-spatial-long",
-      "description": "Can an agent sustain a longer spatial analysis?",
+      "description": "Agents follow a spatial biology investigation through multiple analysis steps.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3900,7 +3952,7 @@
       "identifier": "urn:uuid:2b5e6418-fc76-5236-8204-0ba2c04474f5",
       "name": "EpiBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-epibench",
-      "description": "What does the agent do when the analysis reaches an epigenomics decision?",
+      "description": "Agents use data from an epigenomics workflow to answer a specific analysis question.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -3952,7 +4004,7 @@
       "identifier": "urn:uuid:7964e371-1490-5e7c-a678-539ea36536fa",
       "name": "VariantBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-variantbench",
-      "description": "Can an agent interpret genetic variation in the supplied evidence?",
+      "description": "Agents interpret genetic evidence in tasks involving variant discovery, statistical genetics and personal genomics.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -4004,7 +4056,7 @@
       "identifier": "urn:uuid:f6e4404f-4b94-538f-9edb-045cd6790799",
       "name": "ProteomicsBench · Bottom-Up",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-proteomics",
-      "description": "Does the tool notice when a plausible default analysis goes wrong?",
+      "description": "Agents analyse mass spectrometry data, from checking data quality to identifying and quantifying proteins.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -4062,7 +4114,7 @@
       "identifier": "urn:uuid:dc37742d-14b7-5a5f-95b8-0053b73d7781",
       "name": "MetagenomicsBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-metagenomics",
-      "description": "Can the agent support a claim about a microbial community?",
+      "description": "Agents analyse metagenomic data and interpret what the results say about microbial communities.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -4114,7 +4166,7 @@
       "identifier": "urn:uuid:87170f69-96ed-528b-b0cd-bb39506cb626",
       "name": "IVMicroscopyBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-ivmicroscopy",
-      "description": "Can the agent follow an event in a microscopy video of living tissue?",
+      "description": "Agents identify and follow events in microscopy recordings of living tissues and organisms.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -4169,7 +4221,7 @@
       "identifier": "urn:uuid:98f66ec8-3ba4-59f3-aff3-cb92aaa521cd",
       "name": "ScreenBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-screen",
-      "description": "Would the agent notice a bad record if nobody warned it?",
+      "description": "Agents inspect screening records for deliberately introduced errors while analysing the data.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -4221,7 +4273,7 @@
       "identifier": "urn:uuid:e23069ca-0991-5192-b860-50af1ff43a2f",
       "name": "OncologyBench",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-oncology",
-      "description": "Can an agent integrate several lines of evidence into one decision?",
+      "description": "Agents combine different sources of evidence to answer questions about cancer cases.",
       "about": [
         {
           "@type": "DefinedTerm",
@@ -4273,7 +4325,7 @@
       "identifier": "urn:uuid:800ee75a-07ff-5d33-abb3-8465fb59e5cd",
       "name": "LatchBio · Capabilities V1",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-latch-capabilities",
-      "description": "Which agents did well across biology?",
+      "description": "A weighted score combines biological tasks for each model and its agent software. Coverage can differ between rows.",
       "about": [],
       "keywords": [
         "Life sciences",
@@ -4316,7 +4368,7 @@
       "identifier": "urn:uuid:9510708a-ed7b-5489-a8d2-e9c991877e8f",
       "name": "Vals AI · Science Index",
       "url": "https://michalie.github.io/life-science-benchmarks/index.html#item-vals-science",
-      "description": "What happens when the job gets broader?",
+      "description": "This index averages three evaluations of scientific reasoning and analysis. BioMysteryBench is the biology component.",
       "about": [],
       "keywords": [
         "Mixed science",
@@ -4391,13 +4443,13 @@
     {
       "@id": "urn:uuid:cde9203d-a74b-57ea-afc2-ca565a8db449",
       "@type": "CollectionPage",
-      "name": "Compare models and methods",
+      "name": "Model and method results",
       "url": "https://michalie.github.io/life-science-benchmarks/results.html"
     },
     {
       "@id": "urn:uuid:c59b0daf-805e-59cc-b31f-32434563d2ac",
       "@type": "CollectionPage",
-      "name": "Test my own tool",
+      "name": "Testing options and access",
       "url": "https://michalie.github.io/life-science-benchmarks/test.html"
     },
     {
