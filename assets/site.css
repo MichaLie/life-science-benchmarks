@@ -325,6 +325,73 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 .source-row { padding-top: 13px; margin-top: 16px; border-top: 1px solid var(--line); gap: 6px 17px; font-size: 15px }
 .source-row a:first-child { width: 100%; font-size: 17px; font-weight: 600; text-decoration: none }
 
+/* Provider charts and independent results */
+#matching-reports { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 9px; font-size: 16px }
+.frontier { max-width: 1080px; margin: 0 auto }
+.front-header { padding: clamp(24px,3vw,40px) 0 24px }
+.front-header h1 { margin: 8px 0 }
+.front-header>p { font-size: 18px; max-width: 74ch }
+.front-header .jump { gap: 5px 22px; margin-top: 16px }
+.focus-report { padding-top: 25px; border-top: 1px solid var(--line) }
+.focus-report>p,.other-reports details>p { margin: 10px 0 6px; max-width: 88ch }
+.twin { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px clamp(32px,5vw,85px); margin: 22px 0 12px }
+.twin>div { min-width: 0 }
+.twin h3 { font-size: 20px; margin-bottom: 12px }
+.providers { gap: 6px; margin: 0 }
+.providers label { min-height: 42px; padding: 8px 4px }
+.providers .release { display: none; flex-basis: 100%; min-width: 0; order: 1 }
+.providers input:checked+label+.release { display: block }
+.twin fieldset { margin: 0 }
+.report { font-size: 16px; line-height: 1.52 }
+.report-source { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-top: 12px }
+.report-source a { font-weight: 600 }
+.report-source span,.report-note { font-size: 15px }
+.report-source span { color: var(--muted) }
+.report-note { display: inline-block; margin-top: 8px }
+.report table,.live table { margin: 9px 0 12px }
+.report :is(th,td),.live :is(th,td) { padding: 8px; overflow-wrap: anywhere }
+.report thead th:last-child { max-width: 10em }
+.report td em { font-size: 14px; color: var(--muted); font-weight: 400 }
+.leading>* { font-weight: 650; color: var(--active) }
+.rank { margin-left: 5px; font-size: 14px; color: var(--link); font-weight: 500; white-space: nowrap }
+.report .match { box-shadow: inset 0 -3px #68bcc3; background: var(--tint) }
+.uncertainty { margin: 18px 0 2px; font-size: 15px; font-variant-numeric: tabular-nums }
+.uncertainty div { max-width: 340px; margin-bottom: 9px }
+.uncertainty b { float: right }
+.uncertainty i { display: block; margin-top: 4px; background: var(--link); height: 6px; clear: both }
+.uncertainty p { color: var(--muted) }
+.live { margin-top: 8px; font-size: 15px }
+.live button { min-height: 42px; text-align: left }
+.live-status:not(:empty) { margin: 4px 0 8px; font-weight: 500 }
+.live-table details { margin: 0; border-top: 0; padding: 0 }
+.live-table summary { padding: 5px 0; font-size: 15px; width: fit-content }
+.live button+div:has(.live-status:not(:empty)) { margin: 6px 0 18px; padding: 8px 0 12px 14px; border-left: 3px solid var(--link) }
+.focus-report .live { padding-bottom: 6px }
+.focus-report .live button { padding: 7px 14px; border: 1px solid var(--link); border-radius: 4px; text-decoration: none }
+.focus-report .live button:hover { background: var(--wash) }
+#three-attempts summary { flex-wrap: nowrap }
+.take-home { border-left: 3px solid var(--link); padding-left: 18px; margin: 32px 0 40px; max-width: 85ch }
+.take-home p { margin: 6px 0 }
+.other-reports details:last-child { border-bottom: 1px solid var(--line) }
+.other-reports summary { display: grid; grid-template-columns: minmax(225px,32%) 1fr auto }
+.summary-question { font-weight: 400; color: var(--body) }
+@media (max-width: 830px) {
+  .twin { grid-template-columns: minmax(0,1fr); gap: 25px }
+  .frontier { max-width: 630px }
+  .twin>div+div { padding-top: 20px; border-top: 1px solid var(--line) }
+  .front-header { padding: 16px 0 }
+  .front-header h1 { font-size: clamp(26px,7vw,32px); margin: 5px 0 }
+  .front-header>p,.focus-report>p { font-size: 16px; line-height: 1.48 }
+  .front-header .jump { gap: 4px 16px; margin-top: 12px; font-size: 15px }
+  .focus-report { padding-top: 15px }
+  .focus-report .twin { margin-top: 15px }
+  .other-reports summary { grid-template-columns: 1fr auto; gap: 3px 12px }
+  .other-reports summary::after { grid-area: 1 / 2 / 3 / 3 }
+  .providers label { font-size: 14px }
+  .report thead th:last-child { max-width: 8em }
+  .report :is(th,td),.live :is(th,td) { padding: 8px 5px; font-size: 15px }
+}
+
 /* Testing directory */
 .key,.key[open] { border: 0; padding: 0; margin-top: 17px; max-width: var(--column) }
 #finder { display: grid; grid-template-columns: minmax(255px,1.65fr) repeat(4,minmax(0,1fr)); gap: 10px }

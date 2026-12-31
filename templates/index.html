@@ -32,7 +32,7 @@
 </div>
 </form>
 <p class="hint" id="lookup-tip" role="status" hidden><a href="results.html">Look up this name in results →</a> Only selected names appear here. Check the full boards for other models and methods.</p>
-<section id="more-results" aria-live="polite" hidden aria-label="Related reading"></section>
+<section id="more-results" aria-live="polite" hidden aria-label="Related results and reading" data-topics='{{frontier_names|tojson}}'></section>
 <div class="bar with-js"><div class="count"><span id="results" role="status" aria-live="polite">{{projects|length}} entries</span> <button type="button" class="text-btn" id="reset" hidden>Clear filters ×</button></div>
 <div class="tools"><label>Sort by <select id="sort"><option value="">Catalogue order</option><option value="az">Name A–Z</option><option value="latest">Newest report</option><option value="oldest">Oldest report</option><option value="use">Reuse evidence</option><option value="domain">Field</option></select></label>
 <button id="export" class="text-btn" type="button">Export CSV <span aria-hidden="true">↓</span></button></div></div>

@@ -94,7 +94,7 @@ def validate_fieldwork(c,fw):
     Draft202012Validator(schema,format_checker=FormatChecker()).validate(fw)
     assert c['identifier']==fw['catalogue']
     assert all(c[k]==fw[k] for k in ('version','modified','rights','license'))
-    items=fw['boards']+fw['access']
+    items=fw['boards']+fw['access']+fw['frontier']
     ids={c['identifier'],*(r['identifier'] for r in c['records'])}
     assert len({r['id'] for r in items})==len(items)
     for r in items:
@@ -107,6 +107,15 @@ def validate_fieldwork(c,fw):
         ids.add(r['identifier'])
         assert r['checked']<=c['modified']
         if 'guide' in r: assert r['guide'] in {a['slug'] for a in c['records']}
+    for topic in fw['frontier']:
+        reports=topic['reports']
+        assert len({r['source'] for r in reports})==len(reports)
+        assert reports[0]['kind']=='Release'
+        for r in reports:
+            assert r['kind']=='Board' or r['published']
+            assert not r['published'] or r['published']<=topic['checked']
+            assert all(urlparse(url).hostname for url in [r['source'],*[u for _,u in r['evidence']]])
+            results.report_stats(r)
     for b in fw['boards']:
         assert urlparse(b['source']).scheme=='https' and urlparse(b['source']).hostname
         assert len(set(b['columns']))==len(b['columns']), 'Duplicate table headings'
@@ -132,6 +141,7 @@ def build(base=''):
     validate_fieldwork(c,fw)
     tests={r['id']:r for r in fw['access']}
     boards={r['id']:r for r in fw['boards']}
+    frontier={r['id']:r for r in fw['frontier']}
     if base:
         assert base.startswith('https://') and base.endswith('/') and urlparse(base).netloc
     rows=c['records']
@@ -155,13 +165,15 @@ def build(base=''):
     year=int(c['modified'][:4])
     env=Environment(loader=FileSystemLoader(ROOT/'templates'),autoescape=select_autoescape(['html']),undefined=StrictUndefined,trim_blocks=True,lstrip_blocks=True)
     env.tests['contains']=lambda seq, key: key in seq
-    env.globals.update(shared_scores=results.shared_scores, vals_pair=results.vals_pair)
+    env.globals.update(shared_scores=results.shared_scores, vals_pair=results.vals_pair,
+                       report_stats=results.report_stats,frontier=frontier,
+                       frontier_names={key:r['name'] for key,r in frontier.items()})
     env.filters['nice']=lambda d: date.fromisoformat(d).strftime('%d %b %Y').lstrip('0')
     (OUT/'benchmarks').mkdir(parents=True,exist_ok=True)
     (OUT/'.nojekyll').write_text('')
     (OUT/'compare').mkdir(exist_ok=True)
     (OUT/'assets').mkdir(exist_ok=True)
-    for name in ['site.css','index.js','mark.svg']:
+    for name in ['site.css','index.js','live.js','mark.svg']:
         shutil.copyfile(ROOT/'assets'/name, OUT/'assets'/name)
     (OUT/'assets/clusters.svg').write_text(art())
     for name in ['catalog.json','catalog.schema.json','fieldwork.json','fieldwork.schema.json','index.schema.json','edam.json']:
@@ -208,7 +220,12 @@ def build(base=''):
                 'version':c['version'],'creativeWorkStatus':r['review']}
 
     def field_entity(a, page):
-        sources=([a['source'],*[u for _,u in a.get('evidence',[])]] if page=='results' else [u for _,u in a['links']])
+        if page=='frontier':
+            sources=[u for r in a['reports'] for u in [r['source'],*[v for _,v in r['evidence']]]]
+        elif page=='results':
+            sources=[a['source'],*[u for _,u in a.get('evidence',[])]]
+        else:
+            sources=[u for _,u in a['links']]
         return {'@id':a['identifier'],'@type':'CreativeWork','name':a['name'],'identifier':a['identifier'],
                 'url':base+page+'.html#'+a['id'],'dateModified':a['checked'],'description':a['question'],
                 'license':licence,PROV+'wasDerivedFrom':[{'@id':u} for u in sources]}
@@ -265,14 +282,15 @@ def build(base=''):
     def teaching_page(section,title,aim,slugs=(),minutes=0,pair=None):
         path=section+'.html'
         stable='urn:uuid:'+str(uuid.uuid5(uuid.UUID(c['identifier']),section))
-        page_type='LearningResource' if minutes else ('CollectionPage' if section in ('questions','results','test') else 'AboutPage')
+        collections={'results':boards,'test':tests,'frontier':frontier}
+        page_type='LearningResource' if minutes else ('CollectionPage' if section=='questions' or section in collections else 'AboutPage')
         page={'@context':CONTEXT,'@id':stable,'@type':page_type,'name':title,
               'url':base+path if base else Path(path).name,'description':aim,
               'keywords':['life sciences','benchmarking','data interpretation'],'identifier':stable,
               'creator':meta['creator'],'inLanguage':'en','dateModified':c['modified'],
               'license':licence,DCT+'rights':c['rights'],'about':[{'@id':c['identifier']}],'version':c['version']}
-        if section in ('results','test'):
-            collection=boards if section=='results' else tests
+        if section in collections:
+            collection=collections[section]
             page['hasPart']=[field_entity(a,section) for a in collection.values()]
             meta['subjectOf'].append({'@id':stable,'@type':page_type,'name':title,'url':base+path})
         if minutes:
@@ -284,11 +302,14 @@ def build(base=''):
                         isBasedOn=[{'@id':byslug[k]['identifier']} for k in slugs])
             page[DCT+'references']={'@id':TRAINING}
             meta['subjectOf'].append({'@id':stable,'@type':page_type,'name':title,'url':base+path})
-        render('compare.html' if pair else path,path,nav='questions' if pair else section,
+        nav='results' if section=='frontier' else section
+        render('compare.html' if pair else path,path,nav='questions' if pair else nav,
                title=title,metadata=page,description=aim,pair=pair,minutes=minutes)
 
     teaching_page('results','Model and method results',
                   'Look up a model or method in selected comparisons, see who ran each evaluation and visit the full results.')
+    teaching_page('frontier','Frontier model comparisons',
+                  'Compare scores from model releases and independent evaluations. Check the latest Vals AI results and see what the scores mean for life science.')
     teaching_page('test','Testing options and access',
                   'Find datasets, scoring routes and access conditions for research tools and agents.')
     teaching_page('basics','How benchmarks work',

@@ -59,6 +59,10 @@ def sources():
         for r in fieldwork[kind]:
             links = [('Results', r['source']), *r.get('evidence', [])] if kind == 'boards' else r['links']
             yield r['id'], kind, r['checked'], days, links
+    for topic in fieldwork['frontier']:
+        for report in topic['reports']:
+            links = [(report['publisher'], report['source']), *report['evidence']]
+            yield topic['id'], 'frontier', topic['checked'], 7, links
 
 
 def main():

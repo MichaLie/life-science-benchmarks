@@ -1,5 +1,11 @@
 # Change history
 
+## 0.8.0 · 31 December 2026 · Community preview
+
+Frontier model comparisons now cover Terminal-Bench-Science 0.1, GPQA Diamond, HLE-Diamond, HealthBench Professional and two versions of the Artificial Analysis Intelligence Index. Search for a model in Results or follow the catalogue link to compare release charts and independent evaluations. The examples explain changes in tools, attempts, competitors, scoring rules and uncertainty.
+
+Readers can request a live preview from Vals AI for Terminal-Bench-Science, BioMysteryBench and the Vals Science Index. The preview keeps the board date separate from the time of the request. The dated comparisons work offline and remain in the fieldwork export. Each new comparison has a stable identifier and a separate entry in the evidence review process.
+
 ## 0.7.0 · 31 December 2026 · Community preview
 
 The catalogue now leads with the biological task, score interpretation and testing conditions for each entry. All 53 entries have a plain-language task description. The index JSON, CSV and linked metadata carry it too. The results page finds named models and methods in selected tables and links to the full sources. Learning resources remain available below the catalogue.

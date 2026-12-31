@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "live.html" import live %}
+{% macro scores(report,topic) -%}
+{% set stats=report_stats(report) %}
+<div class="report">
+<div class="report-source"><a href="{{report.source}}">{{report.publisher}} ↗</a>
+<span>{{report.kind}} · {% if report.published %}{{report.published|nice}}{% else %}checked {{topic.checked|nice}}{% endif %}</span></div>
+<table aria-label="{{topic.name}} · {{report.publisher}} · {{report.metric}}">
+<thead><tr><th scope="col">Model{% if report.publisher=='Artificial Analysis' %} and setting{% endif %}</th><th scope="col">{{report.metric}}</th></tr></thead>
+<tbody>{% for name,score in report.rows %}
+<tr{% if loop.index<=stats.leaders %} class="leading"{% endif %}><th scope="row"><span>{{name}}</span>{% if loop.index<=stats.leaders %} <span class="rank">{{'Tied first' if stats.leaders>1 else 'First'}}</span>{% endif %}</th>
+<td>{% if score==none %}<em>Unreported</em>{% else %}{{score}}{{'%' if report.unit=='%' else ''}}{% endif %}</td></tr>
+{% endfor %}</tbody></table>
+<p class="setup">{{report.setup}}</p>
+{% if report.leader_se is defined %}
+<div class="uncertainty">
+<div>Lead over GPT-6.3 <b>{{stats.gap}} points</b><i style="width:{{stats.relative}}%" aria-hidden="true"></i></div>
+<div>Opus standard error <b>{{report.leader_se}} points</b><i aria-hidden="true"></i></div>
+<p>Both bars use percentage points. The longer bar shows uncertainty in the Opus estimate alone. We would need results paired by task to judge whether the lead is reliable.</p>
+</div>
+{% endif %}
+{% for label,url in report.evidence %}<a class="report-note" href="{{url}}">{{label}} ↗</a>{% endfor %}
+</div>
+{%- endmacro %}
+{% block body %}
+<script defer src="assets/live.js"></script>
+{% set main=frontier['terminal-science'] %}
+{% set releases=main.reports|selectattr('kind','equalto','Release')|list %}
+{% set vals=main.reports|selectattr('publisher','equalto','Vals AI')|first %}
+{% set independent=main.reports|selectattr('publisher','equalto','Artificial Analysis')|first %}
+<article class="frontier">
+<header class="front-header">
+<div class="eyebrow"><a href="results.html">← Model and method results</a></div>
+<h1>Frontier LLM results</h1>
+<p>Anthropic’s chart puts Claude first. <a href="#independent">Vals AI reports a tie</a> between two GPT models. How can both be true on the same science test?</p>
+<div class="jump">{% for topic in frontier.values() %}<a href="#{{topic.id}}">{{topic.name}}</a>{% endfor %}</div>
+</header>
+<section class="focus-report" id="{{main.id}}" data-checked="{{main.checked}}">
+<div class="stamp"><h2>{{main.name}}</h2><span>Checked {{main.checked|nice}}</span></div>
+<small class="stale" hidden>Review due. Check the original boards for newer results.</small>
+<p>{{main.reading}}</p>
+<div class="twin">
+<div>
+<h3>Provider comparison</h3>
+<fieldset><legend class="sr">Choose a provider’s launch chart</legend>
+<div class="switch providers" aria-live="polite">
+{% for r in releases %}
+<input type="radio" name="publisher" id="show-{{loop.index}}" value="{{r.publisher|lower}}" {% if loop.first %}checked{% endif %}><label for="show-{{loop.index}}">{{r.publisher}}</label>
+<div class="release">{{scores(r,main)}}</div>
+{% endfor %}
+</div></fieldset>
+</div>
+<div id="independent">
+<h3>Independent comparison</h3>
+{{live('terminal-science',vals.source,vals.published)}}
+{{scores(vals,main)}}
+<details id="three-attempts"><summary>How Artificial Analysis averages three attempts</summary>
+{{scores(independent,main)}}
+</details>
+</div>
+</div>
+<div class="take-home">
+<h3>Which result fits your work?</h3>
+<p>The charts use different software and numbers of attempts. You can’t tell which difference changed the order. For a lab with one try per task, the Vals AI setup may be closer. For biological data analysis, compare <a href="results.html#investigation">BioMysteryBench</a> with the broader <a href="results.html#science">Vals Science Index</a>.</p>
+<a href="test.html#tbs">Who can run Terminal-Bench-Science? →</a>
+</div>
+</section>
+<section class="other-reports">
+<h2>More benchmarks in model releases</h2>
+{% for topic in frontier.values() if topic.id!=main.id %}
+<details id="{{topic.id}}" data-checked="{{topic.checked}}">
+<summary><span>{{topic.name}}</span> <span class="summary-question">{{topic.question}}</span></summary>
+<p>{{topic.reading}}</p>
+<small>Checked {{topic.checked|nice}}. <span class="stale" hidden>Review due. Check the sources for updates.</span></small>
+<div class="twin">{% for r in topic.reports %}{{scores(r,topic)}}{% endfor %}</div>
+{% if topic.id=='gpqa-diamond' %}<a href="test.html#gpqa">How to access GPQA Diamond →</a>{% endif %}
+{% if topic.id=='intelligence-index' %}<a href="results.html#same-tests">See what happens when two models take different tests →</a>{% endif %}
+</details>
+{% endfor %}
+</section>
+<div class="footnote">We show the models in each release row and selected leading rows from independent boards. “First” applies within one table, including ties at the precision shown. Launch dates and board dates come from the publisher. Where a board gives no date, we show when we checked it. “Check live results” contacts Vals AI only when you choose it. The saved tables stay available offline. <a href="fieldwork.json" download>Download the reviewed figures</a>.</div>
+</article>
+{% endblock %}

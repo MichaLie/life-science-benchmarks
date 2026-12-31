@@ -42,9 +42,20 @@ function matchesName(name, query) {
   return parts.length>0 && parts.every(p=>label.some(w=>w===p||(/^\p{L}{3}/u.test(p)&&w.startsWith(p))));
 }
 
+function matchesTopic(title,query){
+  const aliases={'HLE-Diamond':'Humanity’s Last Exam','AA Intelligence Index':'Artificial Analysis',
+    'Terminal-Bench-Science 0.1':'TBS'};
+  const keys=terms(query);
+  return (keys.length>1 || keys[0]?.length>=3) && matchExtra(title+' '+(aliases[title]||''),query);
+}
+
 if ($('#lookup')) {
   const lookup=$('#lookup'), input=lookup.elements.q;
   const clear=$('#clear-lookup'), links=$('#matching-boards'), sources=$('#sources');
+  const reports=$('#matching-reports');
+  const topics=Array.from(reports.querySelectorAll('a'),a=>({
+    a,names:JSON.parse(a.dataset.names),target:a.hash
+  }));
   // Keep the complete table and setup visible. One protein appears in both assay views.
   const groups=$$('.board').map(section=>({
     section,
@@ -69,8 +80,14 @@ if ($('#lookup')) {
       links.append(a);
     }
     const count=links.childElementCount;
+    for (const {a,names,target} of topics) {
+      a.hidden=!q || !(names.some(name=>matchesName(name,q)) || matchesTopic(a.textContent,q));
+      a.href='frontier.html?'+new URLSearchParams({q})+target;
+    }
+    reports.hidden=!reports.querySelector('a:not([hidden])');
     $('#matches').textContent=!q?'':count?
-      'Matches in '+count+(count===1?' comparison.':' comparisons.')+' Open a comparison for the highlighted rows. Other results may appear on the full boards.':
+      'Matches in '+count+(count===1?' comparison here.':' comparisons here.')+' Open a comparison for the highlighted rows.':
+      !reports.hidden?'Found in frontier reports. No match in the selected rows on this page.':
       'No match in the selected rows. The full results may include this name.';
     sources.open=!!q&&!count;
     $('#all-comparisons').hidden=!!q;
@@ -98,10 +115,17 @@ if(searchForm)document.addEventListener('keydown',e=>{
     e.preventDefault();searchForm.elements.q.focus();
   }
 });
-// Lessons are suggestions, never extra rows in the result count or export.
+// Related comparisons and readings never add rows to the catalogue or export.
 function suggestReading(query) {
   const box=$('#more-results');
   box.replaceChildren();
+  for(const [id,title] of Object.entries(JSON.parse(box.dataset.topics))) {
+    if(!matchesTopic(title,query))continue;
+    const link=document.createElement('a');
+    link.href='frontier.html#'+id;
+    link.textContent=title+' · compare frontier models →';
+    box.append(link);
+  }
   for(const [text,label,href] of [
     ['benchmaxxing benchmaxing contamination leakage training exposure shortcuts open closed hidden public test set','Was the test already familiar?','basics.html#open'],
     ['benchmark leaderboard index reference study challenge live independent provider evaluation','How benchmarks work','basics.html'],
@@ -317,7 +341,8 @@ if (form) {
     suggestReading(q);
     const lookup=$('#lookup-tip');
     const named=rows.some(row=>row.named);
-    lookup.hidden=!q||!!n&&!named;
+    const topicLink=$('#more-results a[href^="frontier.html"]');
+    lookup.hidden=!q || (!named && (n>0 || !!topicLink));
     lookup.querySelector('a').href='results.html?'+new URLSearchParams({q});
     $('#results').textContent=(n===rows.length?n:n+' of '+rows.length)+' entries';
     $('#empty').hidden=!!n||!$('#more-results').hidden;
@@ -490,7 +515,26 @@ if($('#finder')){
   window.addEventListener('hashchange',restoreTests);
   restoreTests();
 }
-for(const section of $$('.board[data-checked]')){
+if ($('.frontier')) {
+  const q=safeQuery.get('q');
+  if(q){
+    for(const name of $$('.report tbody th span:first-child')){
+      if(matchesName(name.textContent,q))name.classList.add('match');
+    }
+    if($('#three-attempts .match'))$('#three-attempts').open=true;
+  }
+  // Keep the selected launch chart in a copied URL, including a model lookup.
+  const choices=$$('.providers input');
+  const chosen=choices.find(r=>r.value===safeQuery.get('provider')) ||
+    choices.find(r=>r.labels[0].nextElementSibling.querySelector('.match'));
+  if(chosen)chosen.checked=true;
+  for(const choice of choices)choice.addEventListener('change',()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('provider',choice.value);
+    try {history.replaceState(null,'',url)} catch {}
+  });
+}
+for(const section of $$('.board[data-checked],.frontier [data-checked]')){
   const today=new Date().toISOString().slice(0,10);
   if(Date.parse(today)-Date.parse(section.dataset.checked)>=7*86400000)section.querySelector('.stale').hidden=false;
 }

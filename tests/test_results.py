@@ -7,6 +7,28 @@ import results
 from tools import check_latch, check_projection, review
 
 
+class ReportTests(unittest.TestCase):
+    def test_equal_displayed_scores_and_missing(self):
+        report=dict(rows=[['X','65'],['Y','65.0'],['Z',None]],unit='points')
+        self.assertEqual(results.report_stats(report),dict(leaders=2,gap=0))
+
+    def test_gap_and_single_estimate_error(self):
+        report=dict(rows=[['X','75.3'],['Y','74.9']],unit='%',leader_se='4.0')
+        stats=results.report_stats(report)
+        self.assertEqual(str(stats['gap']),'0.4')
+        self.assertEqual(stats['relative'],10)
+        for error in ('0','0.3','105'):
+            with self.assertRaises(ValueError):
+                results.report_stats(dict(report,leader_se=error))
+
+    def test_separate_missing_unsorted_duplicate_and_invalid(self):
+        for values in [('76',None,'75'),('0','1'),('101','99'),('1',None),('1','-1')]:
+            with self.assertRaises(ValueError):
+                results.report_stats(dict(rows=list(zip('XYZ',values)),unit='%',metric='Accuracy'))
+        with self.assertRaises(ValueError):
+            results.report_stats(dict(rows=[['X','10'],['X','10']],unit='points'))
+
+
 class LabelProjectionTests(unittest.TestCase):
     def setUp(self):
         self.board = dict(columns=['Method','Accuracy','Macro F1'], metric='Immune Cell Atlas', rows=[])

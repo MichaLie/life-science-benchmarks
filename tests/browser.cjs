@@ -10,6 +10,74 @@ const {projects:entries}=require('../docs/index.json');
 const fw=require('../docs/fieldwork.json');
 const bySlug=new Map(records.map(r=>[r.slug,r]));
 const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
+
+async function checkLive(browser,errors) {
+  // Only test against intercepted responses. No publisher request leaves the browser.
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  await page.clock.setFixedTime(new Date('2027-01-03T08:30:00Z'));
+  page.setDefaultTimeout(5000);
+  page.on('pageerror',e=>errors.push(String(e)));
+  const requests=[];
+  let html;
+  await page.route('https://**/*',async route=>{
+    const req=route.request();
+    requests.push([req.url(),req.headers().referer,req.headers().cookie]);
+    if(!html)return route.abort();
+    await route.fulfill({contentType:'text/html',headers:{'access-control-allow-origin':'*'},body:html});
+  });
+  const source='https://www.vals.ai/benchmarks/';
+  function fixture(title,method,rows,terminal){
+    const metric=terminal?'<th>Harness</th><th>Score</th>':'<th>Accuracy</th>';
+    return '<h1>'+title+'</h1><p>Updated 1/2/2027</p><p>'+method+'</p>'+
+      '<h2 id="benchmark-leaderboard-title">'+title+' leaderboard</h2>'+
+      '<table aria-labelledby="benchmark-leaderboard-title"><thead><tr><th>Rank</th><th>Model</th>'+metric+'</tr></thead><tbody>'+
+      rows.map(([name,score],i)=>'<tr><td>'+(i+1)+'</td><th>'+name+'</th>'+
+        (terminal?'<td>Mini-SWE-agent</td>':'')+'<td>'+score+'</td></tr>').join('')+
+      '</tbody></table><img src="https://invalid.example/image"><script>document.title="injected"</script>';
+  }
+  const sample=fixture('Terminal-Bench-Science','70 tasks from upstream v0.1.0',
+    [['Example A','83.00%'],['Example B','83.00%'],['Example C','78.50%'],['Example D','78.50%'],['Example E','60.00%']],true);
+  const click=async(key,body,path)=>{
+    html=body;
+    const count=requests.length;
+    const panel=page.locator('.live[data-board="'+key+'"]');
+    await panel.locator('button').click();
+    await panel.locator('a').waitFor();
+    assert.deepEqual(requests.slice(count),[[source+path,undefined,undefined]]);
+    assert.equal(await panel.locator('a').getAttribute('href'),source+path);
+    return panel;
+  };
+  await page.goto(local('frontier.html')+'?q=private+lookup');
+  assert.equal(requests.length,0);
+  const saved=await page.innerText('#independent>.report');
+  const run=body=>click('terminal-science',body,'terminal-bench-science');
+  const panel=await run(sample);
+  assert.notEqual(await page.title(),'injected');
+  assert.equal(await panel.locator('.rank').count(),2);
+  assert.equal(await panel.locator('tbody tr:visible').count(),4);
+  assert.match(await panel.locator('.live-status').innerText(),/2 Jan 2027.*3 Jan 2027/);
+  assert.equal(await page.locator('.frontier .stale[hidden]').count(),fw.frontier.length);
+  for(const broken of [null,'<p>unavailable</p>',sample.replace('1/2/2027','1/2/2025'),sample.replace('1/2/2027','3/5/2099'),
+    sample.replace('0.1.0','0.2.0'),sample.replace('Mini-SWE-agent','different software'),sample.replace('83.00','101'),
+    sample.replace('83.00','21.00'),sample.replace('Score','Cost'),sample.replace('Example A','Example B')]){
+    await run(broken);
+    assert.match(await panel.innerText(),/Could not verify/);
+    assert.equal(await panel.locator('table').count(),0);
+    assert.equal(await page.innerText('#independent>.report'),saved);
+  }
+  await page.goto(local('results.html')+'?q=private+lookup');
+  for(const [key,path,title,method] of [
+    ['science','science_index','Vals Science Index','even weighting of three benchmarks BioMysteryBench, MysteryMechanism, and Terminal-Bench-Science'],
+    ['investigation','biomysterybench','BioMysteryBench','Terminus 2 agent harness']]){
+    const rows=fw.boards.find(b=>b.id===key).rows.slice(0,3).map(r=>[r[0],r.at(-1)]);
+    const board=await click(key,fixture(title,method,rows,false),path);
+    assert.match(await board.innerText(),/match the saved table/);
+    await board.locator('summary').click();
+    assert.equal(await board.locator('tbody tr:visible').count(),3);
+  }
+  await page.close();
+}
+
 (async()=>{
  const browser=await chromium.launch();
  try {
@@ -25,7 +93,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     await page.goto(local('index.html'));
     assert.match(await page.innerText('.hero'),new RegExp(entries.length+' entries across '+new Set(entries.map(r=>r.domain)).size+' fields'));
     assert.equal(await page.locator('.hero img').count(),0);
-    for (const href of ['results.html','test.html']) {
+    for (const href of ['results.html','test.html','frontier.html']) {
       const box=await page.locator('.hero a[href="'+href+'"]').boundingBox();
       assert(box&&box.y+box.height<page.viewportSize().height,href);
     }
@@ -66,6 +134,7 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     await page.locator('#lookup').waitFor();
     assert.equal(await page.inputValue('#lookup input'),'Gemini 4 Neon');
     assert.match(await page.innerText('#matches'),/No match in the selected rows/);
+    assert(await page.isVisible('#matching-reports a[href$="#terminal-science"]'));
     assert(await page.isVisible('#sources a[href="#providers"]'));
     assert.equal(await page.locator('#sources a[href^="https:"]:visible').count(),fw.boards.length+1);
     await page.fill('#lookup input','Geneformer');
@@ -478,7 +547,35 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
     for(const b of fw.boards)assert.equal(await dated.isVisible('#'+b.id+' .stale'),now-Date.parse(b.checked)>=7*day);
   }
   await dated.close();
-  const files=['index.html','test.html','results.html','basics.html','walkthrough.html','about.html','reading.html','questions.html',...comparisons.map(x=>'compare/'+x.slug+'.html'),...records.map(r=>'benchmarks/'+r.slug+'.html')];
+  // Keep the independent board fixed when changing the launch chart.
+  await page.goto(local('index.html')+'?q=Humanity%27s+Last+Exam');
+  await page.click('#more-results a[href="frontier.html#hle-diamond"]');
+  assert(await page.isVisible('#hle-diamond table'));
+  await page.goto(local('results.html')+'?q=HealthBench');
+  assert(await page.isVisible('#matching-reports a[href$="#healthbench-professional"]'));
+  await page.goto(local('results.html')+'?q=Gemini+4+Neon');
+  await page.click('#matching-reports a[href$="#terminal-science"]');
+  assert.equal(await page.innerText('.release:visible .match'),'Gemini 4 Neon');
+  assert.equal(await page.locator('#independent>.report .rank').count(),2);
+  assert.deepEqual(await page.locator('.uncertainty b').allTextContents(),['0.4 points','4.0 points']);
+  const saved=await page.innerText('#independent>.report');
+  for(const [index,leader] of ['Claude Opus 5.6','GPT-6.3 Astra','Gemini 4 Neon'].entries()){
+    await page.click('label[for=show-'+(index+1)+']');
+    assert.equal(await page.innerText('.release:visible .leading th span:first-child'),leader);
+    assert.equal(await page.innerText('#independent>.report'),saved);
+    assert.equal(await page.locator('.release:visible').count(),1);
+  }
+  assert.equal(new URL(page.url()).searchParams.get('provider'),'google');
+  await page.reload();
+  assert(await page.isChecked('#show-3'));
+  await page.goto(local('frontier.html')+'#healthbench-professional');
+  assert.equal(await page.innerText('#healthbench-professional em'),'Unreported');
+  await page.goto(local('frontier.html')+'#intelligence-index');
+  assert(!(await page.locator('#intelligence-index table').allInnerTexts()).join('').includes('%'));
+  await page.goto(local('frontier.html')+'#three-attempts');
+  assert(await page.isVisible('#three-attempts table'));
+  await checkLive(browser,errors);
+  const files=['index.html','test.html','results.html','frontier.html','basics.html','walkthrough.html','about.html','reading.html','questions.html',...comparisons.map(x=>'compare/'+x.slug+'.html'),...records.map(r=>'benchmarks/'+r.slug+'.html')];
   for (const file of files) {
    await page.goto(local(file));
    await page.evaluate(()=>document.querySelectorAll('details').forEach(e=>e.open=true));
@@ -534,6 +631,12 @@ const local = f=>pathToFileURL(path.resolve(__dirname,'../docs',f)).href;
   await offline.goto(local('results.html'));await offline.click('[for=mode2]');assert(await offline.isVisible('.mode2'));
   await offline.click('#same-tests summary');
   assert(await offline.isVisible('#same-tests table'));
+  await offline.goto(local('frontier.html'));
+  await offline.click('[for=show-3]');
+  assert.equal(await offline.innerText('.release:visible .leading th span:first-child'),'Gemini 4 Neon');
+  assert(await offline.isHidden('.live button'));
+  await offline.click('#hle-diamond summary');
+  assert(await offline.isVisible('#hle-diamond table'));
   assert.deepEqual(errors,[]);
   console.log('Browser QA passed · all pages at five widths · offline and no-JS · filters, export, keyboard and exercises · automated accessibility checks on '+files.length+' pages.');
  } finally {await browser.close()}

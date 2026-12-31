@@ -6,6 +6,8 @@ Find a benchmark for your biological question, see what its scores mean and chec
 
 Start with a field below or [browse entries with results](https://michalie.github.io/life-science-benchmarks/index.html?view=compare#catalogue). Each row describes the task. Open **What the score means** for the finding, its limits and the source.
 
+**Saw a new model claim?** [Compare frontier LLMs](https://michalie.github.io/life-science-benchmarks/frontier.html) across five benchmarks. Switch between Anthropic, OpenAI and Google release tables, check current results at Vals AI and see why a lead on a science benchmark can tell you little about biology.
+
 <details>
 <summary>Browse all 53 projects by field</summary>
 
@@ -47,7 +49,9 @@ Choose a field to open its entries. The last column counts projects with at leas
 
 A benchmark defines a task and scoring rules. A leaderboard reports results under those rules. Match the task, edition, metric and software before comparing scores. On the [LatchBio Capabilities V1 board](https://michalie.github.io/life-science-benchmarks/results.html#biology), for example, the four leading configurations cover either 12 or 13 tests. We show the published values alongside [our calculation on the 12 shared tests](https://michalie.github.io/life-science-benchmarks/results.html#same-tests).
 
-The results search covers selected rows from six boards and the ProteinGym study. A model missing here may still appear in the [organisers’ full results](https://michalie.github.io/life-science-benchmarks/results.html#sources). The catalogue also distinguishes [provider reports](https://michalie.github.io/life-science-benchmarks/results.html#providers) from comparisons run by other groups.
+The [results search](https://michalie.github.io/life-science-benchmarks/results.html) covers selected rows from six boards, the ProteinGym study and five frontier model comparisons. A model missing here may still appear in the [organisers’ full results](https://michalie.github.io/life-science-benchmarks/results.html#sources).
+
+On [Terminal-Bench-Science](https://michalie.github.io/life-science-benchmarks/frontier.html#terminal-science), [BioMysteryBench](https://michalie.github.io/life-science-benchmarks/results.html#investigation) and the [Vals Science Index](https://michalie.github.io/life-science-benchmarks/results.html#science), **Check live results at Vals AI** reads the latest public board on demand. The source date and fetch time appear with the preview. The reviewed tables stay available offline. The other comparisons link to the original releases and boards.
 
 ## Who can run what?
 
@@ -64,7 +68,7 @@ Of the [33 entries with testing information](https://michalie.github.io/life-sci
 
 ## Coverage and review
 
-**Community preview 0.7.0** includes 6 dated source tables and 35 testing routes. We checked all six tables on 31 December 2026. Individual records give their own check dates. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
+**Community preview 0.8.0** includes 6 dated source tables and 35 testing routes. We checked all six tables on 31 December 2026. Individual records give their own check dates. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
 
 - [Documented reuse](https://michalie.github.io/life-science-benchmarks/index.html?view=use#catalogue) links to later applications. Unassessed projects may also be widely used.
 - [Recently added](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) means new to the catalogue. Choose **More filters → Report date** for the publication year.

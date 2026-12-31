@@ -1,0 +1,44 @@
+{
+  "version": "0.8.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Recheck the comparison headline and clarify what changes across charts.",
+  "limitations": "AI editorial follow-up. Larger source tables, especially rankings on different dates, may tell a different story. No original benchmark run or significance test.",
+  "checks": {
+    "identity_and_version": "The additional copy identifies the terminal task, the scope of the launch claim, the different cohorts in the exam and the unit of the index. No scores or dates changed.",
+    "sources_and_corrections": "Compared the downloaded source tables and methodology notes again. The release and independent board are both dated 21 December 2026. The release row puts Opus first. Vals explicitly reports a tie.",
+    "claims_and_limits": "The scope statement concerns 19 of 70 tasks. The broader exam comparison includes two models that Google left out. Several evaluation conditions changed together. We cannot identify a causal factor.",
+    "access_and_rights": "Public sources and independent result links remain available. No access or reuse conditions changed. The runtime view does not populate any reviewed record.",
+    "metadata_and_links": "Verified report-to-source mappings, checked all configurations again and traced the shareable provider selection. Kept date and metric visible beside the table.",
+    "dependent_pages": "Inspected the first desktop and phone layouts and traced the claim to its two reviewed tables. The direct link to Vals AI and the secondary examples stay under Results."
+  },
+  "records": {
+    "frontier/terminal-science": {
+      "sha256": "2d0f2eef76e7e6fde6d19a02f076717a66cb28d601a8c61f6d975f25f547edda",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:419df2ff-2448-5c5a-b0e9-c24ddd27bc7a",
+      "locator": "Vals AI Background (upstream v0.1.0), Methodology, Scoring and first five rows. Anthropic Latest row and system card pp. 225–226. Artificial Analysis 0.1 Background and three-repeat definition."
+    },
+    "frontier/hle-diamond": {
+      "sha256": "fabb0de983b937a384ef0c5ca73d1ef7c740eb55c99728d3af621e478da408ca",
+      "source": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "identifier": "urn:uuid:a461d2ed-9c64-5936-aeb3-d36293e26a42",
+      "locator": "Google DeepMind Helium comparison, Science and reasoning, HLE-Diamond. Cross-check the four model names against the top three configurations on the Artificial Analysis HLE-Diamond board."
+    },
+    "frontier/intelligence-index": {
+      "sha256": "b30690ab34e5be1abb27713272e35012f8eebabdab9441f34d0a2e77135448e0",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:156ed637-5321-5f95-924c-072bd54218c6",
+      "locator": "Anthropic Latest, AA Intelligence Index v5.1 and §8.3 of the accompanying system card, p. 221. Compare the unit with the OpenAI launch, v5.0.2."
+    },
+    "page/frontier": {
+      "sha256": "b5fe2c6b8fa10a6d2c270aaa2c34bd0c2325cb83130dbbd55a2153e86fa8f825",
+      "source": "templates/frontier.html",
+      "identifier": null,
+      "locator": "Opening lines and #independent. Compare the Anthropic leader and second model with the Vals tie on Terminal-Bench-Science. The page audit now depends on the full science comparison."
+    }
+  }
+}

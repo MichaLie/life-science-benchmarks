@@ -1,0 +1,32 @@
+{
+  "version": "0.8.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Link the benchmark name a reader recognises to its explanation and comparison.",
+  "limitations": "AI editorial navigation check. Wording and alternate search terms are selective, and a missing match does not establish that a benchmark is unavailable.",
+  "checks": {
+    "identity_and_version": "Checked the five names and topic identifiers against the reviewed frontier records. The GPQA and terminal routes lead to the corresponding comparisons.",
+    "sources_and_corrections": "Compared the exam title with the Artificial Analysis HLE-Diamond overview and checked the TBS and GPQA editions in both the routes and the reports.",
+    "claims_and_limits": "These are related links. No new project, trial or test route is implied. The Results name filter still identifies scored configurations from row labels.",
+    "access_and_rights": "Links are local. Searching the guide does not request external evaluations. The optional live reader remains a separate action.",
+    "metadata_and_links": "Checked the search inputs, fragment IDs, heading labels and the original source URLs. Model search continues to work separately from benchmark discovery.",
+    "dependent_pages": "Traced the catalogue suggestion to the named disclosure and the two earlier Results links to testing options and comparisons. Catalogue counts and export membership stay unchanged."
+  },
+  "records": {
+    "page/index": {
+      "sha256": "91e994aeeb29c65eaba45699f035ab0d1707f019c5418f5392a550bc30013aa6",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "Related results and reading next to the catalogue search. The five topic titles come from the frontier section of fieldwork.json."
+    },
+    "page/results": {
+      "sha256": "9fc9986c550d2015ddb3665903bccd92ade760da3a1d93b60bba36b789d5546e",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "Follow a claim to the test, GPQA Diamond and Terminal-Bench-Science links. The provider sources and the earlier anchors remain in place."
+    }
+  }
+}

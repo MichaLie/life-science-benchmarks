@@ -1,0 +1,50 @@
+{
+  "version": "0.8.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Trace five frontier comparisons to the original releases, board summaries and evaluation notes.",
+  "limitations": "AI editorial source check. We did not reproduce the runs, infer an overall winner, validate clinical performance or conduct an independent human review. Live views can change after the check.",
+  "checks": {
+    "identity_and_version": "Identified each release by publisher and model, recording the date of the model announcement. Rechecked row labels, versions and settings. Undated board views retain a null publication date.",
+    "sources_and_corrections": "Read the primary documents on 31 December 2026. A second pass matched 54 configuration rows across 13 comparisons with source headers, percentages, settings and the one dash. Checked domain counts, attempts and score definitions against the original notes. Vals identifies GPQA as archived.",
+    "claims_and_limits": "Checked equal scores, cohort changes, raw and adjusted scores and the distinction between index points and percentages. The 0.4 point gap uses the rounded scores. The 4.0 point standard error describes Opus only. No paired test or inferred biology rank.",
+    "access_and_rights": "Inspected public publisher pages and PDFs without submitting models. Only selected facts, original explanations and links are included. No redistribution of questions, documents or vendor graphics.",
+    "metadata_and_links": "Checked stable topic UUIDs, names, publisher URLs, evidence locators and ISO dates. Links to the independent boards can change. Google’s two tables identify different model releases.",
+    "dependent_pages": "Reviewed the new comparisons together with Results name lookup, the catalogue links, the reader notes and fieldwork export. Existing benchmark counts and the six original table identities remain separate."
+  },
+  "records": {
+    "frontier/terminal-science": {
+      "sha256": "8efced99655e004ff5f6de7373579fa9922e198adb75c03e194be1a97e977fa5",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:419df2ff-2448-5c5a-b0e9-c24ddd27bc7a",
+      "locator": "Anthropic Latest, Terminal-Bench-Science 0.1 and system card §8.6 pp. 225–226. OpenAI Astra launch table, Scientific research. Google Neon card and evaluation PDF p. 3. Vals AI v0.1.0 leaderboard rows 1–5, Methodology and Scoring. Artificial Analysis 0.1 overview, first three settings and pass@1 definition."
+    },
+    "frontier/gpqa-diamond": {
+      "sha256": "61b14189eec30095eff17a938ca4aaf969ad9a0ea148d6b12a1fcf51871e5bd7",
+      "source": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "identifier": "urn:uuid:524b0c63-e923-57bc-bc1e-482cb84b5de7",
+      "locator": "OpenAI Astra system card dated 11 December, GPQA Diamond (no tools) accuracy row. NIST AI 800-3 PDF sheet 31, Fig. 6a discussion. Vals AI archive notice, 1 September board first three rows and Methodology."
+    },
+    "frontier/hle-diamond": {
+      "sha256": "3321c4dbed0efeb2beaf890d47cd1a2bead6ee9ddfe7ad1041751e6d72c38d53",
+      "source": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "identifier": "urn:uuid:a461d2ed-9c64-5936-aeb3-d36293e26a42",
+      "locator": "Gemini Helium card of 18 December, Science and reasoning, HLE-Diamond row and methodology PDF p. 3. Artificial Analysis HLE-Diamond, Background and first three configurations."
+    },
+    "frontier/healthbench-professional": {
+      "sha256": "7d50c5215e644ac9e0a36429715e02a9d303f7641047289dd6347c4a7e7b1408",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:301517fc-7dc8-5fd7-a7f3-9ee6fa20e083",
+      "locator": "Anthropic Latest, HealthBench Professional (AA, raw) row and system card §8.15.2 pp. 253–254. Artificial Analysis HealthBench Professional scoring description, first three adjusted results and effort labels."
+    },
+    "frontier/intelligence-index": {
+      "sha256": "10962642e469e412b014b713fb95a5009bdd00490c709eeb91b58c1769dbb187",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:156ed637-5321-5f95-924c-072bd54218c6",
+      "locator": "Anthropic Latest, AA Intelligence Index v5.1 and system card §8.3 p. 221. OpenAI Astra launch, AA Intelligence Index v5.0.2 row, excluding costs. The two editions have separate tables."
+    }
+  }
+}

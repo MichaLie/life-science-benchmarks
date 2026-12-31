@@ -55,6 +55,8 @@ def inventory(c, fw, specs, templates, vocabulary=None):
         add('route/'+t['id'], t, t['links'][0][1], identifier=t['identifier'])
     for b in fw['boards']:
         add('board/'+b['id'], b, b['source'], identifier=b['identifier'])
+    for topic in fw['frontier']:
+        add('frontier/'+topic['id'], topic, topic['reports'][0]['source'], identifier=topic['identifier'])
     for pair in c['comparisons']:
         deps = ['reading/'+side['record'] for side in pair['sides']]
         add('pair/'+pair['slug'], pair, 'data/catalog.json', deps)
@@ -67,7 +69,9 @@ def inventory(c, fw, specs, templates, vocabulary=None):
         require(deps, 'No members in '+spec['slug'])
         add('project/'+spec['slug'], spec, 'data/projects.json', deps)
     for path in sorted(templates.glob('*.html')):
-        add('page/'+path.stem, path.read_text(), 'templates/'+path.name)
+        # The opening headline interprets the two saved science tables.
+        deps = ['frontier/terminal-science'] if path.stem=='frontier' else []
+        add('page/'+path.stem, path.read_text(), 'templates/'+path.name, deps)
     if vocabulary is not None:
         add('vocabulary/edam', vocabulary, vocabulary['source'])
     return result
@@ -145,7 +149,7 @@ def check(c,fw,specs,vocabulary,report=False):
         except (ValueError,TypeError,KeyError) as err:
             raise ValueError(f'{path.name}: {err}') from err
     pending = outstanding(current, history, c)
-    for kind,records in [('route',fw['access']),('board',fw['boards'])]:
+    for kind,records in [('route',fw['access']),('board',fw['boards']),('frontier',fw['frontier'])]:
         for record in records:
             key=kind+'/'+record['id']
             if key not in pending and 'date' in history[key]:
@@ -191,8 +195,8 @@ def compare_base(ref, c):
                     'Append a dated change note for '+r['slug'])
             require(r['reviewed']>=previous['reviewed'], 'Review date went backwards: '+r['slug'])
     prior_fw=json.loads(old('data/fieldwork.json'))
-    for field in ('boards','access'):
-        checked={r['id']:r['checked'] for r in prior_fw[field]}
+    for field in ('boards','access','frontier'):
+        checked={r['id']:r['checked'] for r in prior_fw.get(field,[])}
         for r in read(ROOT/'data/fieldwork.json')[field]:
             require(r['checked']>=checked.get(r['id'],''), 'Source check date went backwards: '+r['id'])
     for row in json.loads(old('docs/index.json'))['projects']:

@@ -6,12 +6,20 @@ Start with the [update and evidence review procedure](CONTRIBUTING.md). Use this
 
 ## Updating tests and results
 
-The guide is static. A visit never triggers a live fetch. The **Current source board** links point to the publishers. Snapshot dates and editorial checks serve different purposes.
+The guide is static. A visit never triggers a live fetch. A reader can explicitly check one of three Vals AI boards. Snapshot dates, editorial checks and live retrieval times serve different purposes.
 
 1. For each comparison in [fieldwork.json](data/fieldwork.json), check the source, edition, evaluation setup, table and exclusions. Look for changes to scoring rules, study overlap, missing results, costs and reported uncertainty. Retain the source date in the updated field or use null if unconfirmed. Keep the check date unchanged if the source cannot be inspected. After seven days the browser flags a check as due. The command below uses the same interval.
 2. Keep the two Vals tables together when rechecking the paired example. It appears only when each table has a single leader at the displayed precision, the leaders differ, both appear in both tables and the source dates match. Include any ties for first when selecting rows. Check the source positions in each `selection` caption. If the order changes, revise the adjoining prose and example or retire it. Check the cell-tracking workbook date in its Introduction and compare the same method IDs and dataset across both sheets.
 3. For each testing route, confirm the materials a researcher can access, grader, sample overlap, licences, sign-in, submission requirements and likely costs. Give practice and official submissions separate records when their requirements differ. The scoring route and access gate are independent. Compare links to related guides and avoid implying the same edition. Add keywords where useful.
 4. Keep each short ID and UUID stable across corrections. Use a fresh ID for a different test, edition or submission route. Preserve the exact source table in version history. Check the [schema](data/fieldwork.schema.json), version, modification date and rights alongside the main catalogue. Rebuild, verify and run the browser checks.
+
+### Frontier model comparisons
+
+Review the `frontier` entries weekly alongside the six boards. Check for new launch reports from each provider and changes to the independent boards. The review queue lists the sources of each comparison. For a release preserve the original date, edition, full set of columns, missing scores and precision. In each report sort the model rows by score, high to low. Keep reasoning settings and fallback policies in the names or setup. Check all ties at both ends of a selection. Compare only like units within a report. A board can have a null publication date. Give the check date separately.
+
+The Terminal-Bench-Science view holds the independent comparison fixed while the reader changes the provider. The gap uses the first two displayed scores. The reference bar uses the reported standard error of the first estimate alone. Recheck the label, uncertainty interpretation and source if either leading model changes. Keep the two Artificial Analysis index versions separate.
+
+The three buttons in `templates/live.html` read public Vals AI tables on request using `assets/live.js`. Only the publisher's visible table, date, heading and column labels are relevant. Test the actual request from a browser and confirm the titles, dates, units, task versions, setups and leading rows against the publisher. Revisit the adapter if the public table format changes. A failed request must retain the saved comparison and source link. A live response never updates the stored rows, review dates or downloads. Keep all routine tests offline.
 
 ### Comparing the same tests
 

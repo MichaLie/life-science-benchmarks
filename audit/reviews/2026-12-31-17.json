@@ -1,0 +1,50 @@
+{
+  "version": "0.8.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Connect provider tables to the research catalogue and keep optional Vals AI retrieval separate from saved results.",
+  "limitations": "AI editorial review of the content and publication logic. Independent scientific review pending. A site change or network failure can prevent a new preview. The reviewed rows and external links remain usable.",
+  "checks": {
+    "identity_and_version": "Kept stable catalogue and result destinations. Linked each new comparison to its report sources. Distinguished model release date, board date, local check date and the time of an optional retrieval.",
+    "sources_and_corrections": "Inspected the public tables and headings on the three Vals boards and matched the dated data with the published top rows. Confirmed the source for the three-attempt illustration and the Vals Science Index formula.",
+    "claims_and_limits": "The illustrative standard error belongs to one estimate. Source dates, setups, equal leads, missing values and the archive label are visible. A runtime preview cannot modify the dated interpretation or archived figures.",
+    "access_and_rights": "The optional check contacts the public Vals AI page only after reader action and omits credentials, referrer and search text. The guide stores no new vendor material from that request. Direct source links remain available.",
+    "metadata_and_links": "Reviewed in-page identifiers, links to testing options and source reports, and the download description. The frontier page is part of Results. Its metadata uses the five new topic identities.",
+    "dependent_pages": "Traced catalogue and Results entry points to the five comparisons and existing testing routes. Checked the templates against the new review queue and the published board headings. No existing results or teaching exercises were replaced."
+  },
+  "records": {
+    "page/front": {
+      "sha256": "a83c4b93259cd506bfeeb73eccc338495087e43a8270a79fcbdac227970fbffd",
+      "source": "templates/front.html",
+      "identifier": null,
+      "locator": "Catalogue opening paragraph and its three routes to model results, frontier comparisons and testing."
+    },
+    "page/results": {
+      "sha256": "506d9b67189070ee822b97b78ed18ef9d3829877889d27bf07da50337763e6f5",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "Results introduction, name lookup, Vals buttons by the investigation and science tables, and provider section."
+    },
+    "page/frontier": {
+      "sha256": "bb816031c5807a61f1c2ac974301017ab6d3076ae4382f1b697ca67b1d267ea5",
+      "source": "templates/frontier.html",
+      "identifier": null,
+      "locator": "Provider selector, matched table labels and dates, standard error illustration, Vals board, Artificial Analysis comparison and the four additional disclosures. See the five frontier topic records for primary locators."
+    },
+    "page/live": {
+      "sha256": "90b469534a7b2f8b0c83eeb9778cf4adeb80eecf9c4be7e80a488ae4669d86e0",
+      "source": "templates/live.html",
+      "identifier": null,
+      "locator": "Optional reader action, separate live output, status and canonical Vals link. Public board headings, dates and columns for Terminal-Bench-Science, BioMysteryBench and Vals Science Index."
+    },
+    "page/about": {
+      "sha256": "103aec4cae477d373494e6bb98e71d5b370a65bafb2159cabe552cf1f030be9e",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "Results search scope, optional contact with the publisher, and fieldwork data dictionary under Tests and results."
+    }
+  }
+}

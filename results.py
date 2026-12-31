@@ -1,6 +1,27 @@
-"""Derive two comparisons from the reviewed snapshots, offline."""
+"""Derive comparisons from reviewed snapshots, offline."""
 import re
 from decimal import Decimal
+
+
+def report_stats(report):
+    """Compare only the rows of one report, at its published precision."""
+    names, values = zip(*report['rows'])
+    scores = [Decimal(x) for x in values if x is not None]
+    if len(set(names)) != len(names) or len(scores) < 2:
+        raise ValueError('Need distinct configurations and at least two scores')
+    if None in values[:len(scores)] or scores != sorted(scores, reverse=True):
+        raise ValueError('Sort scores high to low, with missing scores last')
+    if report['unit'] == '%' and (scores[0] > 100 or
+                                  (scores[-1] < 0 and report['metric'] != 'Raw score')):
+        raise ValueError('Invalid percentage')
+    gap = scores[0] - scores[1]
+    stats = dict(leaders=scores.count(scores[0]), gap=gap)
+    if 'leader_se' in report:
+        error = Decimal(report['leader_se'])
+        if report['unit'] != '%' or not 0 < gap < error <= 100:
+            raise ValueError('Revisit the illustration of the reported standard error')
+        stats['relative'] = gap * 100 / error
+    return stats
 
 
 def shared_scores(board):

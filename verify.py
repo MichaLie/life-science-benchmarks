@@ -21,7 +21,7 @@ def check_readme(text, pages, base):
     """Check page links, including deep links, against this build without going online."""
     prefix=base or 'docs/'
     links=re.findall(r'\]\(([^\s)]+)\)',text)
-    for name in ['index','results','test','reading','basics','questions','walkthrough','about']:
+    for name in ['index','results','frontier','test','reading','basics','questions','walkthrough','about']:
         ensure(any(urlsplit(link).path==urlsplit(prefix+name+'.html').path and link.startswith(prefix)
                    for link in links), 'README needs a link to '+name+'.html')
     for link in links:
@@ -44,6 +44,42 @@ def check_readme(text, pages, base):
                 ensure(url.fragment in {re.sub(r'[^\w -]','',h.lower()).replace(' ','-') for h in headings},
                        'Broken repository heading in README: '+link)
     print(f'Checked {len(links)} README links and images.')
+
+
+def check_frontier(page,lookup,topics,root,identities):
+    """Keep provenance, names, precision, ties and absent scores in each report."""
+    meta=json.loads(page.select_one('script[type="application/ld+json"]').string)
+    ensure(meta['@type']=='CollectionPage' and len(meta['hasPart'])==len(topics),'Missing frontier metadata')
+    for topic,part in zip(topics,meta['hasPart']):
+        key=topic['id']
+        ensure(part['@id']==topic['identifier'] and part['@id'] not in identities,'Frontier identity drift')
+        identities.add(part['@id'])
+        ensure(part['url']==root+'frontier.html#'+key and part['dateModified']==topic['checked'],'Frontier record drift')
+        names={name for report in topic['reports'] for name,_ in report['rows']}
+        link=lookup.find('a',href='frontier.html#'+key)
+        ensure(link and set(json.loads(link['data-names']))==names,'Missing search names for '+key)
+        section=page.find(id=key)
+        if key=='terminal-science':
+            releases=[r for r in topic['reports'] if r['kind']=='Release']
+            board=next(r for r in topic['reports'] if r['publisher']=='Vals AI')
+            ensure(releases[0]['publisher']=='Anthropic' and
+                   [name for name,_ in releases[0]['rows'][:2]]==['Claude Opus 5.6','GPT-6.3 Astra'] and
+                   releases[0].get('leader_se') and results.report_stats(board)['leaders']==2 and
+                   all(name.startswith('GPT-') for name,_ in board['rows'][:2]),'Review frontier opening and uncertainty labels')
+        ensure(section['data-checked']==topic['checked'] and topic['reading'] in section.get_text(),'Missing reading for '+key)
+        ensure(len(section.select('.report'))==len(topic['reports']),'Report count changed')
+        sources=[]
+        for r,block in zip(topic['reports'],section.select('.report')):
+            links=[r['source'],*[url for _,url in r['evidence']]]
+            sources.extend(links)
+            ensure([a['href'] for a in block.select('a')]==links and block.select_one('.setup').get_text()==r['setup'],'Wrong source or setup')
+            ensure(block.select('thead th')[-1].get_text()==r['metric'],'Metric drift')
+            expected=[[name,'Unreported' if score is None else score+('%' if r['unit']=='%' else '')] for name,score in r['rows']]
+            ensure([[row.th.span.get_text(),row.td.get_text()] for row in block.select('tbody tr')]==expected,'Wrong scores for '+key)
+            n=results.report_stats(r)['leaders']
+            ensure([row.get('class',[]) for row in block.select('tbody tr')]==[['leading']]*n+[[]]*(len(expected)-n),'Wrong leading rows')
+            ensure([label.get_text() for label in block.select('.rank')]==['First' if n==1 else 'Tied first']*n,'Missing tie')
+        ensure(part[build.PROV+'wasDerivedFrom']==[{'@id':url} for url in sources],'Incomplete source provenance')
 
 
 def run():
@@ -97,6 +133,8 @@ def run():
     meta=load('metadata.jsonld')
     ensure(meta==json.loads(top.select_one('script[type="application/ld+json"]').string),'Metadata drift')
     ensure(rows==json.loads(top.find(id='search-data').string),'Search data drift')
+    ensure(json.loads(top.find(id='more-results')['data-topics'])=={t['id']:t['name'] for t in fw['frontier']},
+           'Frontier search links drifted from their benchmark names')
     relation=build.DCT+'references'
     ensure(set(['@context','@type','@id','identifier','name','description','keywords',build.DCT+'rights','url',relation])<=meta.keys(),'Missing Dataset fields')
     ensure(meta[relation]['@id']==build.PROFILE,'Wrong Bioschemas version')
@@ -240,7 +278,7 @@ def run():
         ensure(local=={'@context':build.CONTEXT,**entity,'url':locator},'Record metadata drift')
     root=meta['url'].removesuffix('index.html')
     training={'basics','reading','walkthrough',*['compare/'+p['slug'] for p in comparisons]}
-    ensure({item['url'] for item in meta['subjectOf']}=={root+s+'.html' for s in training|{'test','results'}},'Teaching index mismatch')
+    ensure({item['url'] for item in meta['subjectOf']}=={root+s+'.html' for s in training|{'test','results','frontier'}},'Page index mismatch')
     identities=set(ids)
     field_entities={a['@id']:a for project in meta['hasPart'] for a in project['hasPart'] if a['@type']!='Article'}
     extra=json.loads(top.find(id='extras-data').string)
@@ -268,6 +306,7 @@ def run():
                     ensure(derived==results.shared_scores(r)['rows'],'Wrong comparison on shared tests')
             else:
                 ensure([a['href'] for a in block.select('.sources a')]==[url for label,url in r['links']],'Missing test link')
+    check_frontier(pages[site/'frontier.html'],pages[site/'results.html'].find(id='matching-reports'),fw['frontier'],root,identities)
     with (site/'access.csv').open(newline='',encoding='utf-8') as fp:
         access=list(csv.DictReader(fp))
     ensure(len(access)==len(fw['access']),'Access count drift')
@@ -301,7 +340,7 @@ def run():
             expected=next(row[-1] for row in source['rows'] if row[0]==name)
             ensure(cell.get_text()==expected,'Teaching example differs from its board')
     print(f"Verified {len(pages)} pages, {len(projects)} projects, {len(rows)} readings, {len(fw['access'])} access routes, "
-          f"{len(fw['boards'])} comparison tables, {len(check)} checksums and all local targets.")
+          f"{len(fw['boards'])} comparison tables, {len(fw['frontier'])} frontier comparisons, {len(check)} checksums and all local targets.")
     # Build into a blank directory. Stale templates or dates must not pass a release check.
     with tempfile.TemporaryDirectory() as tmp:
         real=build.OUT

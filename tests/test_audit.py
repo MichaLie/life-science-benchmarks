@@ -25,6 +25,13 @@ class AuditTests(unittest.TestCase):
     def test_existing_inputs_are_accounted_for(self):
         self.assertEqual(self.check(True),{})
 
+    def test_frontier_reports_have_their_own_review(self):
+        topic=self.fw['frontier'][0]
+        topic['reports'][-1]['rows'][0][1]='99.9'
+        self.assertEqual(set(self.check(True)),{'frontier/'+topic['id'],'page/frontier'})
+        with self.assertRaisesRegex(ValueError,'frontier/'):
+            self.check()
+
     def test_changed_score_reopens_snapshot_and_project(self):
         b=next(b for b in self.fw['boards'] if b['id']=='long')
         b['rows'][0][-1]='changed number'

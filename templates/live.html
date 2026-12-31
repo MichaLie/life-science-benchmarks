@@ -1,0 +1,10 @@
+{% macro live(key,url,date) -%}
+<div class="live with-js" data-board="{{key}}" data-updated="{{date}}">
+<button type="button" class="text-btn" aria-controls="live-{{key}}">Check live results at Vals AI</button>
+<div id="live-{{key}}">
+<p class="live-status" role="status"></p>
+<div class="live-table"></div>
+<a href="{{url}}" hidden>Open the full Vals AI board ↗</a>
+</div>
+</div>
+{%- endmacro %}

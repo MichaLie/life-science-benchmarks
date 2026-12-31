@@ -1,13 +1,17 @@
-{% extends "base.html" %}{% block body %}
+{% extends "base.html" %}{% from "live.html" import live %}{% block body %}
+<script defer src="assets/live.js"></script>
 <article class="hub">
 <header class="section-title"><div class="eyebrow">Model and method results</div>
 <h1>Look up a model or method</h1>
-<p>Search selected rows from {{boards|length}} dated comparisons and the ProteinGym study. Compare scores within the same task, version and software setup.</p>
+<p>Search {{boards|length}} dated comparisons, the ProteinGym study and <a href="frontier.html">frontier LLM comparisons</a>. See how launch charts compare with independent results.</p>
 <form class="with-js" id="lookup" role="search" autocomplete="off">
 <div class="find"><input name="q" type="search" aria-label="Model or method name" placeholder="Try Geneformer or GPT-6.3" aria-keyshortcuts="/"><kbd>/</kbd></div>
 <button type="button" class="text-btn" id="clear-lookup" hidden>Clear search ×</button>
 <p id="matches" role="status" aria-live="polite"></p>
 <div id="matching-boards"></div>
+<div id="matching-reports" hidden>Frontier models · {% for topic in frontier.values() %}
+<a href="frontier.html#{{topic.id}}" data-names='{{topic.reports|map(attribute="rows")|sum(start=[])|map(attribute=0)|unique|list|tojson}}'>{{topic.name}}</a>
+{% endfor %}</div>
 </form>
 <details class="all-boards" id="sources"><summary>Full results from the organisers</summary>
 <p>These sources can list more systems or newer results. Some scores refer to a particular combination of model, software and budget.</p>
@@ -38,6 +42,7 @@
 </table>
 <div class="stamp"><a href="{{b.source}}">Current source board ↗</a><span>Checked {{b.checked|nice}}</span></div>
 <small class="stale" hidden>Review due. Use the source for current standings.</small>
+{% if b.id in ('science','investigation') %}{{live(b.id,b.source,b.updated)}}{% endif %}
 </div>
 <div class="explain"><details><summary>How to read this comparison</summary><p>{{b.limit}}</p>
 {% if b.evidence is defined %}<p>{% for label,url in b.evidence %}<a href="{{url}}">{{label}} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</details>
@@ -95,8 +100,10 @@
 <p>A lab can design a test, run someone else’s test, or publish a result for its own model. Look for who ran the comparison and who chose the tools. Ask whether another group repeated it under the same conditions.</p>
 <p class="answer">GPQA Diamond has 198 questions. <a href="{{tests.gpqa.links[2][1]}}">NIST counts 19 in biology</a>. A high overall mark leaves plenty of room to miss the biology.</p></div>
 <div class="numbers"><h3>Follow a claim to the test</h3>
+<p><a href="frontier.html">Frontier LLMs · release tables and live results →</a></p>
 {% for id in ['gpqa','labbench2','tbs'] %}{% set r=tests[id] %}
 <div class="source-row" id="provider-{{id}}"><a href="test.html#{{id}}">{{r.name}} →</a>
+{% if id in ['gpqa','tbs'] %}<a href="frontier.html#{{'gpqa-diamond' if id=='gpqa' else 'terminal-science'}}">Compare frontier models →</a>{% endif %}
 {% for label,url in r.links if 'report' in label or 'Google' in label %}<a href="{{url}}">{{'OpenAI · second report' if label=='Second report' else label}} ↗</a>{% endfor %}</div>
 {% endfor %}</div>
 </section>

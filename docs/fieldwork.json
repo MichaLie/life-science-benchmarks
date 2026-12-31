@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "modified": "2026-12-31",
   "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -1537,6 +1537,471 @@
           "Terminal-Bench-Science",
           "https://www.vals.ai/benchmarks/terminal-bench-science"
         ]
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "id": "terminal-science",
+      "identifier": "urn:uuid:419df2ff-2448-5c5a-b0e9-c24ddd27bc7a",
+      "name": "Terminal-Bench-Science 0.1",
+      "question": "Can an agent finish a research task in a terminal?",
+      "reading": "An agent works in a computer terminal. Each task counts only if the result passes every check. Just 19 of the 70 tasks cover life science. The overall score hides how many of those 19 the agent solved.",
+      "checked": "2026-12-31",
+      "reports": [
+        {
+          "publisher": "Anthropic",
+          "published": "2026-12-21",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "metric": "Mean pass rate",
+          "unit": "%",
+          "kind": "Release",
+          "rows": [
+            [
+              "Claude Opus 5.6",
+              "79.3"
+            ],
+            [
+              "GPT-6.3 Astra",
+              "78.9"
+            ],
+            [
+              "Claude Sonnet 5.6",
+              "74.9"
+            ],
+            [
+              "Gemini 4 Neon",
+              "70.5"
+            ],
+            [
+              "Gemini Helium",
+              "61.0"
+            ]
+          ],
+          "setup": "Anthropic ran Opus and Sonnet at Max effort in Claude Code, offline, with a fallback model available. It averaged ten attempts per task and quoted OpenAI’s GPT score.",
+          "evidence": [
+            [
+              "System card · pp. 225–226",
+              "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=225"
+            ]
+          ],
+          "leader_se": "4.0"
+        },
+        {
+          "publisher": "OpenAI",
+          "published": "2026-12-11",
+          "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "metric": "Reported score",
+          "unit": "%",
+          "kind": "Release",
+          "rows": [
+            [
+              "GPT-6.3 Astra",
+              "78.9"
+            ],
+            [
+              "Claude Fable 5.2",
+              "74.6"
+            ],
+            [
+              "Gemini 4 Neon",
+              "70.5"
+            ],
+            [
+              "Claude Opus 5.5",
+              "63.3"
+            ]
+          ],
+          "setup": "The launch table gives scores and some costs. This row omits the attempt count and uncertainty. Opus 5.6 came later, so this chart compares GPT with Opus 5.5.",
+          "evidence": [
+            [
+              "Release date",
+              "https://deploymentsafety.openai.com/gpt-6-3-astra"
+            ]
+          ]
+        },
+        {
+          "publisher": "Google",
+          "published": "2026-11-18",
+          "source": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+          "metric": "Mean reward",
+          "unit": "%",
+          "kind": "Release",
+          "rows": [
+            [
+              "Gemini 4 Neon",
+              "70.5"
+            ],
+            [
+              "GPT-6.2 Sol",
+              "68.0"
+            ],
+            [
+              "Claude Opus 5.5",
+              "63.3"
+            ]
+          ],
+          "setup": "Google averaged five attempts per task for Neon with a vision-enabled version of mini-swe-agent. It took the other two scores from the public leaderboard. The row gives no uncertainty.",
+          "evidence": [
+            [
+              "Evaluation notes · p. 3",
+              "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf#page=3"
+            ]
+          ]
+        },
+        {
+          "publisher": "Vals AI",
+          "published": "2026-12-21",
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science",
+          "metric": "Tasks passed",
+          "unit": "%",
+          "kind": "Board",
+          "rows": [
+            [
+              "GPT-6.3 Astra",
+              "81.43"
+            ],
+            [
+              "GPT-6.2 Astra",
+              "81.43"
+            ],
+            [
+              "Claude Opus 5.6",
+              "71.43"
+            ],
+            [
+              "Gemini 4 Neon",
+              "68.57"
+            ],
+            [
+              "GPT-6 Astra",
+              "68.57"
+            ]
+          ],
+          "setup": "Vals AI used the same software, mini-swe-agent, for every model. It counted one graded run per task and retried infrastructure or provider failures. Each task is worth about 1.43 percentage points.",
+          "evidence": []
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "published": null,
+          "source": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+          "metric": "Mean pass rate",
+          "unit": "%",
+          "kind": "Board",
+          "rows": [
+            [
+              "GPT-6.3 Astra (Max)",
+              "82.9"
+            ],
+            [
+              "GPT-6.3 Astra (Persistent)",
+              "80.5"
+            ],
+            [
+              "Claude Opus 5.6 (Max, Default Fallback)",
+              "80.0"
+            ]
+          ],
+          "setup": "Artificial Analysis also used mini-swe-agent. It averaged three attempts per task. The first two rows are settings of the same model. A best-of-three score would count a task as solved if any attempt passed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "gpqa-diamond",
+      "identifier": "urn:uuid:524b0c63-e923-57bc-bc1e-482cb84b5de7",
+      "name": "GPQA Diamond",
+      "question": "How much biology is in a science exam?",
+      "reading": "The test has 198 multiple-choice questions across biology, chemistry and physics. NIST counts 19 in biology. A high combined score leaves the biology breakdown unknown.",
+      "checked": "2026-12-31",
+      "reports": [
+        {
+          "publisher": "OpenAI",
+          "published": "2026-12-11",
+          "source": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "metric": "Accuracy · no tools",
+          "unit": "%",
+          "kind": "Release",
+          "rows": [
+            [
+              "GPT-6.2 Astra",
+              "97.0"
+            ],
+            [
+              "GPT-6.3 Astra",
+              "96.6"
+            ],
+            [
+              "GPT-6 Astra",
+              "96.0"
+            ],
+            [
+              "GPT-6.2 Sol",
+              "96.0"
+            ],
+            [
+              "GPT-5.5",
+              "93.6"
+            ],
+            [
+              "GPT-6.1 Terra",
+              "93.6"
+            ],
+            [
+              "GPT-5",
+              "85.7"
+            ]
+          ],
+          "setup": "The older GPT-6.2 Astra has the highest reported accuracy in this OpenAI comparison. The gap to GPT-6.3 is less than half a percentage point. The table alone cannot establish a dependable advantage.",
+          "evidence": [
+            [
+              "NIST · p. 31",
+              "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf#page=31"
+            ]
+          ]
+        },
+        {
+          "publisher": "Vals AI",
+          "published": "2026-09-01",
+          "source": "https://www.vals.ai/benchmarks/gpqa",
+          "metric": "Accuracy",
+          "unit": "%",
+          "kind": "Archive",
+          "rows": [
+            [
+              "Gemini 3.1 Pro Preview (02/26)",
+              "95.45"
+            ],
+            [
+              "GPT-5.6 Sol",
+              "95.20"
+            ],
+            [
+              "Grok 4.6",
+              "94.70"
+            ]
+          ],
+          "setup": "Vals AI archived this test because scores had become so high that it was hard to separate models. The archive leaves out newer releases. Its highest score answers a historical question.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "hle-diamond",
+      "identifier": "urn:uuid:a461d2ed-9c64-5936-aeb3-d36293e26a42",
+      "name": "HLE-Diamond",
+      "question": "Which models made it into the comparison?",
+      "reading": "Humanity’s Last Exam Diamond has 500 reasoning and 500 knowledge questions. Some include images. Artificial Analysis gives each model one try without tools. A second model compares each answer with the reference.",
+      "checked": "2026-12-31",
+      "reports": [
+        {
+          "publisher": "Google",
+          "published": "2026-12-18",
+          "source": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "metric": "Accuracy",
+          "unit": "%",
+          "kind": "Release",
+          "rows": [
+            [
+              "Gemini Helium",
+              "64.7"
+            ],
+            [
+              "Gemini Hydrogen",
+              "58.8"
+            ],
+            [
+              "Claude Sonnet 5.5",
+              "53.3"
+            ],
+            [
+              "GPT-6.1 Terra",
+              "47.3"
+            ]
+          ],
+          "setup": "Google cites Artificial Analysis for this row. Helium leads the four models Google selected. The chart leaves out Claude Fable 5.2 and Opus 5.6, the two highest-scoring models on the broader board when we checked.",
+          "evidence": [
+            [
+              "Evaluation notes · p. 3",
+              "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf#page=3"
+            ]
+          ]
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "published": null,
+          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
+          "metric": "Accuracy",
+          "unit": "%",
+          "kind": "Board",
+          "rows": [
+            [
+              "Claude Fable 5.2 (Max, Default Fallback)",
+              "80.2"
+            ],
+            [
+              "Claude Opus 5.6 (Max, Default Fallback)",
+              "75.9"
+            ],
+            [
+              "Claude Fable 5.2 (Xhigh, Default Fallback)",
+              "75.8"
+            ]
+          ],
+          "setup": "Two of these rows are the same model at different reasoning settings. A screenshot cropped to three rows shows only two distinct models.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "healthbench-professional",
+      "identifier": "urn:uuid:301517fc-7dc8-5fd7-a7f3-9ee6fa20e083",
+      "name": "HealthBench Professional",
+      "question": "Does 76.7% mean that many cases were correct?",
+      "reading": "Physicians wrote scoring criteria for 525 simulated conversations. An AI judge awards or deducts points for each reply. A reply’s raw score divides the points earned by the positive points available. It can fall below zero.",
+      "checked": "2026-12-31",
+      "reports": [
+        {
+          "publisher": "Anthropic",
+          "published": "2026-12-21",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "metric": "Raw score",
+          "unit": "%",
+          "kind": "Release",
+          "rows": [
+            [
+              "Claude Opus 5.6",
+              "76.7"
+            ],
+            [
+              "Claude Sonnet 5.6",
+              "76.1"
+            ],
+            [
+              "Gemini 4 Neon",
+              "75.1"
+            ],
+            [
+              "GPT-6.3 Astra",
+              "72.0"
+            ],
+            [
+              "Gemini Helium",
+              null
+            ]
+          ],
+          "setup": "Anthropic quotes raw scores from Artificial Analysis, which averaged four attempts per conversation. A score of 76.7% measures points on these criteria. It tells us nothing directly about patient outcomes.",
+          "evidence": [
+            [
+              "System card · pp. 253–254",
+              "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=253"
+            ]
+          ]
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "published": null,
+          "source": "https://artificialanalysis.ai/evaluations/healthbench",
+          "metric": "Length-adjusted score",
+          "unit": "%",
+          "kind": "Board",
+          "rows": [
+            [
+              "Claude Opus 5.6 (Medium, Default Fallback)",
+              "74.3"
+            ],
+            [
+              "Claude Opus 5.6 (Max, Default Fallback)",
+              "73.9"
+            ],
+            [
+              "Claude Sonnet 5.6 (Low, Default Fallback)",
+              "73.7"
+            ]
+          ],
+          "setup": "The adjustment rewards replies under 2,000 characters and penalises longer ones. For Opus at Max, the same evaluation gives 76.7% raw and 73.9% adjusted. The scoring rule changed.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "intelligence-index",
+      "identifier": "urn:uuid:156ed637-5321-5f95-924c-072bd54218c6",
+      "name": "AA Intelligence Index",
+      "question": "Does a score of 65 mean 65% of tasks passed?",
+      "reading": "Artificial Analysis combines nine evaluations in version 5.1. Knowledge work, coding, science and general knowledge each count for a quarter. A score of 65 is a weighted index value. It gives no percentage of biology tasks passed.",
+      "checked": "2026-12-31",
+      "reports": [
+        {
+          "publisher": "Anthropic",
+          "published": "2026-12-21",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "metric": "v5.1 · points",
+          "unit": "points",
+          "kind": "Release",
+          "rows": [
+            [
+              "Claude Opus 5.6",
+              "65"
+            ],
+            [
+              "GPT-6.3 Astra",
+              "61"
+            ],
+            [
+              "Claude Sonnet 5.6",
+              "59"
+            ],
+            [
+              "Gemini 4 Neon",
+              "59"
+            ],
+            [
+              "Gemini Helium",
+              "55"
+            ]
+          ],
+          "setup": "Artificial Analysis ran the tests. At Max effort Opus 5.6 scored 65. At Xhigh it scored 62 and used about two thirds fewer output tokens. Check what the extra computation costs for your use case.",
+          "evidence": [
+            [
+              "System card · p. 221",
+              "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221"
+            ]
+          ]
+        },
+        {
+          "publisher": "OpenAI",
+          "published": "2026-12-11",
+          "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "metric": "v5.0.2 · points",
+          "unit": "points",
+          "kind": "Release",
+          "rows": [
+            [
+              "Claude Fable 5.2",
+              "64.8"
+            ],
+            [
+              "GPT-6.3 Astra",
+              "64.0"
+            ],
+            [
+              "Gemini 4 Neon",
+              "61.5"
+            ],
+            [
+              "Claude Opus 5.5",
+              "59.1"
+            ]
+          ],
+          "setup": "OpenAI’s chart uses an earlier index version and different competitors. Seeing GPT-6.3 at 64.0 here and 61 in the other chart does not establish a decline. Compare models within one edition.",
+          "evidence": [
+            [
+              "Release date",
+              "https://deploymentsafety.openai.com/gpt-6-3-astra"
+            ]
+          ]
+        }
       ]
     }
   ]
