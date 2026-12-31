@@ -1,14 +1,16 @@
 # Life Science Benchmarks
 
-**[Search all 53 entries](https://michalie.github.io/life-science-benchmarks/index.html#catalogue)** · [Look up a model or method](https://michalie.github.io/life-science-benchmarks/results.html) · [Find a test for your tool](https://michalie.github.io/life-science-benchmarks/test.html) · [Download the catalogue](https://michalie.github.io/life-science-benchmarks/index.csv)
+Find a benchmark for your biological question, see what its scores mean and check whether you can evaluate your own tool.
 
-Find a benchmark for your biological question, see what its scores mean and check whether you can evaluate your own tool. The [catalogue](https://michalie.github.io/life-science-benchmarks/index.html) covers **53 entries across 14 fields**, including reference datasets, published comparisons, community challenges and tests of AI agents.
+**[Search all 53 entries](https://michalie.github.io/life-science-benchmarks/index.html#catalogue)** · [Look up a model or method](https://michalie.github.io/life-science-benchmarks/results.html) · [Find a test for your tool](https://michalie.github.io/life-science-benchmarks/test.html) · [Download CSV](https://michalie.github.io/life-science-benchmarks/index.csv)
 
-Start with a field below or [browse 37 entries with results](https://michalie.github.io/life-science-benchmarks/index.html?view=compare#catalogue). Each row describes the task. Open **What the score means** for the finding, its limits and the source.
+| Research question | Where to start |
+| --- | --- |
+| Will my annotation method find rare cells? | [Compare cell-type annotation methods](https://michalie.github.io/life-science-benchmarks/results.html#single-cell). Overall accuracy can hide missed rare cells. Check recall for the cell type you care about. |
+| Can I reproduce a published score with public data? | [VIALS](https://michalie.github.io/life-science-benchmarks/test.html#vials) lets you score 161 public image questions. The leaderboard includes 50 more that are private. |
+| How does a model we host compare? | [Compare eight models](https://michalie.github.io/life-science-benchmarks/frontier.html#model-chart), including Kimi and DeepSeek. Add your lab’s score if you used the same test and settings. |
 
-**Comparing models for your lab?** [See the graph](https://michalie.github.io/life-science-benchmarks/frontier.html#model-chart) for Kimi K3.1 Pro, DeepSeek V4.1 Flash and six Claude, Gemini and GPT models. Switch between biological data analysis, terminal tasks and a broader science index. The scores come from Vals AI. Add your own comparable score in the browser to see where it falls.
-
-**Saw a new model claim?** [Compare release charts](https://michalie.github.io/life-science-benchmarks/frontier.html#terminal-science) from Anthropic, OpenAI and Google with independent results. See why a lead on a science benchmark can tell you little about biology.
+The catalogue covers **53 entries across 14 fields**. [Browse 37 entries with results](https://michalie.github.io/life-science-benchmarks/index.html?view=compare#catalogue) or [find 24 with scoring, trial or submission options](https://michalie.github.io/life-science-benchmarks/index.html?view=test&access=scorable#catalogue). Open **What the score means** for the finding, its limits and the source.
 
 <details>
 <summary>Browse all 53 projects by field</summary>
@@ -53,8 +55,6 @@ A benchmark defines a task and scoring rules. A leaderboard reports results unde
 
 The [results search](https://michalie.github.io/life-science-benchmarks/results.html) covers selected rows from six boards, the ProteinGym study and five frontier model comparisons. A model missing here may still appear in the [organisers’ full results](https://michalie.github.io/life-science-benchmarks/results.html#sources).
 
-On [Terminal-Bench-Science](https://michalie.github.io/life-science-benchmarks/frontier.html#terminal-science), [BioMysteryBench](https://michalie.github.io/life-science-benchmarks/results.html#investigation) and the [Vals Science Index](https://michalie.github.io/life-science-benchmarks/results.html#science), **Check live results at Vals AI** reads the latest public board on demand. The source date and fetch time appear with the preview. The reviewed tables stay available offline. The other comparisons link to the original releases and boards.
-
 ## Who can run what?
 
 Choose a [method or server](https://michalie.github.io/life-science-benchmarks/test.html?tool=Method+or+server#finder) for an analysis pipeline, a [model](https://michalie.github.io/life-science-benchmarks/test.html?tool=Model#finder) for predictions or representations, an [analysis agent](https://michalie.github.io/life-science-benchmarks/test.html?tool=Analysis+agent#finder) for multi-step work or an [ML coding agent](https://michalie.github.io/life-science-benchmarks/test.html?tool=ML+coding+agent#finder) for building and evaluating models. Choose [Reference](https://michalie.github.io/life-science-benchmarks/test.html?tool=Reference#finder) to explore a collection of existing evaluations.
@@ -67,6 +67,14 @@ Of the [33 entries with testing information](https://michalie.github.io/life-sci
 | [Try a subset](https://michalie.github.io/life-science-benchmarks/test.html?access=Subset#finder) | A team piloting a tool can try selected tasks. The [five public BioMysteryBench problems](https://michalie.github.io/life-science-benchmarks/test.html#mystery) also appear in the [restricted set of 90](https://michalie.github.io/life-science-benchmarks/test.html#mystery-full). Report those five separately if the agent has seen them. |
 | [Submit for scoring](https://michalie.github.io/life-science-benchmarks/test.html?access=Submit#finder) | Eligible teams follow the organiser’s rules. For cell tracking, [local practice on labelled videos](https://michalie.github.io/life-science-benchmarks/test.html#cell-tracking) and [registered submission](https://michalie.github.io/life-science-benchmarks/test.html#cell-tracking-official) use different conditions. |
 | [Inspect examples](https://michalie.github.io/life-science-benchmarks/test.html?access=Examples#finder) or [request access](https://michalie.github.io/life-science-benchmarks/test.html?access=Request#finder) | Examples show the task format. Check any sign-in, permission, cost and reuse conditions before planning a full run. |
+
+## Comparing language models
+
+[Compare release charts](https://michalie.github.io/life-science-benchmarks/frontier.html#terminal-science) from Anthropic, OpenAI and Google with independent results. Check which tools each model could use and how many attempts counted towards its score.
+
+[Switch between three Vals AI charts](https://michalie.github.io/life-science-benchmarks/frontier.html#model-chart) for Kimi K3.1 Pro, DeepSeek V4.1 Flash and six Claude, Gemini and GPT models. BioMysteryBench measures biological data analysis. The Science Index averages that result with two other tests, which can change the ranking. If you enter a score from your own run, it stays in your browser tab.
+
+On [Terminal-Bench-Science](https://michalie.github.io/life-science-benchmarks/frontier.html#terminal-science), [BioMysteryBench](https://michalie.github.io/life-science-benchmarks/results.html#investigation) and the [Vals Science Index](https://michalie.github.io/life-science-benchmarks/results.html#science), **Check live results at Vals AI** reads the latest public board on demand. The source date and fetch time appear with the preview. The reviewed tables stay available offline. The other comparisons link to the original releases and boards.
 
 ## Coverage and review
 
