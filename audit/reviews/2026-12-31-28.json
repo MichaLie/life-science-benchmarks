@@ -1,0 +1,62 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Clarify board settings, ties, attempt denominators and effort levels for the saved comparisons.",
+  "limitations": "Differences in settings and sampling prevent a general claim about the strongest model or local performance.",
+  "checks": {
+    "identity_and_version": "Retained all five publisher topics and the Vals and LatchBio board identities, units, dates and model spellings.",
+    "sources_and_corrections": "Reconciled the earlier primary-source checks with the system card, cited notes, Vals settings and LatchBio V1 per-evaluation results.",
+    "claims_and_limits": "Recounted 176 attempts for each scBench-Long row, with 0, 0, 10 and 13 timeouts. Distinguished affected trials from individual requests. Confirmed scores and missing entries unchanged across all boards and reports.",
+    "access_and_rights": "Only public board and report evidence. The graph settings describe hosted measurements. No deployment, local model or credentialed endpoint tested.",
+    "metadata_and_links": "Preserved source positions, indicated omitted ties and separated PDF numbering from the printed page. Clarified the two separate launch dates.",
+    "dependent_pages": "Checked comparison, graph, source table captions, metadata and the fieldwork fields against the same selection. No chart values changed."
+  },
+  "records": {
+    "board/investigation": {
+      "sha256": "3e6570acc89f0efb78047103381193051dd9de84872bcf05eb613b337050475d",
+      "source": "https://www.vals.ai/benchmarks/biomysterybench",
+      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438",
+      "locator": "Vals AI BioMysteryBench settings control and methodology, registry defaults for each model, 21 December board."
+    },
+    "board/long": {
+      "sha256": "505a9e87bceeff4843d9156974ff5f38a37939a5c59b986c9bdb037451dbbfb5",
+      "source": "https://benchmarks.bio/scbench-long",
+      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
+      "locator": "scBench-Long V1 data, runsPerEval, evalCount and per-model results. See also 29 December import note."
+    },
+    "frontier/terminal-science": {
+      "sha256": "8df10260d468835833e4cc47f48ac5790301c17ac61d4fa18ab2b7ff88a8b146",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:419df2ff-2448-5c5a-b0e9-c24ddd27bc7a",
+      "locator": "Anthropic Table 8.1.A and §8.6, Google Neon PDF p. 3, Vals AI rows 10–11 and 48–50."
+    },
+    "frontier/gpqa-diamond": {
+      "sha256": "aa98321a355c0d63faa37cc818c14b5621c170529c3454a42d38bc32fd7e2d77",
+      "source": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "identifier": "urn:uuid:524b0c63-e923-57bc-bc1e-482cb84b5de7",
+      "locator": "OpenAI Table 2 evaluation note and NIST PDF p. 31, printed p. 23."
+    },
+    "frontier/hle-diamond": {
+      "sha256": "110cdbd87c0fef2403f2034242fb83c9ce4cffec721673f3e4819e5a3532321f",
+      "source": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "identifier": "urn:uuid:a461d2ed-9c64-5936-aeb3-d36293e26a42",
+      "locator": "Helium evaluation PDF p. 3, 18 December release, Artificial Analysis board and 21 December Opus release."
+    },
+    "frontier/healthbench-professional": {
+      "sha256": "fb15be47be33b7b68bbff8f4d7954e7270aa63a41b46139c46efaf041adf3b51",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:301517fc-7dc8-5fd7-a7f3-9ee6fa20e083",
+      "locator": "Anthropic §8.15, pp. 252–254, raw scores, settings and fallback use."
+    },
+    "frontier/intelligence-index": {
+      "sha256": "a6116ddd29177cd4c842348247c6919f68bb734031b9dd0e413fc7a14fced6eb",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:156ed637-5321-5f95-924c-072bd54218c6",
+      "locator": "Anthropic §8.3 and Figure 8.3.A, pp. 221–222, 18 December snapshot of v5.1."
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 Find a benchmark for your biological question, see what its scores mean and check whether you can evaluate your own tool. The [catalogue](https://michalie.github.io/life-science-benchmarks/index.html) covers **53 entries across 14 fields**, including reference datasets, published comparisons, community challenges and tests of AI agents.
 
-Start with a field below or [browse entries with results](https://michalie.github.io/life-science-benchmarks/index.html?view=compare#catalogue). Each row describes the task. Open **What the score means** for the finding, its limits and the source.
+Start with a field below or [browse 37 entries with results](https://michalie.github.io/life-science-benchmarks/index.html?view=compare#catalogue). Each row describes the task. Open **What the score means** for the finding, its limits and the source.
 
 **Comparing models for your lab?** [See the graph](https://michalie.github.io/life-science-benchmarks/frontier.html#model-chart) for Kimi K3.1 Pro, DeepSeek V4.1 Flash and six Claude, Gemini and GPT models. Switch between biological data analysis, terminal tasks and a broader science index. The scores come from Vals AI. Add your own comparable score in the browser to see where it falls.
 
@@ -21,7 +21,7 @@ Choose a field to open its entries. The last column counts projects with at leas
 | [Bioimaging](https://michalie.github.io/life-science-benchmarks/index.html?domain=Bioimaging#catalogue) | Cell Tracking Challenge, ATLAS · Visual Life Sciences (VIALS), IVMicroscopyBench | 2 of 3 |
 | [Bioinformatics](https://michalie.github.io/life-science-benchmarks/index.html?domain=Bioinformatics#catalogue) | LAB-Bench, BioBasicsBench, LifeSciBench, BixBench, BiomniBench-DA, BioResearchBench, BioMysteryBench, BixBench3, BioXArena, BioXArena-Pro, LABBench2 | 7 of 11 |
 | [Drug discovery](https://michalie.github.io/life-science-benchmarks/index.html?domain=Drug+discovery#catalogue) | OpenADMET–ExpansionRx, TDC ADMET, CACHE Challenge 1 | 1 of 3 |
-| [Genomics](https://michalie.github.io/life-science-benchmarks/index.html?domain=Genomics#catalogue) | Genome in a Bottle, GENEB, OmicsBench · SeedScientist, EpiBench, VariantBench | 2 of 5 |
+| [Genomics](https://michalie.github.io/life-science-benchmarks/index.html?domain=Genomics#catalogue) | Genome in a Bottle, GENEB, EpiBench, VariantBench | 1 of 4 |
 | [Images & assays](https://michalie.github.io/life-science-benchmarks/index.html?domain=Images+%26+assays#catalogue) | ScreenBench | 0 of 1 |
 | [Life sciences](https://michalie.github.io/life-science-benchmarks/index.html?domain=Life+sciences#catalogue) | MutaBench, LatchBio · Capabilities V1 | 1 of 2 |
 | [Microbiome](https://michalie.github.io/life-science-benchmarks/index.html?domain=Microbiome#catalogue) | CAMI II, MetagenomicsBench | 0 of 2 |
@@ -29,7 +29,7 @@ Choose a field to open its entries. The last column counts projects with at leas
 | [Oncology](https://michalie.github.io/life-science-benchmarks/index.html?domain=Oncology#catalogue) | OncologyBench | 0 of 1 |
 | [Proteins](https://michalie.github.io/life-science-benchmarks/index.html?domain=Proteins#catalogue) | ProteinGym, CASP16, CAFA4, CAMEO · fixed benchmarks | 2 of 4 |
 | [Proteomics](https://michalie.github.io/life-science-benchmarks/index.html?domain=Proteomics#catalogue) | PYE, ProteomicsBench · Bottom-Up | 1 of 2 |
-| [RNA & multi-omics](https://michalie.github.io/life-science-benchmarks/index.html?domain=RNA+%26+multi-omics#catalogue) | SEQC, Quartet, OmicsBench · Michigan & AfterQuery, OmicBench · OmicVerse, OmicsBench v1 · LatchBio | 2 of 5 |
+| [RNA & multi-omics](https://michalie.github.io/life-science-benchmarks/index.html?domain=RNA+%26+multi-omics#catalogue) | SEQC, Quartet, OmicsBench · Michigan & AfterQuery, OmicBench · OmicVerse, OmicsBench v1 · LatchBio, OmicsBench · SeedScientist | 3 of 6 |
 | [Single-cell biology](https://michalie.github.io/life-science-benchmarks/index.html?domain=Single-cell+biology#catalogue) | Virtual Cell Challenge, CellBench, scIB, scBench-Long, Open Problems · Label projection, Liu et al., scBench, SpatialBench, SpatialBench-Long | 3 of 9 |
 
 </details>
@@ -57,7 +57,7 @@ On [Terminal-Bench-Science](https://michalie.github.io/life-science-benchmarks/f
 
 ## Who can run what?
 
-Choose a [method or server](https://michalie.github.io/life-science-benchmarks/test.html?tool=Method+or+server#finder) for an analysis pipeline, a [model](https://michalie.github.io/life-science-benchmarks/test.html?tool=Model#finder) for predictions or representations, an [analysis agent](https://michalie.github.io/life-science-benchmarks/test.html?tool=Analysis+agent#finder) for multi-step work or an [ML coding agent](https://michalie.github.io/life-science-benchmarks/test.html?tool=ML+coding+agent#finder) for building and evaluating models.
+Choose a [method or server](https://michalie.github.io/life-science-benchmarks/test.html?tool=Method+or+server#finder) for an analysis pipeline, a [model](https://michalie.github.io/life-science-benchmarks/test.html?tool=Model#finder) for predictions or representations, an [analysis agent](https://michalie.github.io/life-science-benchmarks/test.html?tool=Analysis+agent#finder) for multi-step work or an [ML coding agent](https://michalie.github.io/life-science-benchmarks/test.html?tool=ML+coding+agent#finder) for building and evaluating models. Choose [Reference](https://michalie.github.io/life-science-benchmarks/test.html?tool=Reference#finder) to explore a collection of existing evaluations.
 
 Of the [33 entries with testing information](https://michalie.github.io/life-science-benchmarks/index.html?view=test#catalogue), [24 let you score a run, try a subset or submit results](https://michalie.github.io/life-science-benchmarks/index.html?view=test&access=scorable#catalogue). Some projects offer more than one option. **No route listed** means we have yet to document one.
 
@@ -70,10 +70,10 @@ Of the [33 entries with testing information](https://michalie.github.io/life-sci
 
 ## Coverage and review
 
-**Community preview 0.9.0** includes 6 dated source tables and 35 testing routes. We checked all six tables on 31 December 2026. Individual records give their own check dates. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
+**Community preview 0.9.1** includes 6 checked source tables and 35 testing routes. We checked all six tables on 31 December 2026. Five have source update dates. Open Problems identifies its release by version. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
 
 - [Documented reuse](https://michalie.github.io/life-science-benchmarks/index.html?view=use#catalogue) links to later applications. Unassessed projects may also be widely used.
-- [Recently added](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) means new to the catalogue. Choose **More filters → Report date** for the publication year.
+- [Latest additions](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) shows when entries first appeared in the catalogue. Choose **More filters → Report date** for the publication year.
 - [Bio Models and Science Agents links](https://michalie.github.io/life-science-benchmarks/about.html#index) connect related catalogue records. Labels identify different editions and broader platforms.
 
 This independent resource is for the biology community, including ELIXIR researchers. AI tools helped find, read and summarise sources, including preprints. We checked the documentation without running the benchmarks. Independent scientific review is pending.

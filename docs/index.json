@@ -1,6 +1,6 @@
 {
   "title": "Life Science Benchmarks",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
   "modified": "2026-12-31",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -326,8 +326,8 @@
       "identifier": "urn:uuid:f36ad60a-2a26-5cf4-b9af-1d227148f954",
       "slug": "openadmet-expansionrx",
       "name": "OpenADMET–ExpansionRx",
-      "task": "Teams predict measured drug properties for unseen compounds. The comparison covers both numerical error and ranking.",
-      "question": "Can a model get the values right and the ranking wrong?",
+      "task": "Teams predict drug properties for compounds held back by date. Compare the size of prediction errors with the ordering of compounds.",
+      "question": "Would you choose the same model for error and for ranking?",
       "domain": "Drug discovery",
       "stage": "Prediction",
       "design": "Community comparison",
@@ -368,7 +368,7 @@
         "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e"
       ],
       "sources": [
-        "https://doi.org/10.26434/chemrxiv.15009342/v2"
+        "https://doi.org/10.5281/zenodo.21784497"
       ],
       "lenses": [
         "",
@@ -1214,7 +1214,7 @@
       "access": [],
       "gates": [],
       "tools": [],
-      "edition_note": "LABBench2 uses a different set of tasks.",
+      "edition_note": "LABBench2 uses mostly new, open-response tasks. Some LitQA3 questions were adapted from LitQA2.",
       "route_labels": [],
       "result_kind": "",
       "result_url": "",
@@ -1669,7 +1669,7 @@
       "identifier": "urn:uuid:4415306a-9024-544e-a621-5b7d872b735d",
       "slug": "omics-latch",
       "name": "OmicsBench v1 · LatchBio",
-      "task": "A combined score summarises how agents handle data across eight molecular analysis benchmarks.",
+      "task": "Across eight molecular analysis benchmarks, agents tackle short and long tasks. The study reports a separate pass rate for each group.",
       "question": "How do agents fare across different kinds of molecular data?",
       "domain": "RNA & multi-omics",
       "stage": "Agent evaluation",
@@ -1731,7 +1731,7 @@
       "name": "OmicsBench · SeedScientist",
       "task": "Models predict properties from biological sequences and explain the evidence for their answers.",
       "question": "Can the model justify an answer about molecular sequences?",
-      "domain": "Genomics",
+      "domain": "RNA & multi-omics",
       "stage": "Model evaluation",
       "design": "Benchmark",
       "uptake": "Uptake unassessed",
@@ -2060,8 +2060,8 @@
       "route_labels": [
         "Submit"
       ],
-      "result_kind": "",
-      "result_url": "",
+      "result_kind": "Board",
+      "result_url": "https://mbzuai-ai4bio.github.io/BioXArena-Pro/",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-bioxpro",
       "editions": [],
       "tests": [
@@ -2088,6 +2088,7 @@
       ],
       "lenses": [
         "",
+        "compare",
         "test",
         "recent"
       ],
@@ -2347,8 +2348,8 @@
       "route_labels": [
         "Submit"
       ],
-      "result_kind": "",
-      "result_url": "",
+      "result_kind": "Board",
+      "result_url": "https://cameo3d.org/benchmarks",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-cameo",
       "editions": [],
       "tests": [
@@ -2375,6 +2376,7 @@
       ],
       "lenses": [
         "",
+        "compare",
         "test",
         "recent"
       ],
@@ -2463,7 +2465,7 @@
         "Self-score"
       ],
       "result_kind": "Board",
-      "result_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/vials",
+      "result_url": "https://joinhandshake.com/research/benchmarks/vials/",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-vials",
       "editions": [],
       "tests": [
@@ -2942,8 +2944,8 @@
       "route_labels": [
         "Request access"
       ],
-      "result_kind": "Board",
-      "result_url": "https://gamowlabs.com/benchmarks",
+      "result_kind": "Study",
+      "result_url": "https://gamowlabs.com/screenbench-agents-miss-hidden-errors",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-screen",
       "editions": [],
       "tests": [

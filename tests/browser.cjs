@@ -287,11 +287,22 @@ async function checkLive(browser,errors) {
     assert.equal(await page.innerText('[data-lens='+key+'] b'),String(expected.length));
     await page.click('#reset');
   }
+  const batch=entries.find(r=>r.lenses.includes('recent')).since;
+  if(batch!==catalog.version) assert((await page.innerText('[data-lens=recent]')).includes('v'+batch));
+  await page.selectOption('[name=tool]','Reference');
+  assert.deepEqual(await visible.evaluateAll(nodes=>nodes.map(el=>el.id)),
+    entries.filter(p=>p.tools.includes('Reference')).map(p=>'item-'+p.slug));
+  await page.click('#reset');
   // A title must resolve to the same destination as the selected action.
   await page.click('[data-lens=compare]');
   const checkResults=async()=>assert.deepEqual(await visible.evaluateAll(nodes=>nodes.filter(el=>
     el.querySelector('.record-name').href!==el.querySelector('.paths-cell a').href).map(el=>el.id)),[]);
   await checkResults();
+  for(const project of entries.filter(p=>p.result_url?.startsWith('https://') && ['Board','Study'].includes(p.result_kind))){
+    const link=page.locator('#item-'+project.slug+' .record-name');
+    assert(await link.isVisible(),project.name+' missing from results');
+    assert.equal(await link.getAttribute('href'),project.result_url);
+  }
   await page.click('#reset');
   for(const kind of ['Snapshot','Provider','Board','Study','Worked table']){
     await page.selectOption('[name=result_kind]',kind);

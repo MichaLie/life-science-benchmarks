@@ -1,0 +1,200 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Review project membership, topic placement and the results and scoring shortcuts for updated records.",
+  "limitations": "Results coverage counts projects with at least one relevant destination. It says nothing about whether an individual model is included.",
+  "checks": {
+    "identity_and_version": "Checked the same 53 stable slugs, separating changing project summaries from actual new releases. Distinguished three similarly named OmicsBench projects.",
+    "sources_and_corrections": "Traced direct links to the Pro leaderboard, CAMEO fixed sets, Handshake v2.0.0 and the ScreenBench study. SeedScientist covers DNA, RNA and protein, retaining the sequence analysis EDAM term.",
+    "claims_and_limits": "Confirmed 37 projects with results, 33 with testing information and 24 with at least one scorable route. The two additional result links do not add testing routes.",
+    "access_and_rights": "Reviewed board, study, collection and submission labels. Checking an existing result remains separate from testing a new tool.",
+    "metadata_and_links": "Checked the result kind against the selected link and each route against its parent. The two changed domain rows reflect moving SeedScientist to RNA and multi-omics.",
+    "dependent_pages": "Checked README field counts, catalogue summaries, affected study and test links, the editions and the index export mapping."
+  },
+  "records": {
+    "project/virtual-cell": {
+      "sha256": "461a8ac7e180b169b802aece1c87ab79b683b052fd4f3b5caed0b2fd4c53275e",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · virtual-cell groups virtual-cell-2026, virtual-cell-2025. Models predict how gene expression changes after a perturbation. The 2025 and 2026 challenges use different tasks and scores."
+    },
+    "project/proteingym": {
+      "sha256": "7c3ec77d549d39c629d634ed00a71dff6c20ab2d0e4ae542210d4378f2418e78",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · proteingym groups proteingym, protein-gym. Predictors rank protein variants against experimental measurements such as stability or enzyme activity."
+    },
+    "project/cellbench": {
+      "sha256": "18f6b9ef7f6e72b39ec4e2219316df8fddff886b6c8bac994fbc719c59bd6728",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · cellbench groups cellbench. Single-cell analysis pipelines reconstruct the paths and order of samples from mixtures of known proportions."
+    },
+    "project/scib": {
+      "sha256": "0ffe5c371f90305f6e47919e34ce81fcf6b84b499085110cd8685c6f53bdc513",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · scib groups scib. Integration methods combine single-cell datasets. Separate scores track removal of batch effects and preservation of biological differences."
+    },
+    "project/scbench-long": {
+      "sha256": "f0845284a29be6c0881259a12c7fb88f06fe36626b796dae09e132e7ae341966",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · scbench-long groups scbench-long, scbench-long, long. Agents work through a single-cell investigation. Repeated attempts show how often they reach the same correct conclusion."
+    },
+    "project/openadmet-expansionrx": {
+      "sha256": "b5fd9e8a7c7da8cd2c3ba0f03f65fbf4ba144f92a4b26a6e8eb6106c5fa91f9c",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · openadmet-expansionrx groups openadmet-expansionrx. Teams predict drug properties for compounds held back by date. Compare the size of prediction errors with the ordering of compounds."
+    },
+    "project/open-problems": {
+      "sha256": "54af61f608d231d091065294ae1081c8e4852e8b79b1b2245f0b5c37d62a7eb9",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · open-problems groups open-problems, open-problems, single-cell. Annotation methods transfer cell-type labels from a reference dataset to cells in a different batch."
+    },
+    "project/pye": {
+      "sha256": "201d45d66d80c6a5af28c6d9ee287eb5df0ce814a40d5680742ac939e5b9be88",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · pye groups pye. Plasma samples with known additions test how well mass spectrometry workflows detect proteins and estimate abundance ratios."
+    },
+    "project/quartet": {
+      "sha256": "9b7d5f53690fc51eaf2fefd176797843d403c4c186f7c26c224eda4fe67ce24a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · quartet groups quartet. Measurements of shared reference samples reveal how well multi-omics methods distinguish donors across experimental batches."
+    },
+    "project/giab": {
+      "sha256": "4713f0f8f898ecca0fb70ca3ed5f5f716d0180ab5a7decc7aa637a661dc7348f",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · giab groups giab. Reference calls in defined genome regions let analysts check which small genetic variants a pipeline misses or reports incorrectly."
+    },
+    "project/cami-ii": {
+      "sha256": "760c4f948958933a69409c17e4cd3c43e6502b31bf720066390a6332defbc1f7",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · cami-ii groups cami-ii. Metagenomics software reconstructs genomes and estimates which microbes are present in simulated communities."
+    },
+    "project/geneb": {
+      "sha256": "83f6e6a542bba6f7a601e04b015e9a9d6b57e5069ba63d66f99629b40f83bd6a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · geneb groups geneb, geneb. A common set of DNA classification tasks compares genomic models with different amounts of labelled training data."
+    },
+    "project/casp16": {
+      "sha256": "54f523615512962d7fa9afd7b2c15c68f0dc0b7fc408a648e7536eb0390c24bb",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · casp16 groups casp16. Teams predict the three-dimensional structure of individual proteins. Assessors compare submissions with experimental structures."
+    },
+    "project/iwildcam": {
+      "sha256": "8bd0b38caacfe5266de7e6043116f86e0092cb239624ff1f4cf3195ecd119d7a",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · iwildcam groups iwildcam. Image classifiers identify animal species in camera-trap photographs from locations absent from the training set."
+    },
+    "project/cache-1": {
+      "sha256": "967dbf59c354854d9f4782bad3ef7d8de1b38c477bd401cbd1f6efee3ee058e7",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · cache-1 groups cache-1. Teams nominate compounds predicted to bind a domain of the LRRK2 protein. Experimental assays check the predictions."
+    },
+    "project/lab-bench": {
+      "sha256": "9e520750574fc3cca36e1ba6f848ec8ac26aee9e7f24ba4786fb1f98fadd5597",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · lab-bench groups lab-bench. Language models answer biology research questions involving literature, figures, tables and sequences."
+    },
+    "project/lifescibench": {
+      "sha256": "d3a52c197671d3606e4c88b03b58929505da845213b33c1809b7ddbea034bc73",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · lifescibench groups lifescibench. Experts specify what a good response to a life-science research task should contain. Scores distinguish partial credit from a pass."
+    },
+    "project/omics-latch": {
+      "sha256": "aa30c921d4443be9fffbf71dc606a39b90a1a3a77f4c262f65ab164802ba9776",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · omics-latch groups omics-latch. Across eight molecular analysis benchmarks, agents tackle short and long tasks. The study reports a separate pass rate for each group."
+    },
+    "project/omics-seed": {
+      "sha256": "d2c5a98e1b77b0791dc7be2a83dfe906f6af74f86d2b4afe496d6f6ea5eb48a7",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · omics-seed groups omics-seed. Models predict properties from biological sequences and explain the evidence for their answers."
+    },
+    "project/mystery": {
+      "sha256": "b28535c4653db40681829cb729f015812e01afb2aa77ca4553cec984e357b503",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · mystery groups mystery, mystery-full, investigation. Agents infer missing information about a study from its biological data while working without the original publication."
+    },
+    "project/bioxarena": {
+      "sha256": "23eabbec25aa5a5cffc721cae5bdda99932b466f514bc38ea53fd82794dd0850",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · bioxarena groups bioxarena. Coding agents build predictive models from biomedical data. The organisers score predictions against hidden labels."
+    },
+    "project/bioxpro": {
+      "sha256": "b0daa7e4af479d9ef9880890763af425934c390ae0d700e00d856f98bc19228c",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · bioxpro groups bioxpro. Coding agents build biomedical prediction pipelines. Most tasks test them on entire groups left out of training."
+    },
+    "project/ai4sci": {
+      "sha256": "46651659645b95e05736c9818e112041a8bd8274b15367f169842bb6cca865d6",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · ai4sci groups ai4sci. Agents analyse scientific data and produce results that evaluators can check by running their code again."
+    },
+    "project/cameo": {
+      "sha256": "c375b38b2ea3065d156b798a3e9e704631cf3e0f1b8cd4be5f87f5e1f1440101",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · cameo groups cameo. Structure prediction methods submit models for a fixed set of protein targets for comparison with reference structures."
+    },
+    "project/muta": {
+      "sha256": "09ea8d0bf037055acd8d9768c70cf6376dec6f4845cd8651f24838b5fcfea6a1",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · muta groups muta. General and specialist models predict the effects of variants and other molecular properties across different assays."
+    },
+    "project/vials": {
+      "sha256": "e8ab8820fe6d9b314f88f15b7db9d6cb47905be28b960298e31b3f1ba97dfea9",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · vials groups vials. Models answer questions about visual evidence in life-science images."
+    },
+    "project/spatial": {
+      "sha256": "87b1386dd65b2377ab9d81f70d7a1cce096db41c82cf93635d95ae8cbe3bb0e3",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · spatial groups spatial. Agents interpret data at a decision point in a spatial transcriptomics analysis."
+    },
+    "project/metagenomics": {
+      "sha256": "051847a8ad32c8027fee276155f154f84c3bc2a0d70f7f9f2d33b52c24542212",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · metagenomics groups metagenomics. Agents analyse metagenomic data and interpret what the results say about microbial communities."
+    },
+    "project/ivmicroscopy": {
+      "sha256": "171776a9df945750c668fd95be9d57c0cb9fccfeccb7d85ffa3ca21bf57fd442",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · ivmicroscopy groups ivmicroscopy. Agents identify and follow events in microscopy recordings of living tissues and organisms."
+    },
+    "project/screen": {
+      "sha256": "b66ee4f6bddeecda0a82c51cf81302a661cc24b2da49edc48f5cee2b5365e639",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "data/projects.json · screen groups screen. Agents inspect screening records for deliberately introduced errors while analysing the data."
+    }
+  }
+}

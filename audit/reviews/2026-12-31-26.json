@@ -1,0 +1,68 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Correct references and clarify online publication, issue dates and supporting evidence.",
+  "limitations": "Publisher pagination differs from author manuscripts. Some main articles had restricted access. Locators use section names or the accessible supplement where applicable.",
+  "checks": {
+    "identity_and_version": "Matched each edition to its organiser or article identifier. Retained the original online years for Quartet and CASP16 and identified the later issues.",
+    "sources_and_corrections": "Compared the public Open Problems supplement, the Arc wrap-up, Quartet and CAMI figures, GIAB manuscript and correction, GENEB PDF, CASP16 full text and CACHE author manuscript with the publication metadata.",
+    "claims_and_limits": "Separated the historical Open Problems supplement from current results, preserved the distinction between compounds and series in CACHE, and checked that the CASP16 model selection question refers to the monomer comparison.",
+    "access_and_rights": "Used public text, publication records and supplements. The Virtual Cell journal reference provides context. Exact paywalled panels are not evidence for the revised wording.",
+    "metadata_and_links": "Updated named locators and both GIAB source titles. There are no matching individually named byline authors for the coding-region reuse paper. Consortium membership remains unassessed.",
+    "dependent_pages": "Rechecked the corresponding field labels, change notes and paired readings on transfer, mapping and structure prediction. No change to source scores."
+  },
+  "records": {
+    "reading/open-problems": {
+      "sha256": "3d075df83d2b36262f7cf8897f6712e0e055229004e990a5082ad730d22788ce",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/",
+      "identifier": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52",
+      "locator": "Task description, QC Indicator table (9 errors, 11 warnings), Metric info, Dataset info. Supplementary Methods (PDF pp. 5–6), Note 1.2 on label projection (pp. 15–19) and Supplementary Fig. 4 (p. 54)."
+    },
+    "reading/quartet": {
+      "sha256": "fc7721ff5d612ae419d4dd36f81b75967111fb9d7f8a32870dfb0e5ca3896ab4",
+      "source": "https://doi.org/10.1038/s41587-023-01934-1",
+      "identifier": "urn:uuid:c979f08c-9c58-4bc6-b962-bd7e9a43205e",
+      "locator": "Online 2023, issue 2024. Figs. 3d–f, 4b, 5b–e and 6c. Extended Data Fig. 7c. Discussion and Methods on reference datasets and performance metrics."
+    },
+    "reading/giab": {
+      "sha256": "75bdae33c8251a423225ffccefbf0cf045586c15b6cb73849fe1c43fbcea8cfa",
+      "source": "https://doi.org/10.1038/s41587-019-0054-x",
+      "identifier": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5",
+      "locator": "Lessons from PrecisionFDA Challenges, Fig. 4 and Table 1. Methods on benchmarking metrics and Box 1. See the linked correction to Table 4. Publisher correction 10.1038/s41587-019-0108-0 and source list entries 3–6."
+    },
+    "reading/cami-ii": {
+      "sha256": "f7caa0704e88b0afed8f7ed92201fb6d1d8f09072123adc79ca175a11ccdbd02",
+      "source": "https://doi.org/10.1038/s41592-022-01431-4",
+      "identifier": "urn:uuid:eb6a5ef1-d101-4364-96ec-f7f1f46d28c6",
+      "locator": "Figs. 2–4. Results on taxonomic binning and profiling. Discussion and Methods on challenge organisation, binning metrics and ranking."
+    },
+    "reading/geneb": {
+      "sha256": "99b0afd64fac14318993e8a81d1b77a305b912e3f82e857a119bf980234619cb",
+      "source": "https://proceedings.mlr.press/v306/ledneva26b.html",
+      "identifier": "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415",
+      "locator": "§3 p. 2, §4 pp. 3–9 (Fig. 3 p. 4, Fig. 5 p. 6, Practitioner Recommendations p. 8), §§5–6 p. 9 and Appendix E.4 pp. 27–28."
+    },
+    "reading/casp16": {
+      "sha256": "872822d0eab18d4e68bc9dcc25dd0858a48b8118c32f46dd9944d21fc077f33f",
+      "source": "https://doi.org/10.1002/prot.70031",
+      "identifier": "urn:uuid:575a0a6a-be47-4a32-a63f-02234ada4a09",
+      "locator": "Online 2025, issue 2026. §§2.1–2.4, §§2.6–2.7 Figs. 6C–D and 7D–F, §§3.1, 3.3 and 3.8."
+    },
+    "reading/virtual-cell-2025": {
+      "sha256": "d7cb993d0bd9af64b651be590c17f09c125da9b7e888fba3397e3bbb3d46e67b",
+      "source": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+      "identifier": "urn:uuid:3608d53d-3933-466a-abdb-872bb99f3abf",
+      "locator": "Sections 1 and 3–5, especially Dataset Design, The Generalist Prize and PDS Behaviors."
+    },
+    "reading/cache-1": {
+      "sha256": "5bdb44e6b5ff5b433e332faa581efd2b4a6db3c4d428da0dc3c8d9573971af52",
+      "source": "https://doi.org/10.1021/acs.jcim.4c01267",
+      "identifier": "urn:uuid:cc33ceb2-28f2-4d62-878a-e89beae11f9a",
+      "locator": "J. Chem. Inf. Model. 64(22), 8521–8536. Results, Table 1, Fig. 5 and Discussion."
+    }
+  }
+}

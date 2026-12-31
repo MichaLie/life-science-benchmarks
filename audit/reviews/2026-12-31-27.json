@@ -1,0 +1,92 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Review release availability, practical access and links for twelve testing records.",
+  "limitations": "No private files, submissions or model runs. Listing a portal or example does not verify active eligibility, unrestricted reuse, infrastructure availability or a complete rerun.",
+  "checks": {
+    "identity_and_version": "Separated BioXArena revisions from Pro, zero-shot from the other MutaBench cohorts, and current VIALS and ProteinGym editions from older results.",
+    "sources_and_corrections": "Reopened the organisers’ repositories, manifests, project pages, papers and result destinations. Verified the ScreenBench redirect and the expanded Scale release.",
+    "claims_and_limits": "Scale lists 72 released tasks including all 27 life-science tasks among 100 evaluated. LatchBio pools short and long runs separately. The example records distinguish available contents from dependencies.",
+    "access_and_rights": "Verified the public access notes and restrictions on Scale-authored materials within the gated dataset. Kept private labels, requests, subscriptions, hosting and cost caveats visible.",
+    "metadata_and_links": "Checked record IDs and result link labels against the first route for each project. Kept the older Fireworks snapshot as a dated secondary link.",
+    "dependent_pages": "Compared the project links, testing text and export fields with the selected routes. Rechecked the scoring categories and conditions."
+  },
+  "records": {
+    "route/protein-gym": {
+      "sha256": "1fe9f5cae1658b9d5d2e93ea20bfc5232b8e656e70cac0ed91a04229c15c3f21",
+      "source": "https://proteingym.org/download",
+      "identifier": "urn:uuid:c2f3e8aa-9328-5232-aa54-df9e6c222594",
+      "locator": "NeurIPS v1.0 report, project download page and OATML-Markslab repository data archives through v1.3."
+    },
+    "route/bioxarena": {
+      "sha256": "00f5b2c2d8a7e8b47fe86c2f302218bd48b7ac228c6cfeeeccfa20b1557b3ccb",
+      "source": "https://github.com/mbzuai-ai4bio/BioXArena",
+      "identifier": "urn:uuid:1c4dacad-7665-5ce6-8c52-e8bebadb383f",
+      "locator": "Release corrections on 7 October and arXiv 2605.15766v1 and v2 abstracts, 11 versus 18 configurations."
+    },
+    "route/omics-latch": {
+      "sha256": "0b0eb5cc91ff3fb14298379688bb0bfa39bbef4bfc880a679df4e6bc9f6be8ec",
+      "source": "https://blog.latch.bio/p/omicsbench-v1-a-latch-meta-benchmark",
+      "identifier": "urn:uuid:e293ffa6-977e-5b69-81fe-00758884edc9",
+      "locator": "OmicsBench v1 §3.4 and Figure 2, separate pass rates across 741 and 43 tasks."
+    },
+    "route/cameo": {
+      "sha256": "4be7733c1bbd6da014bfc014e87496fe1d63c17502aed07ae2615f239c6ab265",
+      "source": "https://cameo3d.org/benchmarks",
+      "identifier": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa",
+      "locator": "Fixed benchmark sets, protein complexes 2026.01, submission terms and the Basel service notice."
+    },
+    "route/muta": {
+      "sha256": "f91b4e1de5abf486d12839f7aa92b901b04b512619ed965e87a45a880a638444",
+      "source": "https://github.com/kevinhyj/MutaBench",
+      "identifier": "urn:uuid:bb07ae37-85b7-578e-a387-c97de6a8acab",
+      "locator": "Core benchmark results, full and Core counts for zero-shot, few-shot and multi-round cohorts."
+    },
+    "route/vials": {
+      "sha256": "cc574110cdb46791c362df19383d6188fdef64445925acfc4d54f9a169a14ad8",
+      "source": "https://github.com/Handshake-AI-Research/VIALS",
+      "identifier": "urn:uuid:4448725a-e00d-58e1-ad0e-88c5c13f9598",
+      "locator": "Handshake v2.0.0 leaderboard and Fireworks snapshot dated 28 October 2026."
+    },
+    "route/ai4sci": {
+      "sha256": "03dfd4f5a60e0b7e9210a6e55858b7a487a3a27d5d1fded316d76193ab701501",
+      "source": "https://github.com/scaleapi/ai4sci-benchmark-public",
+      "identifier": "urn:uuid:a5b124e5-527c-5534-908e-b5fc91106879",
+      "locator": "README Tasks table and ScaleAI/AI4SCI-bench dataset card, access terms and 18 and 20 December updates."
+    },
+    "route/spatial": {
+      "sha256": "e0f4a2b6639bf1318dde37e04256bae80ad9113498fcef1902b91290931f9cb2",
+      "source": "https://github.com/latchbio/spatialbench",
+      "identifier": "urn:uuid:408a4a76-d3ac-5c70-b77f-16cca8a7b619",
+      "locator": "Example files, project documentation and the latch-eval-tools dependency. The V1 board is a different release."
+    },
+    "route/metagenomics": {
+      "sha256": "6db91612f9070c48fc94f066de9923dd2abaa6a03b42e2862a8f24c581d5d20b",
+      "source": "https://github.com/latchbio/metagenomicsbench",
+      "identifier": "urn:uuid:c1a789a8-c38f-5901-b523-947d889679a3",
+      "locator": "Revision 661be73c, four evals JSON files and their actual keys. No separate trajectories or answer vocabularies observed."
+    },
+    "route/ivmicroscopy": {
+      "sha256": "77826f34d39b432b745ebb810a289953667d0637275f384d69d974a4f32a4da9",
+      "source": "https://github.com/latchbio/iv-microscopy-bench",
+      "identifier": "urn:uuid:ceafe0e2-601d-53a3-baab-5a6dbe777663",
+      "locator": "evals/manifest.json, public subset note on the five prompts, withheld inputs, grading and answers."
+    },
+    "route/bioxpro": {
+      "sha256": "994c34c0df939447aa1380420e84875149a8200c65162b1787e77bbfdd0a75b4",
+      "source": "https://github.com/mbzuai-ai4bio/BioXArena-Pro",
+      "identifier": "urn:uuid:b9c28ea1-1f36-5d84-968e-daba6f82a57d",
+      "locator": "Separate Pro page and leaderboard, 64 tasks and 22 configurations, arXiv 2611.13994 and organiser repository."
+    },
+    "route/screen": {
+      "sha256": "4ce49f01dc1e2ceca15b23c299128bf1ed5751282a34aabf1d6b8df0c225b70d",
+      "source": "https://gamowlabs.com/screenbench-agents-miss-hidden-errors",
+      "identifier": "urn:uuid:3ea66307-6503-5e23-9ce7-1c03edbb9c9f",
+      "locator": "October study of 182 tasks and access statement. The old December URL redirected to RareBench on 31 December."
+    }
+  }
+}

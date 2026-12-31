@@ -1,0 +1,56 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Review public explanations, source selection, navigation and structured metadata.",
+  "limitations": "Editorial and structural checks do not establish profile certification, independent scientific review or future availability.",
+  "checks": {
+    "identity_and_version": "Matched the catalogue edition with both source datasets and preserved the distinction between release, publication, check and addition dates.",
+    "sources_and_corrections": "Checked the June paper against V1, Vals AI score ties and registry defaults, and the documented collection access route.",
+    "claims_and_limits": "The walkthrough uses eight successes at least once and two on all three attempts. The source order gaps do not imply unique rank for the selected rows.",
+    "access_and_rights": "The explanatory changes introduce no additional requests or storage. Existing public URLs and local-first controls remain available.",
+    "metadata_and_links": "Checked the schema references for all three JSON downloads and links to the About, questions and Frontier sections including the five comparison identifiers.",
+    "dependent_pages": "Reviewed captions, filter labels, inline metadata, export descriptions and documentation together. Browser and byte-rebuild checks cover the generated surfaces separately."
+  },
+  "records": {
+    "page/about": {
+      "sha256": "b25861a63e956ea97a0a87c301fb9cafb85242f7dbfc37189bbfc8f617f1e958",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "Tool to test and Frontier comparisons in the data dictionary. See build.py project_entity and teaching_page."
+    },
+    "page/frontier": {
+      "sha256": "b2d18136ef86d0e3d611bf7df069306545b413720df8469a183f1b8534f81e52",
+      "source": "templates/frontier.html",
+      "identifier": null,
+      "locator": "scores macro, selected source positions and optional note for ties outside the displayed rows."
+    },
+    "page/index": {
+      "sha256": "4e4f3896dd750f7ad1c02d8826a3167a8e286a7b6fba048a289c942f9b6db856",
+      "source": "templates/index.html",
+      "identifier": null,
+      "locator": "views macro, latest addition derived from project since values and existing recent filter."
+    },
+    "page/model_chart": {
+      "sha256": "4c796112e2eccaf460a5e12e69c6560a87db37585727ceff50d34226fe378f17",
+      "source": "templates/model_chart.html",
+      "identifier": null,
+      "locator": "BioMysteryBench registry settings and matching the local release before comparing."
+    },
+    "page/test": {
+      "sha256": "05da6aba9c6604def210fd175ba9ae1a43387dfbd495cf01acc92b8aab85d9a3",
+      "source": "templates/test.html",
+      "identifier": null,
+      "locator": "What can I score myself? Reference is a collection of evaluations."
+    },
+    "page/walkthrough": {
+      "sha256": "f16dc2a744d31cd9407d270bacb45e6c2239a3bb009f8431f55b855fbbb66b7b",
+      "source": "templates/walkthrough.html",
+      "identifier": null,
+      "locator": "Step 04, June 2026 scBench-Long study with 21 tasks and three attempts per task."
+    }
+  }
+}

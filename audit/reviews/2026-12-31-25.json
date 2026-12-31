@@ -1,0 +1,32 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Replace inaccessible example details with directly checkable numbers from the same studies.",
+  "limitations": "The ChemRxiv v2 PDFs and CellBench main article panels could not be rechecked in full. No inference from these specific panels or blocked counts is needed for either worked comparison.",
+  "checks": {
+    "identity_and_version": "Matched the Tian et al. 2019 supplementary workbook and the 2025–26 ExpansionRx blind round. The latter uses the organisers’ January final board and May reanalysis.",
+    "sources_and_corrections": "Inspected Supplementary Table 4, Trajectory rows 2–1771. Checked the first three teams in The Final Leaderboard and the first table and Figure 3 in Peak Performance or Just Noise? The v2 preprints remain bibliographic context only.",
+    "claims_and_limits": "Recomputed 683 complete combinations among 885 groups. For RNAmix_CELseq2 without normalisation or imputation, SLICER scores 1.00 and 0.02. Retained both TSCAN blanks. Verified the OpenADMET differences of 0.0037 and 0.0087 and the reversal in 211 of 1,000 resamples.",
+    "access_and_rights": "The public supplement and both organiser reports were readable. Referenced the workbook directly and kept the report archive DOIs. No source file is redistributed.",
+    "metadata_and_links": "Kept project and edition identifiers. Reclassified the OpenADMET source as an organiser report, with the public reanalysis as scoring evidence. Both exercises identify their selections.",
+    "dependent_pages": "Checked the two worked tables, interpretation, questions, paired comparison text and facilitator notes. Removed per-endpoint and exclusion claims that could not be verified and replaced unconfirmed panel descriptions."
+  },
+  "records": {
+    "reading/cellbench": {
+      "sha256": "4806920d2aea11e1e8541b0f961337e606f0453853134adee1ac09a790ddda15",
+      "source": "https://doi.org/10.1038/s41592-019-0425-8",
+      "identifier": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064",
+      "locator": "Supplementary Table 4, Trajectory sheet, RNAmix_CELseq2 with none and no_impute. Supplementary Figs. 1 and 7 describe the design and other examples."
+    },
+    "reading/openadmet-expansionrx": {
+      "sha256": "65175324e1b8219095e5b111dfeccb362b4cd218d0c7f9411c8b73af06e54a41",
+      "source": "https://doi.org/10.5281/zenodo.21784497",
+      "identifier": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e",
+      "locator": "27 January 2026. Our evaluation strategy and The Final Leaderboard, rows 1–3. The text defines the error column as MA-RAE."
+    }
+  }
+}

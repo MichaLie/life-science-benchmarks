@@ -67,7 +67,7 @@
 <details class="graph-method"><summary>Which models and settings are included?</summary>
 <p>We took the first three models on each Vals AI board, including ties, and added Gemini 4 Neon and two models with downloadable weights. The same {{charts[0].rows|length}} models appear in all three views. Other models can score as well or better. The linked tables give source positions and dates.</p>
 <p>Check the model cards and licence terms for {% for name,url in weights.items() %}<a href="{{url}}">{{name}} ↗</a>{{' and ' if not loop.last else '.'}}{% endfor %} A matching name on a public board does not verify how your checkpoint was served.</p>
-<p>We subtract the displayed percentages within each test. A difference of one percentage point means, for example, 75% versus 74%. Vals used default reasoning settings on BioMysteryBench. Its board does not identify the dataset release, so check the version before comparing a local score.</p>
+<p>We subtract the displayed percentages within each test. A difference of one percentage point means, for example, 75% versus 74%. On BioMysteryBench, Vals uses its own default reasoning or compute setting for each model. Check the settings on each row of the full board. Confirm the dataset version separately before comparing your local score.</p>
 <div class="bridges"><a href="results.html#investigation">BioMysteryBench rows →</a><a href="#independent">Terminal-Bench-Science rows →</a><a href="results.html#science">Science Index rows →</a></div>
 <small>Saved scores checked {{charts|map(attribute='checked')|min|nice}}. A live check reads the same model names for one test. It leaves the saved tables unchanged.</small>
 </details>

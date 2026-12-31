@@ -1,5 +1,13 @@
 # Change history
 
+## 0.9.1 · 31 December 2026 · Community preview
+
+The results filter now covers 37 projects. It includes BioXArena-Pro and the fixed CAMEO sets. VIALS opens the organisers’ v2.0.0 board. ScreenBench links to the study after its former results page started redirecting to RareBench. BioXArena’s earlier abstract now opens the May version. The access directory reflects the larger AI4Sci-Bench release and clarifies what the public example files contain.
+
+Corrections cover the PYE platforms, LAB-Bench tool access, LifeSciBench response pass rate, OmicsBench task lengths, scBench-Long timeouts and iWildCam sources and author overlap. CellBench now uses a reproducible example from the supplementary workbook. The OpenADMET example uses the organisers’ public final standings and paired reanalysis. The endpoint figures and exclusion counts from the v2 preprints could not be rechecked and have been removed from the worked example and paired reading.
+
+Frontier comparisons clarify fallback use, reasoning settings, dates and ties without changing reported scores. Downloads include the revised references, schema links and Frontier metadata. All entries retain their identifiers. Independent scientific review is pending.
+
 ## 0.9.0 · 31 December 2026 · Community preview
 
 The frontier page now graphs the same eight models across three Vals AI boards. Compare Kimi K3.1 Pro or DeepSeek V4.1 Flash with a Claude, Gemini or GPT model in percentage points. Check the latest board on demand or add your own comparable score for that benchmark in this tab. The Science Index includes both of the other tests.

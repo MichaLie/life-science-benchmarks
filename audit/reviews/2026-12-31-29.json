@@ -1,0 +1,50 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Revisit five paired readings inherited from corrected studies.",
+  "limitations": "Paired questions support interpretation. The studies do not form head-to-head tests across their different datasets.",
+  "checks": {
+    "identity_and_version": "Compared both named members of each pair. The two challenge years remain separate and the protein comparison still uses its cited study version.",
+    "sources_and_corrections": "Matched Arc sections 1 and 3–5, scIB and Open Problems, CASP16 and ProteinGym, TDC and the two OpenADMET reports, and the CellBench workbook and SEQC figures.",
+    "claims_and_limits": "Checked that the agent-free examples distinguish team ranking from compound ordering and trajectory assignment from correlation. The paired resampling count is from the organisers’ reanalysis.",
+    "access_and_rights": "Links identify public sources or their publication records. Handouts provide explanatory prose and citations only.",
+    "metadata_and_links": "Retained the pair slugs, question links and both original project identifiers. Avoided unsupported figure locators.",
+    "dependent_pages": "Rechecked both sides, the discussion prompt, facilitator note and the print template inputs for each pair."
+  },
+  "records": {
+    "pair/cell-lines": {
+      "sha256": "f501acc230abf5d2e5fdbf4bce19d854dcb8c9a2a189694332b5552dc34bc044",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "virtual-cell-2025 · Sections 1 and 3–5, especially Dataset Design and Winners and virtual-cell-2026 · What we asked this year and Results"
+    },
+    "pair/rare-cells": {
+      "sha256": "cd01a4e3fcb6325f6b36f5f7ee45a60a7833cfbbe9addaf24f9f9b55780183f0",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "scib · Table 1 and Figures 2–3 and open-problems · Label Projection, task description and metric definitions"
+    },
+    "pair/enzyme": {
+      "sha256": "3c6b8ad6c8c43028a6bedb657cfaeb00cac4f0bb1f36b0a0ec290f18c4986e63",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "casp16 · Section 2.6 and Figure 6C–D and proteingym · Table A7, page 40"
+    },
+    "pair/compounds": {
+      "sha256": "27d414a069771f9dbff28d058c0f91f5588f938bfba889ecce957b0d64b55e28",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "tdc-admet · ADMET Benchmark Group and Benchmark Data Summary and openadmet-expansionrx · Final leaderboard, rows 2–3. Paired reanalysis, Fig. 3"
+    },
+    "pair/mixtures": {
+      "sha256": "ae606fe9b58f163d915bd6e268ce8d5cef7562501e0666018605fe1bc45b0fba",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "cellbench · Supplementary Table 4, Trajectory, rows 2–11 and seqc · Figures 3–5"
+    }
+  }
+}

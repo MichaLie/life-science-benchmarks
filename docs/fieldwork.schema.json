@@ -82,6 +82,10 @@
       "properties": {
         "publisher": {"type": "string", "minLength": 1},
         "kind": {"enum": ["Release", "Board", "Archive"]},
+        "tie_note": {
+          "description": "Ties shared with omitted rows on this dated source board.",
+          "type": "string", "minLength": 1
+        },
         "source_rows": {
           "description": "One-based positions of the selected rows on the original board, including gaps.",
           "type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}

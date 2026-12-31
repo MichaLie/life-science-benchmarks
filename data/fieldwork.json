@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.9.1",
   "modified": "2026-12-31",
   "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -125,16 +125,16 @@
     {
       "id": "protein-gym",
       "name": "ProteinGym",
-      "org": "ProteinGym consortium",
+      "org": "OATML & Marks Lab",
       "area": "Proteins & molecules",
       "access": "Self-score",
       "gate": "Public",
       "tool": "Method or server",
       "scope": "Public measurements, splits and scoring code",
       "question": "Can a predictor rank variants when the test hides whole positions?",
-      "check": "Use one phenotype and a fixed split to make the comparison meaningful. The guide covers the NeurIPS v1.0 paper. The project’s download page also serves other editions.",
+      "check": "Use one phenotype and a fixed split. The guide covers the NeurIPS v1.0 paper. The download page serves v1.3. The code repository links archived releases from v1.0 to v1.3.",
       "run": "Use the released measurements and scoring scripts for the chosen edition. Record the assay identifiers, split and metric. Re-scoring existing predictions can test the evaluation setup before generating new ones.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Data & splits",
@@ -564,9 +564,9 @@
       "tool": "ML coding agent",
       "scope": "76 tasks · 9 domains · private test labels",
       "question": "Can an agent build a model that generalises to held-out biomedical data?",
-      "check": "On 7 October the team documented corrections and reran all 18 configurations. Results in the earlier abstract belong to a different release.",
+      "check": "The May abstract covered 11 configurations. In October the team documented corrections and reran all 18 configurations in the revised comparison. Keep the two releases separate.",
       "run": "Use the public data and agent interface. Submit predictions to Codabench for official scoring. Test labels are private. Account, competition status and compute still need checking before scheduling a run.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Runner & revision log",
@@ -577,8 +577,12 @@
           "https://mbzuai-ai4bio.github.io/BioXArena-ProjectPage/leaderboard.html"
         ],
         [
-          "Earlier abstract",
-          "https://arxiv.org/abs/2605.15766"
+          "Revised paper · v2",
+          "https://arxiv.org/abs/2605.15766v2"
+        ],
+        [
+          "May abstract · v1",
+          "https://arxiv.org/abs/2605.15766v1"
         ],
         [
           "Submission portal",
@@ -670,11 +674,11 @@
       "access": "Index",
       "gate": "Mixed",
       "tool": "Reference",
-      "scope": "784 tasks pooled from 8 benchmarks",
+      "scope": "741 short tasks · 43 long tasks · 8 benchmarks",
       "question": "How do agents fare across different kinds of molecular data?",
-      "check": "This collection reuses tasks from several LatchBio benchmarks. Counting its 784 again would inflate coverage. The separate Capabilities V1 index combines 13 benchmarks.",
+      "check": "The authors pool runs separately for short and long tasks. These 784 tasks come from other LatchBio benchmarks. Counting them again would inflate coverage. The separate Capabilities V1 index combines 13 benchmarks.",
       "run": "Explore the component studies. Public examples exist for scBench. A complete package for replaying the pooled results was not identified.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Collection",
@@ -723,7 +727,7 @@
     {
       "id": "cameo",
       "name": "CAMEO · fixed benchmarks",
-      "org": "CAMEO structure prediction community",
+      "org": "CAMEO · SIB & University of Basel",
       "area": "Proteins & molecules",
       "access": "Submit",
       "gate": "Hosted",
@@ -761,11 +765,11 @@
       "access": "Self-score",
       "gate": "Public",
       "tool": "Model",
-      "scope": "206 assays and endpoints · 40 in Core",
+      "scope": "206 zero-shot assays and endpoints · 40 in the zero-shot Core",
       "question": "Does the conclusion about general models survive in my specific task?",
       "check": "In the 4 December preprint, the best zero-shot general model beat the tested specialist baselines in seven of eight categories. Protein variant effects were the exception. That comparison spans categories and does not guarantee one winner across all assays.",
-      "run": "The repository includes a scoring example, a 40-assay Core cohort and full-cohort data links. Keep zero-shot, few-shot and feedback modes separate. Report the exact cohort and permitted inputs.",
-      "checked": "2026-12-12",
+      "run": "Choose the evaluation mode first. The full and Core sets cover 206 and 40 assays or endpoints for zero-shot, 105 and 27 for few-shot, and 101 and 16 for multi-round evaluation. These sets can overlap. Report the exact cohort and permitted inputs.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Scoring code",
@@ -792,9 +796,9 @@
       "tool": "Model",
       "scope": "161 image questions",
       "question": "Can it read the actual image in front of it?",
-      "check": "Handshake and Fireworks both report results on this family. Match the model configuration, judge and task revision before interpreting any gap.",
+      "check": "The 28 October Fireworks snapshot predates the organisers’ v2.0.0 release. Match the image set, judge and model configuration before comparing scores.",
       "run": "The image dataset and pipeline are available. The protocol uses a model judge, which can add API costs. Record the dataset revision and judge. A single visual response says little about an agent’s ability to run a pipeline.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Pipeline",
@@ -805,11 +809,11 @@
           "https://huggingface.co/datasets/handshake-ai-research/VIALS"
         ],
         [
-          "Handshake",
-          "https://joinhandshake.com/research/benchmarks/"
+          "Handshake · v2.0.0",
+          "https://joinhandshake.com/research/benchmarks/vials/"
         ],
         [
-          "Fireworks",
+          "Fireworks · 28 Oct 2026",
           "https://fireworks.ai/specialized-intelligence-index/benchmarks/life-sciences/vials"
         ]
       ],
@@ -860,11 +864,11 @@
       "access": "Subset",
       "gate": "Sign-in",
       "tool": "Analysis agent",
-      "scope": "9 life-science tasks in 33 released · 27 in 100 evaluated",
+      "scope": "27 life-science tasks among 72 released · 100 evaluated in total",
       "question": "Does the analysis still work when its code is run again?",
       "check": "The December round includes clinical and neuroscience tasks in separate categories. An average across all 100 tasks cannot stand in for biology.",
-      "run": "The public repository describes 33 tasks, nine classed as life sciences. The verifiers require gated files. Harbor supports Docker or cloud environments. Some tasks need additional data preparation. Record whether you report one attempt or best of three.",
-      "checked": "2026-12-12",
+      "run": "The release covers all 27 life-science tasks from the December round. Verification needs gated files. Scale asks for an organisation or institution email. Scale-authored materials in the gated dataset use CC BY-NC-ND 4.0. Third-party terms vary. Distinguish single attempts from best of three.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Release & split",
@@ -900,8 +904,8 @@
       "scope": "Sample available · V1 board uses 115",
       "question": "Can a tool interpret a spatial transcriptomics analysis at a decision point?",
       "check": "The authors describe 146 evaluations in the original study, 159 in the revised repository and 115 on the current V1 board. These are different releases.",
-      "run": "The repository includes sample evaluations, a runner and graders. Cite the revision tested. The sample alone cannot reproduce a full board rank.",
-      "checked": "2026-12-12",
+      "run": "The repository includes sample tasks and a command-line wrapper for the latch-eval-tools runner and graders. Check that you can access the linked data before planning a pilot. Record the revision. The sample alone cannot reproduce a full board rank.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Sample & runner",
@@ -914,6 +918,10 @@
         [
           "Study",
           "https://arxiv.org/abs/2512.21907"
+        ],
+        [
+          "Example files",
+          "https://github.com/latchbio/spatialbench/tree/main/example_evals"
         ]
       ],
       "identifier": "urn:uuid:408a4a76-d3ac-5c70-b77f-16cca8a7b619",
@@ -1056,8 +1064,8 @@
       "scope": "4 public examples · 100 V1 evaluations",
       "question": "Can the agent support a claim about a microbial community?",
       "check": "This track contributes to the capabilities index. It includes different data types, so the overall percentage cannot answer a question about one platform in isolation.",
-      "run": "Four examples, prompts, answer vocabularies and trajectories are public. Verify data and scoring dependencies separately before using these as a scored suite.",
-      "checked": "2026-12-12",
+      "run": "The four public task files include prompts, metadata, data references and grading configuration. We could not verify access to agent traces, separate answer vocabularies or everything needed for a scored rerun.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Examples",
@@ -1084,8 +1092,8 @@
       "scope": "5 public examples · 25 V1 evaluations",
       "question": "Can the agent follow an event in a microscopy video of living tissue?",
       "check": "LatchBio logged the import on 7 December. The evaluation adds time and motion to a question that a static-image test might miss.",
-      "run": "Five example tasks are available. They illustrate the format. Their exact overlap with the scored release and external grading route need verification.",
-      "checked": "2026-12-12",
+      "run": "The five examples show prompts and metadata. The release withholds the images, reference answers, graders and tolerances. The overlap with the scored set is unclear.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Examples",
@@ -1098,6 +1106,10 @@
         [
           "Change history",
           "https://benchmarks.bio/"
+        ],
+        [
+          "Release manifest",
+          "https://github.com/latchbio/iv-microscopy-bench/blob/main/evals/manifest.json"
         ]
       ],
       "identifier": "urn:uuid:ceafe0e2-601d-53a3-baab-5a6dbe777663",
@@ -1119,7 +1131,7 @@
       "question": "Does a pipeline generalise when a whole biological group is held out?",
       "check": "The team announced Pro on 11 November as a separate benchmark. Most tasks hold out groups of related samples. Keep it separate from the corrected 76-task BioXArena release.",
       "run": "The public package includes data, grader code and agent interfaces. The official scores use private labels on Codabench. Verify submission availability, storage and compute first.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Runner & data links",
@@ -1132,6 +1144,14 @@
         [
           "Announcement",
           "https://github.com/mbzuai-ai4bio/BioXArena"
+        ],
+        [
+          "Pro leaderboard",
+          "https://mbzuai-ai4bio.github.io/BioXArena-Pro/"
+        ],
+        [
+          "Pro paper",
+          "https://arxiv.org/abs/2611.13994"
         ]
       ],
       "identifier": "urn:uuid:b9c28ea1-1f36-5d84-968e-daba6f82a57d"
@@ -1146,17 +1166,13 @@
       "tool": "Analysis agent",
       "scope": "182 tasks · planted discrepancies",
       "question": "Would the agent notice a bad record if nobody warned it?",
-      "check": "In the October comparison, warning agents about possible errors changed their scores dramatically. December’s expanded board is another snapshot.",
+      "check": "In the October comparison, warning agents about possible errors changed how often they detected them. Check which prompt the comparison used.",
       "run": "Gamow keeps tasks and answer keys private and invites access enquiries. The comparison tests the effect of an explicit warning. It cannot tell us how often these errors occur in routine lab records.",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "links": [
         [
           "Study & access",
           "https://gamowlabs.com/screenbench-agents-miss-hidden-errors"
-        ],
-        [
-          "December results",
-          "https://gamowlabs.com/benchmarks"
         ]
       ],
       "identifier": "urn:uuid:3ea66307-6503-5e23-9ce7-1c03edbb9c9f"
@@ -1327,7 +1343,7 @@
         ]
       ],
       "takeaway": "These agents investigate biological data. This comparison leaves open whether a specialist pipeline would do the job more reliably or cheaply.",
-      "limit": "The graph follows these eight models across three Vals AI boards. Vals used each model’s default reasoning effort and GPT-5.6 Terra as judge. Failures and refusals scored zero. The error bars at Vals AI show standard errors across task averages. Check them before interpreting small differences. The board does not identify the dataset release.",
+      "limit": "The graph follows these eight models across three Vals AI boards. Vals used its own registry’s default reasoning or compute setting for each model and GPT-5.6 Terra as judge. Failures and refusals scored zero. The error bars at Vals AI show standard errors across task averages. Check them before interpreting small differences. The board does not identify the dataset release.",
       "route": "mystery",
       "checked": "2026-12-31",
       "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438",
@@ -1490,7 +1506,7 @@
         ]
       ],
       "takeaway": "Same model, different software. GPT-6.3 Astra scored higher with Pi and cost more per run. Which combination would you test on your own study?",
-      "limit": "The June preprint reports 21 evaluations. V1 scores 22, although the broader Capabilities index still assigns this test a weight of 21. For the two Astra rows, LatchBio counted eight attempts per evaluation, including timeouts. The table alone cannot isolate the effect of the software.",
+      "limit": "The June preprint reports 21 evaluations. V1 scores 22, although the broader Capabilities index still assigns this test a weight of 21. All four rows count eight attempts per evaluation, 176 in total per row. Timeouts count as failures. There were none for either Astra configuration, 10 for Opus 5.6 and 13 for Opus 5.5. The table alone cannot isolate the effect of the software.",
       "route": "scbench-long",
       "checked": "2026-12-31",
       "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
@@ -1622,11 +1638,15 @@
               "61.0"
             ]
           ],
-          "setup": "Anthropic ran Opus and Sonnet at Max effort in Claude Code, offline, with a fallback model available. It averaged ten attempts per task and quoted OpenAI’s GPT score.",
+          "setup": "Anthropic averaged ten offline trials per task in Claude Code at Max effort. Safeguards routed some requests to a fallback model in 6.6% of Opus 5.6 trials and 7.3% of Sonnet 5.6 trials. The GPT and Gemini scores came from other reports. Their setups can differ.",
           "evidence": [
             [
               "System card · pp. 225–226",
               "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=225"
+            ],
+            [
+              "Comparison sources · p. 219",
+              "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=219"
             ]
           ],
           "leader_se": "4.0"
@@ -1688,7 +1708,7 @@
           "setup": "Google averaged five attempts per task for Neon with a vision-enabled version of mini-swe-agent. It took the other two scores from the public leaderboard. The row gives no uncertainty.",
           "evidence": [
             [
-              "Evaluation notes · p. 3",
+              "Neon notes · PDF p. 3 (printed p. 2)",
               "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf#page=3"
             ]
           ]
@@ -1750,7 +1770,8 @@
             11,
             16,
             49
-          ]
+          ],
+          "tie_note": "Rows 10 and 11 share 50.00%. Rows 48–50 share 1.43%."
         },
         {
           "publisher": "Artificial Analysis",
@@ -1823,10 +1844,10 @@
               "85.7"
             ]
           ],
-          "setup": "The older GPT-6.2 Astra has the highest reported accuracy in this OpenAI comparison. The gap to GPT-6.3 is less than half a percentage point. The table alone cannot establish a dependable advantage.",
+          "setup": "GPT-6.2 Astra leads GPT-6.3 by 0.4 percentage points. For GPT-6.3, OpenAI reports the best result across the effort settings tested and 24-hour Persistent mode, with production safeguards off. A typical session may differ.",
           "evidence": [
             [
-              "NIST · p. 31",
+              "NIST · PDF p. 31 (printed p. 23)",
               "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf#page=31"
             ]
           ]
@@ -1890,10 +1911,10 @@
               "47.3"
             ]
           ],
-          "setup": "Google cites Artificial Analysis for this row. Helium leads the four models Google selected. The chart leaves out Claude Fable 5.2 and Opus 5.6, the two highest-scoring models on the broader board when we checked.",
+          "setup": "Google cites Artificial Analysis. Helium leads the four models shown in the 18 December release. Fable 5.2 was already available but absent from the chart. Opus 5.6 launched three days later. The broader board includes both.",
           "evidence": [
             [
-              "Evaluation notes · p. 3",
+              "Helium notes · PDF p. 3",
               "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf#page=3"
             ]
           ]
@@ -1961,11 +1982,11 @@
               null
             ]
           ],
-          "setup": "Anthropic quotes raw scores from Artificial Analysis, which averaged four attempts per conversation. A score of 76.7% measures points on these criteria. It tells us nothing directly about patient outcomes.",
+          "setup": "Artificial Analysis averaged four attempts per conversation. Anthropic reports raw scores at Max effort (Xhigh for Gemini 4 Neon). Fallbacks answered about 1% of attempts for each new Claude model. The table gives no confidence intervals. The score measures rubric credit. It cannot predict patient outcomes.",
           "evidence": [
             [
-              "System card · pp. 253–254",
-              "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=253"
+              "System card · pp. 252–254",
+              "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=252"
             ]
           ]
         },
@@ -2032,10 +2053,10 @@
               "55"
             ]
           ],
-          "setup": "Artificial Analysis ran the tests. At Max effort Opus 5.6 scored 65. At Xhigh it scored 62 and used about two thirds fewer output tokens. Check what the extra computation costs for your use case.",
+          "setup": "On the 18 December v5.1 snapshot, Opus 5.6 scored 65 at Max and 62 at Xhigh. Xhigh used about two thirds fewer output tokens. Safeguards were active. Depending on the test and Claude model, fallback models handled 0–12% of attempts at Max.",
           "evidence": [
             [
-              "System card · p. 221",
+              "System card · pp. 221–222",
               "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=221"
             ]
           ]

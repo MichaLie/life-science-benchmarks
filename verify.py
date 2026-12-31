@@ -101,6 +101,10 @@ def check_frontier(page,lookup,topics,root,identities):
             sources.extend(links)
             ensure([a['href'] for a in block.select('a')]==links and block.select_one('.setup').get_text()==r['setup'],'Wrong source or setup')
             ensure(block.select('thead th')[-1].get_text()==r['metric'],'Metric drift')
+            if 'source_rows' in r:
+                positions=', '.join(map(str,r['source_rows']))
+                note=r.get('tie_note','Gaps in the source order are intentional.')
+                ensure(block.caption and block.caption.get_text()==f'Selected rows {positions}. {note}','Selection or tie note drift')
             expected=[[name,'Unreported' if score is None else score+('%' if r['unit']=='%' else '')] for name,score in r['rows']]
             ensure([[row.th.span.get_text(),row.td.get_text()] for row in block.select('tbody tr')]==expected,'Wrong scores for '+key)
             n=results.report_stats(r)['leaders']
@@ -212,13 +216,16 @@ def run():
     for expected in [f"{c['status']} {c['version']}",f"Search all {len(projects)} entries",
                      f"{len(projects)} entries across {len({p['domain'] for p in projects})} fields",
                      f"{len(rows)} readings include {guides} worked guides and {len(rows)-guides} short briefs",
-                     f"{len(fw['boards'])} dated source tables and {len(fw['access'])} testing routes",
+                     f"{len(fw['boards'])} checked source tables and {len(fw['access'])} testing routes",
+                     f"{sum(bool(p['result_url']) for p in projects)} entries with results",
                      f"{sum(bool(p['tests']) for p in projects)} entries with testing information",
                      f"{sum(p['scorable'] for p in projects)} let you score a run, try a subset or submit results"]:
         ensure(expected in overview,'Update the README summary: '+expected)
     ensure(cites['title']==c['title'] and meta['creator']['name']==c['steward'],'Attribution drift')
-    ensure(any(d.get(build.DCT+'conformsTo',{}).get('@id')==meta['url'].removesuffix('index.html')+'index.schema.json'
-               for d in meta['distribution'] if d['contentUrl'].endswith('index.json')),'Missing index schema link')
+    for stem in ('index','catalog','fieldwork'):
+        prefix=meta['url'].removesuffix('index.html')+stem
+        ensure(any(d['contentUrl']==prefix+'.json' and d.get(build.DCT+'conformsTo',{}).get('@id')==prefix+'.schema.json'
+                   for d in meta['distribution']),'Missing schema link for '+stem)
     pool=rows+fw['access']+fw['boards']
     ensure(Counter(i for p in projects for i in p['member_ids'])==Counter(r['identifier'] for r in pool),
            'Every reading, access route and board must appear exactly once')
@@ -305,7 +312,10 @@ def run():
         ensure(local=={'@context':build.CONTEXT,**entity,'url':locator},'Record metadata drift')
     root=meta['url'].removesuffix('index.html')
     training={'basics','reading','walkthrough',*['compare/'+p['slug'] for p in comparisons]}
-    ensure({item['url'] for item in meta['subjectOf']}=={root+s+'.html' for s in training|{'test','results','frontier'}},'Page index mismatch')
+    ensure({item['url'] for item in meta['subjectOf']}=={root+s+'.html' for s in training|{'test','results','frontier','about','questions'}},'Page index mismatch')
+    frontier_meta=next(item for item in meta['subjectOf'] if item['url']==root+'frontier.html')
+    embedded=json.loads(pages[site/'frontier.html'].select_one('script[type="application/ld+json"]').string)
+    ensure(frontier_meta['hasPart']==embedded['hasPart'],'Frontier metadata drift')
     identities=set(ids)
     field_entities={a['@id']:a for project in meta['hasPart'] for a in project['hasPart'] if a['@type']!='Article'}
     extra=json.loads(top.find(id='extras-data').string)

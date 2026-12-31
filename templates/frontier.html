@@ -6,7 +6,7 @@
 <div class="report-source"><a href="{{report.source}}">{{report.publisher}} ↗</a>
 <span>{{report.kind}} · {% if report.published %}{{report.published|nice}}{% else %}checked {{topic.checked|nice}}{% endif %}</span></div>
 <table class="score-table" aria-label="{{topic.name}} · {{report.publisher}} · {{report.metric}}">
-{% if report.source_rows is defined %}<caption>Selected rows {{report.source_rows|join(', ')}}. Gaps in the source order are intentional.</caption>{% endif %}
+{% if report.source_rows is defined %}<caption>Selected rows {{report.source_rows|join(', ')}}. {{report.tie_note|default("Gaps in the source order are intentional.")}}</caption>{% endif %}
 <thead><tr><th scope="col">Model{% if report.publisher=='Artificial Analysis' %} and setting{% endif %}</th><th scope="col">{{report.metric}}</th></tr></thead>
 <tbody>{% for name,score in report.rows %}
 <tr{% if loop.index<=stats.leaders %} class="leading"{% endif %}><th scope="row"><span>{{name}}</span>{% if loop.index<=stats.leaders %} <span class="rank">{{'Tied first' if stats.leaders>1 else 'First'}}</span>{% endif %}</th>

@@ -259,8 +259,9 @@ def build(base=''):
           'distribution':distributions,'hasPart':[project_entity(p) for p in projects],
           DCAT+'distribution':[{'@id':f['@id']} for f in distributions],'creativeWorkStatus':c['status']}
     for dist in distributions:
-        if dist['name']=='Unified benchmark index':
-            dist[DCT+'conformsTo']={'@id':base+'index.schema.json'}
+        if dist['encodingFormat']=='application/json':
+            schema=Path(dist['contentUrl']).stem+'.schema.json'
+            dist[DCT+'conformsTo']={'@id':base+schema}
     # A canonical URL alone cannot establish profile conformance or licensing.
     meta[DCT+'references']={'@id':PROFILE}
     pages=[]
@@ -296,7 +297,6 @@ def build(base=''):
             if section=='frontier':
                 page['isBasedOn']=[{'@id':b['source']} for b in charts]
                 page['citation']=[{'@id':url,'name':name} for name,url in fw['open_weights'].items()]
-            meta['subjectOf'].append({'@id':stable,'@type':page_type,'name':title,'url':base+path})
         if minutes:
             topics={byslug[k]['edam']['uri']:term(byslug[k]) for k in slugs}
             page['about']+=list(topics.values())
@@ -305,7 +305,11 @@ def build(base=''):
                         audience={'@type':'Audience','audienceType':'Life science researchers and instructors'},
                         isBasedOn=[{'@id':byslug[k]['identifier']} for k in slugs])
             page[DCT+'references']={'@id':TRAINING}
-            meta['subjectOf'].append({'@id':stable,'@type':page_type,'name':title,'url':base+path})
+        entry={'@id':stable,'@type':page_type,'name':title,'url':base+path}
+        # Frontier reports span projects. Describe them once under their collection.
+        if section=='frontier':
+            entry['hasPart']=page['hasPart']
+        meta['subjectOf'].append(entry)
         nav='results' if section=='frontier' else section
         render('compare.html' if pair else path,path,nav='questions' if pair else nav,
                charts=charts,weights=fw['open_weights'],
@@ -334,7 +338,8 @@ def build(base=''):
                       [side['record'] for side in pair['sides']],5,pair)
 
     (OUT/'metadata.jsonld').write_text(dump(meta))
-    render('index.html','index.html',nav='index',title=c['title'],metadata=meta,index=index)
+    render('index.html','index.html',nav='index',title=c['title'],metadata=meta,index=index,
+           latest_addition=next(p['since'] for p in projects if 'recent' in p['lenses']))
     for r in rows:
         related=[a for a in rows if a['domain']==r['domain'] and r!=a]
         related.sort(key=lambda x:(x['name']!=r['name'],x['format']!='Guide'))

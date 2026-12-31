@@ -1,0 +1,50 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Recheck the experimental design, evaluation conditions, scoring unit and source version for five readings.",
+  "limitations": "The cited results depend on the authors’ settings and task samples. Shared authorship does not settle the quality or independence of the evidence.",
+  "checks": {
+    "identity_and_version": "Matched PYE Table 1, the 2024 LAB-Bench v3 models, LifeSciBench v1, the iWildCam2020 subset of WILDS and the original scIB paper.",
+    "sources_and_corrections": "Inspected the PYE design and study sites, LAB-Bench §§2.2 and 3.3, the LifeSciBench abstract and Figure 1, WILDS Supplement H.1 and the scIB setup count. Compared the two PMLR author lists.",
+    "claims_and_limits": "Twelve PYE centres used multiple instrument platforms. The LAB-Bench allowance for tools applied to humans. LifeSciBench averages response passes at 0.70 within task and then weights tasks equally. The scIB authors attempted 590 runs across 13 tasks.",
+    "access_and_rights": "Consulted published comparisons and public documentation. No inference runs or new permissions to redistribute data.",
+    "metadata_and_links": "H.1 Table 4 contains the wildlife results. H.3 concerns RxRx1. Four of the five authors of Gao et al. are named on WILDS. The reuse example remains and now indicates overlap.",
+    "dependent_pages": "Rechecked the proposed catalogue text, short explanations, paired scIB reading and LABBench2 edition note. Published scores and project identities stay in place."
+  },
+  "records": {
+    "reading/pye": {
+      "sha256": "12be8c06b49cf1f80b69e3cff1c45d28140311a1acef9dc15adb51f3e547abae",
+      "source": "https://doi.org/10.1038/s41467-025-64501-z",
+      "identifier": "urn:uuid:ea11ad92-b1d9-40a3-8753-0f3b1f850643",
+      "locator": "pp. 3–4, 8, 10 and 15. Table 1, matched analysis in Fig. 5, Table 2, Fig. 6c–f, Methods on downstream filtering."
+    },
+    "reading/lab-bench": {
+      "sha256": "dd5e3e04e2d1976bf4abac722889c2ee660d1a8f5ab5d96b0ab6a63f178ba136",
+      "source": "https://arxiv.org/abs/2407.10362v3",
+      "identifier": "urn:uuid:81424adb-5ffc-4452-a606-a23f33060f31",
+      "locator": "Table 1 p. 5, §§2.2–2.4 and §§3.1–3.5 (especially §3.3, p. 11), pp. 25–26 and Table 5, Appendix D.2–D.4 and E pp. 38–40."
+    },
+    "reading/lifescibench": {
+      "sha256": "5a353fc4a7d626a65c2b65f42a363f706aa5367e3c4422ae65f15fac0516e650",
+      "source": "https://doi.org/10.64898/2026.08.13.744657",
+      "identifier": "urn:uuid:f094370d-1993-42e6-9828-2df9539bdd69",
+      "locator": "Abstract and Fig. 1 for the pass threshold and task weighting, §4.2 (pp. 9–10), §5 and Fig. 6, Appendix A.4 and Fig. 8."
+    },
+    "reading/iwildcam": {
+      "sha256": "38744e1460a518ce12bf5c153f4fc114723a7c4021f6040b3b3582d2764759e0",
+      "source": "https://proceedings.mlr.press/v139/koh21a.html",
+      "identifier": "urn:uuid:655396ee-deb0-4313-8f90-30f42b4b01b1",
+      "locator": "§§4–5, Table 1. Supplement H.1, especially Table 4 and H.1.4 (PDF pp. 12–15)."
+    },
+    "reading/scib": {
+      "sha256": "a5aeababc23ddded63f6231dfab6bc07c3850b0640ecd998cc08787cc76093a2",
+      "source": "https://doi.org/10.1038/s41592-021-01336-8",
+      "identifier": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8",
+      "locator": "Online 2021, issue 2022. pp. 42–45, Table 1, Figs. 2–3, p. 49, Methods on ranking and metric aggregation, supplement pp. 6–7."
+    }
+  }
+}
