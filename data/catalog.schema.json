@@ -601,7 +601,12 @@
               "where": {
                 "type": "string",
                 "minLength": 1,
-                "description": "Section, table or figure in the primary source."
+                "description": "Section, table or figure supporting the comparison."
+              },
+              "methods_link": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optional link label for the reading’s unique Scoring methods citation."
               }
             },
             "required": [

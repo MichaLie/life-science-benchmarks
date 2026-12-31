@@ -45,6 +45,18 @@ class AuditTests(unittest.TestCase):
         next(b for b in self.fw['boards'] if b['id']=='science')['rows'][0][-1]='changed number'
         self.assertEqual(set(self.check(True)),{'models/open-weights','page/frontier','board/science','project/vals-science'})
 
+    def test_paired_methods_link_requires_one_matching_source(self):
+        side=next(s for pair in self.catalog['comparisons'] for s in pair['sides'] if s.get('methods_link'))
+        entry=next(r for r in self.catalog['records'] if r['slug']==side['record'])
+        sources=entry['sources']
+        method=next(s for s in sources if s['role']=='Scoring methods')
+        sources.remove(method)
+        with self.assertRaisesRegex(AssertionError,side['record']):
+            build.validate(self.catalog)
+        sources.extend([method,dict(method,url='https://example.org/another-method')])
+        with self.assertRaisesRegex(AssertionError,side['record']):
+            build.validate(self.catalog)
+
     def test_changed_reading_invalidates_pair_and_project(self):
         entry=next(r for r in self.catalog['records'] if r['slug']=='virtual-cell-2025')
         entry['limit']+=' Changed interpretation.'

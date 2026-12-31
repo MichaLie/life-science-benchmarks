@@ -2270,7 +2270,8 @@
           "record": "openadmet-expansionrx",
           "heading": "Which team would you choose?",
           "note": "The second-place team had smaller average relative error. The third had higher Kendall’s τ. In 211 of 1,000 resamples the third-place team also beat the second on error.",
-          "where": "Final leaderboard, rows 2–3. Paired reanalysis, Fig. 3"
+          "where": "Final leaderboard, rows 2–3",
+          "methods_link": "Paired reanalysis, Fig. 3"
         }
       ],
       "bridge": "The first comparison identifies a relevant property. The second shows how the choice of metric can reverse a preference. A split by chemical scaffold and a split by time also ask different questions.",
@@ -2287,7 +2288,8 @@
           "record": "cellbench",
           "heading": "Recovering a sequence",
           "note": "For one RNA mixture, SLICER scored 1.00 for branch assignment but only 0.02 for order correlation. Slingshot scored 0.53 and 0.60 respectively. The better choice depends on what you need to recover.",
-          "where": "Supplementary Table 4, Trajectory, rows 2–11"
+          "where": "Trajectory sheet, rows 2–11",
+          "methods_link": "Supplementary Table 4 (XLSX)"
         },
         {
           "record": "seqc",

@@ -158,6 +158,8 @@ def run():
         for side,section in zip(pair['sides'],doc.select('.duo section')):
             r=by[side['record']]
             ensure(section.select_one('.original')['href']==r['sources'][0]['url'],'Wrong original')
+            method_urls=[s['url'] for s in r['sources'] if s['role']=='Scoring methods'] if 'methods_link' in side else []
+            ensure([a['href'] for a in section.select('.methods-link')]==method_urls,'Wrong paired evidence link')
             ensure(section.select_one('.read-entry')['href']=='../benchmarks/'+r['slug']+'.html','Wrong comparison link')
             ensure(side['where'] in section.get_text() and side['note'] in section.get_text(),'Missing locator or interpretation')
     top=pages[site/'index.html']

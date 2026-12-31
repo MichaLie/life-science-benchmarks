@@ -15,7 +15,11 @@
 <div class="trail">
 <a class="read-entry" href="../{{link(r.slug)}}">Read {{r.name}}{% if r.name=='Virtual Cell Challenge' %} {{r.edition}}{% endif %} →</a>
 <a href="../{{link(r.slug)}}#evidence" aria-label="Check the evidence for {{r.name}} {{r.edition}}">Check the evidence</a>
-<div class="small"><a href="{{r.sources[0].url}}" class="original" aria-label="Original source for {{r.name}} {{r.edition}}">Original source ↗</a> <span class="location">{{side.where}}</span></div>
+<div class="small"><a href="{{r.sources[0].url}}" class="original" aria-label="Original source for {{r.name}} {{r.edition}}">Original source ↗</a> <span class="location">{{side.where}}</span>
+{% if side.methods_link is defined %}
+{% set methods=r.sources|selectattr('role','equalto','Scoring methods')|first %}
+<a class="methods-link" href="{{methods.url}}">{{side.methods_link}} ↗</a>
+{% endif %}</div>
 </div></section>
 {% endfor %}
 </div>

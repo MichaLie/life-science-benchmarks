@@ -61,11 +61,16 @@ def validate(c):
     assert len({r['slug'] for r in rows})==len(rows)
     assert set(ROUTE)<=set(r['slug'] for r in rows if r.get('guide'))
     pairs=c['comparisons']
-    slugs={r['slug'] for r in rows}
+    lookup={r['slug']:r for r in rows}
+    slugs=set(lookup)
     assert len({p['slug'] for p in pairs})==len(pairs)
     for pair in pairs:
         both={side['record'] for side in pair['sides']}
         assert len(both)==2 and both<=slugs, pair['slug']
+        for side in pair['sides']:
+            if 'methods_link' in side:
+                sources=lookup[side['record']]['sources']
+                assert sum(s['role']=='Scoring methods' for s in sources)==1, side['record']
     for r in rows:
         uuid.UUID(r['identifier'])
         assert r['reviewed']<=c['modified'] and r['changes'][-1]['date']<=r['reviewed']

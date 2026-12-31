@@ -1,0 +1,44 @@
+{
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, editorial source recheck)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Link the evidence behind the revised comparisons and explain precision when adding a local Science Index value.",
+  "limitations": "The sources support the worked examples. They do not predict the accuracy of local deployments. The website links to third-party materials under their own terms.",
+  "checks": {
+    "identity_and_version": "Retained the primary report and paper. Checked the extra links against the exact Scoring methods references for each entry.",
+    "sources_and_corrections": "Reopened the organisers’ May report and Tian et al. supplementary workbook and reconciled the Vals AI Science Index with its three component boards.",
+    "claims_and_limits": "The paired example uses 211 of 1,000 resamples. The workbook example uses one fixed setting. The displayed Kimi inputs average to 45.33% while higher precision gives 45.32%, as published.",
+    "access_and_rights": "The supplementary file is identified as XLSX. The link opens the publisher’s file. The report uses its archive DOI. No downloads are made by the page on load.",
+    "metadata_and_links": "Checked that each optional method label identifies exactly one eligible source. The build rejects ambiguous or missing matches.",
+    "dependent_pages": "Reviewed the paired comparison template, print styles and handout generator that retains citations, and the chart input guidance. No change to the plotted values."
+  },
+  "records": {
+    "pair/compounds": {
+      "sha256": "758331721f38fbca4f6ca79b78a8876d8f5644b1b465f08399f09f3a0f56a6fc",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "Final leaderboard rows 2–3 and paired reanalysis Figure 3 (10.5281/zenodo.21785420)."
+    },
+    "pair/mixtures": {
+      "sha256": "70c29a3072d7ab1741b21fb4eecf782aa7bdaa5b930f108b425abdcf3961f9cc",
+      "source": "data/catalog.json",
+      "identifier": null,
+      "locator": "Tian et al., Supplementary Table 4, Trajectory sheet rows 2–11. The secondary link opens the publisher workbook."
+    },
+    "page/compare": {
+      "sha256": "a6acf6eab51f471114c9cccf44c1c3bb6e7561e9d8f247ad19f321198863d2bb",
+      "source": "templates/compare.html",
+      "identifier": null,
+      "locator": "Paired source links under each entry, including the optional Scoring methods citation in print and on screen."
+    },
+    "page/model_chart": {
+      "sha256": "2df7f2646caa2952a278d965ce8af3d9feee1a954e584737362d2473fdf83296",
+      "source": "templates/model_chart.html",
+      "identifier": null,
+      "locator": "Science Index input guidance, using the three component values before display rounding. Vals AI 21 December snapshot."
+    }
+  }
+}

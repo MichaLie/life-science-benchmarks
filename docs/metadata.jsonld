@@ -77,7 +77,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "102804 bytes",
+      "contentSize": "102873 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/catalog.json"
       },
