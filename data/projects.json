@@ -29,7 +29,7 @@
   {"slug":"omicverse","since":"0.4.0","tests":["omicverse"],"domain":"RNA & multi-omics","topic":"topic_3391"},
   {"slug":"omics-latch","since":"0.4.0","tests":["omics-latch"],"domain":"RNA & multi-omics","design":"Collection","study_link":"Study","topic":"topic_3391"},
   {"slug":"omics-seed","since":"0.4.0","tests":["omics-seed"],"domain":"Genomics","topic":"topic_0080"},
-  {"slug":"mystery","since":"0.4.0","tests":["mystery"],"board":"investigation","domain":"Bioinformatics","topic":"topic_0091"},
+  {"slug":"mystery","since":"0.4.0","tests":["mystery","mystery-full"],"board":"investigation","domain":"Bioinformatics","topic":"topic_0091","route_labels":{"mystery":"Public preview","mystery-full":"Request full set"},"edition_note":"The five preview problems also appear in the 90-problem v11 set. The original article described 99."},
   {"slug":"scbench","since":"0.4.0","tests":["scbench"],"domain":"Single-cell biology","board_link":"V1 results","topic":"topic_4028"},
   {"slug":"bix3","since":"0.4.0","tests":["bix3"],"domain":"Bioinformatics","study_link":"Study","topic":"topic_0091","edition_note":"BixBench3 is separate from the original BixBench paper v3."},
   {"slug":"bioxarena","since":"0.4.0","tests":["bioxarena"],"domain":"Bioinformatics","board_link":"Current results","topic":"topic_0091"},

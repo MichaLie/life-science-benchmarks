@@ -1,0 +1,56 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (separate editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Vals Science Index and BioMysteryBench results, the v11 public preview and a separate route to the gated set.",
+  "limitations": "The Vals pages did not establish the exact task release. No gated files were requested or inspected. The overlap check used public IDs. No rerun or independent scientific assessment.",
+  "checks": {
+    "identity_and_version": "Matched the two Vals tables dated 21 December 2026. Distinguished the 99 problems in the original article from the 90 in v11 and the five in its preview.",
+    "sources_and_corrections": "Read the Anthropic article, public dataset cards, v11 change log, Vals methods and incident note. Checked the nine removals, 24 edited problems, two preview substitutions and the public ID lists. The incident concerns a specific model and cannot establish the behaviour of others.",
+    "claims_and_limits": "Verified times, percentages, four tied values at 79.26%, three runs, model defaults, judge, failures and standard errors. Recomputed the four index averages from the three dated component tables to the displayed precision. Both leaders appear in both selections. The component is part of the index.",
+    "access_and_rights": "The preview file list contains data and rubrics. The full card requires sign-in and acceptance of evaluation-only conditions, prohibits training, and preserves underlying data terms. Classified the latter as Request, without claiming verified self-scoring. No third-party questions or answers included.",
+    "metadata_and_links": "Kept the original preview, board and project UUIDs. Added a distinct full-set UUID and aligned route labels, access and gate. All five preview IDs occur among the 90 distinct full-set IDs.",
+    "dependent_pages": "Reviewed the index selection, both testing routes, the suspected lookup link in the basics lesson and the paired results. The new route has separate conditions. The README points to both, and the original incident link remains in position."
+  },
+  "records": {
+    "board/investigation": {
+      "sha256": "0c543c418b69894014a208f048fe412be3e5448cdfd9ef436dac9f9261b3700e",
+      "source": "https://www.vals.ai/benchmarks/biomysterybench",
+      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438",
+      "locator": "BioMysteryBench leaderboard, rows 1–3 and 9, Accuracy and Duration / Test. Compare rows 7–10 at displayed precision. Evaluation and Methodology sections describe Terminus 2, three runs and the judge."
+    },
+    "board/science": {
+      "sha256": "2b14dc4167e49e1f458a2507b5e51029eb78beae6b789e64f6a8ae46e3d7211b",
+      "source": "https://www.vals.ai/benchmarks/science_index",
+      "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a",
+      "locator": "Vals Science Index, Accuracy rows 1–3 and 6. Methodology, Formula and Updates. Matched each name to BioMysteryBench, https://www.vals.ai/benchmarks/mysterymechanism (Accuracy) and https://www.vals.ai/benchmarks/terminal-bench-science (Score, Mini-SWE-agent), all dated 21 December."
+    },
+    "route/mystery": {
+      "sha256": "b5002ba4ca7750c120413b0a44d76446f115b9c6efa186dfe40031c34d79256a",
+      "source": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "identifier": "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
+      "locator": "Anthropic/BioMysteryBench-preview, README, Rules, Problems in this preview, file listing and LICENSE. CHANGELOG.md at 51c9024, v11 (6 July 2026). Vals incident note, First posted 9 December and Incident summary. Original Anthropic article, section 02."
+    },
+    "route/mystery-full": {
+      "sha256": "d574e52b7eb9989e9bc62533e02b3d2e1f14367dc4bba60a2abf3cc3eaeb0db1",
+      "source": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "identifier": "urn:uuid:ca99bd09-2400-4a96-854a-278c4ea23fd0",
+      "locator": "Anthropic/BioMysteryBench-full, Access BioMysteryBench, Contents, Rules, License and terms of use, and Problems in this set. Compared the 90 public ID rows against the five preview rows. https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/blob/main/CHANGELOG.md, v11 removals and edits."
+    },
+    "project/mystery": {
+      "sha256": "33d93f43308e3b3d04f60250a30547f489e30f8b0f7e0dbaac58e34c11a3544b",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "mystery groups preview mystery, request route mystery-full and Vals board investigation under BioMysteryBench. The access paths cover overlapping problems. No equivalence to the original 99-question article or the Vals run is assumed."
+    },
+    "project/vals-science": {
+      "sha256": "367bb6900f669e7fea6e5eb18682b4ed7d0f4bcefbe609016b913c9de2618814",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "vals-science contains board science. The tbs link is a route to one component. The separate BioMysteryBench entry keeps the same project identity."
+    }
+  }
+}

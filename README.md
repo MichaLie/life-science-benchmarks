@@ -14,6 +14,8 @@ A benchmark sets the task and the scoring rules. A leaderboard tells you who did
 
 **“Which model would you try for bioinformatics?”** Pick the leader on the [Science Index](https://michalie.github.io/life-science-benchmarks/results.html#science). Now look at [one of its three tests](https://michalie.github.io/life-science-benchmarks/results.html#investigation), where agents have to recover missing metadata. Would you still pick the same model? Each table links to the original leaderboard so you can see what’s changed since we looked.
 
+**“Did everyone take the same tests?”** The [first four rows on LatchBio’s biology leaderboard](https://michalie.github.io/life-science-benchmarks/results.html#biology) cover either 12 or 13 tests. Pick a winner, then [compare the same 12 tests](https://michalie.github.io/life-science-benchmarks/results.html#same-tests). Which scores move?
+
 **“We’ve built an agent. Can we put it through one of these tests?”** A search for [OmicsBench](https://michalie.github.io/life-science-benchmarks/index.html?q=OmicsBench#catalogue) turns up four projects with almost the same name. To see whether your agent can recover from an early mistake, try [three public tasks from Michigan and AfterQuery](https://michalie.github.io/life-science-benchmarks/test.html#omics-michigan).
 
 **“Can I try our tracking method before we enter the challenge?”** Yes. [Practise on labelled videos](https://michalie.github.io/life-science-benchmarks/test.html#cell-tracking) before you [register for official scoring](https://michalie.github.io/life-science-benchmarks/test.html#cell-tracking-official). You can also browse [tests for other methods and servers](https://michalie.github.io/life-science-benchmarks/index.html?view=test&tool=Method+or+server#catalogue).
@@ -41,7 +43,9 @@ For example, [an agent runs your analysis again](https://michalie.github.io/life
 
 ## What’s in the index?
 
-**Community preview 0.6.1** covers 53 entries across 14 fields, with extra depth in single-cell biology. The 27 readings include 6 worked guides and 21 short briefs. We’ve also collected 6 dated source tables and 32 testing routes.
+**Community preview 0.7.0** covers 53 entries across 14 fields, with extra depth in single-cell biology. The 27 readings include 6 worked guides and 21 short briefs. We’ve also collected 6 dated source tables and 33 testing routes.
+
+We checked all six tables on 31 December 2026. For BioMysteryBench, the [public preview](https://michalie.github.io/life-science-benchmarks/test.html#mystery) and the [full set](https://michalie.github.io/life-science-benchmarks/test.html#mystery-full) now have separate links. All five preview problems appear in the full set. If you’ve used them in a pilot, report them separately.
 
 - **Related catalogues.** Look for a Bio Models or Science Agents link under the field and stage. For example, [LAB-Bench](https://michalie.github.io/life-science-benchmarks/index.html#item-lab-bench) links to its record in Science Agents. The [Virtual Cell Challenge](https://michalie.github.io/life-science-benchmarks/index.html#item-virtual-cell) has two readings here. Its Bio Models link covers the 2025 data.
 - Of the [31 entries with testing information](https://michalie.github.io/life-science-benchmarks/index.html?view=test#catalogue), [22 let you score a run, try a subset or submit results](https://michalie.github.io/life-science-benchmarks/index.html?view=test&access=scorable#catalogue). We checked the instructions. We haven’t run these tests.

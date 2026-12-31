@@ -278,7 +278,9 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 .board .answer { font-weight: 500; color: var(--ink) }
 .numbers { min-width: 0 }
 .numbers table { margin: 14px 0 }
-.numbers th,.flip th { overflow-wrap: anywhere }
+.numbers caption { caption-side: bottom; text-align: left; padding-top: 9px; color: var(--muted); font-size: 15px }
+#same-tests tbody td:last-child { background: var(--wash) }
+.numbers th,.worked th { overflow-wrap: anywhere }
 .numbers fieldset { margin-top: 0 }
 .numbers .demo small { margin-bottom: 10px }
 .stamp { gap: 6px 12px; color: var(--ink) }
@@ -286,12 +288,12 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 .stale { margin-top: 8px; color: var(--alert) }
 .explain { grid-column: 1/-1; align-items: baseline; gap: 9px 24px; font-size: 16px }
 .bridges,.sources,.testlinks { gap: 8px 20px; font-size: 16px }
-.explain details,.board .flip { margin: 0; border: 0; max-width: var(--column); padding: 0 }
-.explain summary,.key summary,.flip summary { padding: 3px 0; justify-content: flex-start }
-.explain summary::after,.key summary::after,.flip summary::after { margin-left: 0 }
-.explain details p,.flip p { margin-top: 10px }
-.board .flip { grid-column: 1/-1; margin-top: -6px }
-.board .flip table { max-width: 680px; margin-top: 17px }
+.explain details,.board .worked { margin: 0; border: 0; max-width: var(--column); padding: 0 }
+.explain summary,.key summary,.worked summary { padding: 3px 0; justify-content: flex-start }
+.explain summary::after,.key summary::after,.worked summary::after { margin-left: 0 }
+.explain details p,.worked p { margin-top: 10px }
+.board .worked { grid-column: 1/-1; margin-top: -6px }
+.board .worked table { max-width: 680px; margin-top: 17px }
 .stripe { display: grid; grid-template-columns: 8.5em minmax(0,1fr) 4em; align-items: center; gap: 10px; font-size: 16px; margin: 14px 0; font-variant-numeric: tabular-nums }
 .stripe b:last-child { text-align: right }
 .stripe span { width: 100%; height: 12px; background: var(--wash) }
@@ -359,7 +361,7 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .record-name { font-size: 18px }
   .layout,.notes,.board { grid-template-columns: minmax(0,1fr); gap: 22px }
   .board { max-width: var(--column) }
-  .board .flip { margin: 0 }
+  .board .worked { margin: 0 }
   .sheet,.hub { max-width: 760px }
   .layout aside { padding: 24px }
   .duo,.path-list { gap: 0 28px }
@@ -452,8 +454,8 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .tools select { padding: 3px 0 }
   #finder+.bar .tools { justify-content: flex-start }
   .find { padding: 0 10px; gap: 8px }
-  .board .flip table { table-layout: fixed }
-  .board .flip th:first-child { width: 37% }
+  .board .worked table { table-layout: fixed }
+  .board .worked th:first-child { width: 37% }
   .byline { font-size: 14px }
   aside dl div { grid-template-columns: 80px minmax(0,1fr) }
   aside dt { font-size: 18px }

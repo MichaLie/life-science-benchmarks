@@ -1,0 +1,32 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (separate editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Open Problems label projection v2.0.0 quality-control indicators.",
+  "limitations": "The release date remains unconfirmed. Missing results do not measure error rates or the ability to classify particular cell types.",
+  "checks": {
+    "identity_and_version": "Confirmed v2.0.0 on the default page and the version-specific link. The task splits training and test batches across six datasets. The release identifies 14 methods and three controls.",
+    "sources_and_corrections": "Checked both displayed releases and the active release selector. The default and v2.0.0 pages matched byte for byte. The source lists nine errors in the indicator table.",
+    "claims_and_limits": "Counted seven method and two dataset error flags. Rechecked geneformer and scgpt_finetuned at 100% missing and scgpt_zeroshot at 33%. The metric definitions distinguish accuracy and macro F1.",
+    "access_and_rights": "Public indicator table and release link only. No inputs, predictions or code redistributed. No assessment of method availability beyond displayed results.",
+    "metadata_and_links": "Kept updated null and retained the UUIDs. Added a version-specific evidence URL alongside the changing board.",
+    "dependent_pages": "Checked project membership, the existing access route and the rare-cell teaching link. The snapshot reports missingness without selecting a method."
+  },
+  "records": {
+    "board/single-cell": {
+      "sha256": "8b2a96395384978315268c097a7e98ffc13bb941c3c7e31ab1758f73406fe49a",
+      "source": "https://www.openproblems.bio/benchmarks/label_projection/",
+      "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28",
+      "locator": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/ release header and task description, QC indicator table, Raw results, first three method errors. Counted all nine errors separately from warnings. Metric info, Accuracy and F1 macro."
+    },
+    "project/open-problems": {
+      "sha256": "7f7a1bd5a7403c66942899a3459dca1f4da5cb70463c4cbd53ba6ef5e59acc95",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "open-problems joins the Open Problems reading, route open-problems and label projection board single-cell. The three rows concern this task and version only."
+    }
+  }
+}

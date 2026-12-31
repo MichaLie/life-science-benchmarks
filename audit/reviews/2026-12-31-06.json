@@ -1,0 +1,38 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (separate editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Results captions, worked comparisons, access links and the fieldwork dictionary.",
+  "limitations": "UI and calculation checks only. All interpretations retain the limits of the dated source reviews. No independent scientific review.",
+  "checks": {
+    "identity_and_version": "Compared each changed template with the six reviewed snapshots and the distinct preview and gated routes. Public source values and derived values occupy separate tables.",
+    "sources_and_corrections": "Checked the board captions and joins against the sources in the five accompanying reviews. Compared the guide licence wording against LICENSE-CONTENT.md.",
+    "claims_and_limits": "The calculation starts from full-precision inputs. Checked it separately against component scores in the V1 export. The Vals example requires two unique leaders, common dates and both scores for each leader.",
+    "access_and_rights": "Download links refer to the fieldwork JSON. The full set links to public access conditions. The templates collect no data and require no account for local use.",
+    "metadata_and_links": "Checked the fieldwork schema, stable IDs, ordering of the source labels, updated versus checked, and derived comparison anchor. The dictionary refers to the guide licence.",
+    "dependent_pages": "Reviewed the README links, project labels, results and test templates, corresponding schema, source citations and original teaching materials. No teaching sheet content changed."
+  },
+  "records": {
+    "page/about": {
+      "sha256": "cdcf3ffceafd608865d499028e60ed644491e65de301f28b5e607f49e1d4be37",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "templates/about.html, Guides and briefs data dictionary and Tests and results data dictionary. See data/fieldwork.schema.json, board.selection and board.coverage_check, and LICENSE-CONTENT.md."
+    },
+    "page/results": {
+      "sha256": "8df6ef553ca2799d1cc71b5b4c92630d4f62af988e755c99f1633b69c55a6dc7",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "templates/results.html, board captions, same-tests and the two-column Vals comparison. See results.py shared_scores and vals_pair. The V1 component check is in tools/check_latch.py."
+    },
+    "page/test": {
+      "sha256": "fcc5cdb0ba754599b0213d584747c9884097ab9e544bdf3f48658e458205471f",
+      "source": "templates/test.html",
+      "identifier": null,
+      "locator": "templates/test.html, Request access definition and links between mystery, mystery-full and investigation. Compared against the public and full v11 cards and the Vals comparison."
+    }
+  }
+}

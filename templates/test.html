@@ -9,7 +9,7 @@
 <div><dt>Try a subset</dt><dd>Enough material for a pilot, sometimes with a separate reviewer. Some practice tasks sit entirely outside the scored set.</dd></div>
 <div><dt>Submit for scoring</dt><dd>An organiser scores your output. Check deadlines, eligibility and what becomes public before uploading anything.</dd></div>
 <div><dt>Inspect examples</dt><dd>Study the format and expected answers. We could not confirm a complete scoring route for these examples.</dd></div>
-<div><dt>Request access</dt><dd>Contact the organisers about access.</dd></div>
+<div><dt>Request access</dt><dd>Review the conditions on the host’s request form or contact the organisers. We haven’t checked the files behind the access restriction.</dd></div>
 <div><dt>Explore a collection</dt><dd>Follow the links to the individual tests that contribute to an aggregate score.</dd></div>
 </dl><p>A public download may have restrictions on reuse. Check the original terms before running a test. <a href="basics.html#open">How open is a benchmark?</a></p></details></header>
 <form id="finder" class="with-js" role="search" autocomplete="off">
@@ -29,6 +29,7 @@
 <div class="sources">{% for text,url in r.links %}<a href="{{url}}">{{text}} ↗</a>{% endfor %}</div>
 <div class="testlinks"><small>{{r.org}} · Checked {{r.checked|nice}}</small><a href="test.html#{{r.id}}">Link to this test</a>
 {% if r.id=='cell-tracking-official' %}<a href="test.html#cell-tracking">Practise locally →</a>{% elif r.id=='cell-tracking' %}<a href="test.html#cell-tracking-official">Official submission →</a>{% endif %}
+{% if r.id=='mystery' %}<a href="test.html#mystery-full">Full set and conditions →</a>{% elif r.id=='mystery-full' %}<a href="test.html#mystery">Try the public preview →</a><a href="results.html#investigation">See the Vals comparison →</a>{% endif %}
 {% set reading=r.get('guide') or reading_for.get(r.id) %}
 {% if reading %}<a href="{{link(reading)}}">{{'Different task set · ' if reading_for.get(r.id)!=reading else ''}}{{by[reading].name}} · {{by[reading].edition}} →</a>{% endif %}
 {% for b in boards.values() if b.route==r.id %}<a href="results.html#{{b.id}}">{{'Broader index' if b.id in ['biology','science'] else 'See comparison'}} →</a>{% endfor %}

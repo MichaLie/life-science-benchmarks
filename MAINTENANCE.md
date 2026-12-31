@@ -9,9 +9,21 @@ Start with the [update and evidence review procedure](CONTRIBUTING.md). Use this
 The guide is static. A visit never triggers a live fetch. The **Current source board** links point to the publishers. Snapshot dates and editorial checks serve different purposes.
 
 1. For each comparison in [fieldwork.json](data/fieldwork.json), check the source, edition, evaluation setup, table and exclusions. Look for changes to scoring rules, study overlap, missing results, costs and reported uncertainty. Retain the source date in the updated field or use null if unconfirmed. Keep the check date unchanged if the source cannot be inspected. After seven days the browser flags a check as due. The command below uses the same interval.
-2. Keep the two Vals tables together when rechecking the paired example. It appears only when the leaders differ, both appear in both tables and the source dates match. If the order changes, revise the adjoining prose and example or retire it. Check the cell-tracking workbook date in its Introduction and compare the same method IDs and dataset across both sheets.
+2. Keep the two Vals tables together when rechecking the paired example. It appears only when each table has a single leader at the displayed precision, the leaders differ, both appear in both tables and the source dates match. Include any ties for first when selecting rows. Check the source positions in each `selection` caption. If the order changes, revise the adjoining prose and example or retire it. Check the cell-tracking workbook date in its Introduction and compare the same method IDs and dataset across both sheets.
 3. For each testing route, confirm the materials a researcher can access, grader, sample overlap, licences, sign-in, submission requirements and likely costs. Give practice and official submissions separate records when their requirements differ. The scoring route and access gate are independent. Compare links to related guides and avoid implying the same edition. Add keywords where useful.
 4. Keep each short ID and UUID stable across corrections. Use a fresh ID for a different test, edition or submission route. Preserve the exact source table in version history. Check the [schema](data/fieldwork.schema.json), version, modification date and rights alongside the main catalogue. Rebuild, verify and run the browser checks.
+
+### Comparing the same tests
+
+Save the [LatchBio V1 JSON export](https://benchmarks.bio/results/v1/latest.json) outside this repository. Record the data date and checksum. In the first four Capabilities rows, check the exact missing benchmark IDs. Equal counts can conceal different sets. The current example applies only when all incomplete rows omit the same single benchmark and the other rows cover the whole index.
+
+For `coverage_check`, copy the full-precision percentages from `overallScorePct` and the excluded component in `scores`. Use null only for an absent component. Sum the eligible `overallWeightEvaluationCount` values for the total weight. The site removes the excluded test’s contribution and divides by the remaining weight. The following read-only check independently averages the individual component scores in the saved file. Run it from the repository root.
+
+```sh
+python3 -m tools.check_latch /path/to/latch-v1.json
+```
+
+Recheck the interpretation, source positions and references in the README and About page. If the missing tests or scoring rules change, revisit the calculation before using the example again.
 
 ## Proposed rhythm
 
@@ -21,7 +33,7 @@ The guide is static. A visit never triggers a live fetch. The **Current source b
 - **Every quarter** — Revisit each entry. Start with live leaderboards, preprints, new versions and records where uptake is unassessed. Confirm topic mappings and source locations. Record the review date only after checking the evidence.
 - **On a material correction** — Flag the affected interpretation promptly, check the source, update dependent guides and teaching pages, then describe the change in the record and [changelog](CHANGELOG.md). Retain the prior version for citation.
 
-A local command lists the catalogue, test and comparison sources and flags snapshots after seven days and other records after 90 days. The optional online pass queries public URLs and Crossref for update relations. Redirects and HTTP errors need a human check. Silence from a registry cannot rule out corrections. No scheduled tasks are active.
+A local command lists the catalogue, test and comparison sources and flags snapshots after seven days and other records after 90 days. The optional online pass checks public URLs and DOI relations. It queries Crossref first and tries DataCite after a 404, including for Zenodo deposits. A version link alone does not establish a correction. Redirects and HTTP errors need a human check. Silence from a registry cannot rule out corrections. No scheduled tasks are active.
 
 ```sh
 python3 tools/review.py > /tmp/benchmark-review.csv

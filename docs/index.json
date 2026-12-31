@@ -1,8 +1,8 @@
 {
   "title": "Life Science Benchmarks",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
-  "modified": "2026-12-20",
+  "modified": "2026-12-31",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "identifier": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
   "projects": [
@@ -1735,29 +1735,35 @@
       "report_years": [],
       "formats": [],
       "access": [
-        "Subset"
+        "Subset",
+        "Request"
       ],
       "gates": [
-        "Public"
+        "Public",
+        "Sign-in"
       ],
       "tools": [
+        "Analysis agent",
         "Analysis agent"
       ],
-      "edition_note": "",
+      "edition_note": "The five preview problems also appear in the 90-problem v11 set. The original article described 99.",
       "route_labels": [
-        "Try a subset"
+        "Public preview",
+        "Request full set"
       ],
       "result_kind": "Snapshot",
       "result_url": "https://michalie.github.io/life-science-benchmarks/results.html#investigation",
       "record": "https://michalie.github.io/life-science-benchmarks/index.html#item-mystery",
       "editions": [],
       "tests": [
-        "mystery"
+        "mystery",
+        "mystery-full"
       ],
       "board": "investigation",
       "reading_urls": [],
       "test_urls": [
-        "https://michalie.github.io/life-science-benchmarks/test.html#mystery"
+        "https://michalie.github.io/life-science-benchmarks/test.html#mystery",
+        "https://michalie.github.io/life-science-benchmarks/test.html#mystery-full"
       ],
       "edam_uris": [
         "http://edamontology.org/topic_0091"
@@ -1769,10 +1775,12 @@
       "edam_version": "1.25-20260626T1230Z",
       "member_ids": [
         "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
+        "urn:uuid:ca99bd09-2400-4a96-854a-278c4ea23fd0",
         "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438"
       ],
       "sources": [
         "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+        "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
         "https://www.vals.ai/benchmarks/biomysterybench"
       ],
       "lenses": [

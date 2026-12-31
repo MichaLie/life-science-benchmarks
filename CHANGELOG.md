@@ -1,5 +1,13 @@
 # Change history
 
+## 0.7.0 · 31 December 2026 · Community preview
+
+We checked all six results tables. The two LatchBio boards have new leaders. The Capabilities example shows how the four leading configurations compare on the same 12 benchmarks. The original scores and the recalculation appear side by side. The two Vals tables still have different leaders. Captions identify the selected rows, including gaps and ties. The cell tracking and label projection values are unchanged.
+
+BioMysteryBench has a public preview and a separate route to request the full v11 set. The five preview problems count towards the 90 in that set. The guide now lists 33 testing routes for 53 projects. We also clarified the scBench-Long weights and replaced an unreachable CAMEO archive link with current submission instructions and service notices.
+
+The review tool now checks DataCite when Crossref has no record for a DOI. A separate offline check reproduces the LatchBio example from the publisher’s V1 export. All 27 readings retain their earlier review dates and status.
+
 ## 0.6.1 · 20 December 2026 · Community preview
 
 Thirteen index entries now link to the matching record in Bio Models or Science Agents. The Virtual Cell Challenge link identifies the 2025 data. The single-cell walkthrough links to the Agent Risk Atlas at the question about independent samples. Each page links back to AI for Science.

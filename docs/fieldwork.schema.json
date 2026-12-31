@@ -252,6 +252,39 @@
           "type": "string",
           "minLength": 1
         },
+        "selection": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which rows were selected from the source and how to interpret gaps or ties."
+        },
+        "coverage_check": {
+          "description": "Inputs for comparing configurations that share all but one benchmark. Percentages retain source precision.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["excluded", "total_weight", "excluded_weight", "inputs", "interpretation"],
+          "properties": {
+            "excluded": {"type": "string", "minLength": 1},
+            "total_weight": {"type": "integer", "minimum": 2},
+            "excluded_weight": {"type": "integer", "minimum": 1},
+            "inputs": {
+              "type": "object",
+              "minProperties": 2,
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["overall", "excluded_score"],
+                "properties": {
+                  "overall": {"type": "number", "minimum": 0, "maximum": 100},
+                  "excluded_score": {
+                    "description": "A null means the published average already omits this benchmark.",
+                    "type": ["number", "null"], "minimum": 0, "maximum": 100
+                  }
+                }
+              }
+            },
+            "interpretation": {"type": "string", "minLength": 1}
+          }
+        },
         "columns": {
           "type": "array",
           "minItems": 2,

@@ -1,0 +1,50 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (separate editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "LatchBio Capabilities and scBench-Long V1, the comparison on shared tests and the route to four public examples.",
+  "limitations": "Editorial checks of reported results. No agent runs, causal comparison of software or estimate of an unobserved score. Live JSON links can change. The 21-task reading retains its earlier status.",
+  "checks": {
+    "identity_and_version": "Matched model, harness and variant across both HTML tables and their V1 exports dated 30 December 2026. Checked four public examples and the distinction between the June preprint, the December board and the index weight.",
+    "sources_and_corrections": "Inspected the methodology, coverage rule and December 29 and 30 import notes. Used the current score arrays and missing IDs after reruns. The aggregate JSON generated 2026-12-30T22:16:15.574Z has SHA-256 b3fc3c07498adc0158e099af8d0b78142a0f41018b6a6d134714c276bd5d0d35.",
+    "claims_and_limits": "Checked four configurations on each board, including costs. Recomputed all four overall scores from 13 eligible components with weights summing to 1,230. The two Astra rows lack only OncologyBench. Omitting its weight of 25 throughout gives 1,205. Averaging the 12 shared components agrees with removing the weighted contribution from each complete row. The two Opus values differ before rounding (58.1251% and 58.0965%).",
+    "access_and_rights": "Inspected the public release tree, README and Apache 2.0 licence. Examples remain distinct from a documented full rerun. No third-party data or model traces are bundled.",
+    "metadata_and_links": "Preserved project and source identifiers. Stored unrounded inputs with a null for the missing component, separately from the reported strings. Kept the original article and its review date.",
+    "dependent_pages": "Checked the results page calculations and source captions, the four-example route, project edition note, original guide and paired reading. The 21-task claims refer to the June study. The 22-evaluation comparison cites the V1 board."
+  },
+  "records": {
+    "board/biology": {
+      "sha256": "d9e0d36c173be5470bfb699a6641381555e5918124553176c629fdfb641de2fb",
+      "source": "https://benchmarks.bio/",
+      "identifier": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3",
+      "locator": "Capabilities table, rows 1–4, Model, Harness, Variant, Coverage and Score. https://benchmarks.bio/results/v1/latest.json, defaultScope, benchmarks (eligible capabilities only), capabilitiesLeaderboard[0:4], scores, overallScorePct and missingBenchmarks. Confirmed 36 boards and 13 contributors. Compare overallWeightEvaluationCount and the OncologyBench component."
+    },
+    "board/long": {
+      "sha256": "7d7a91f4b24b83426e685107cfafc65155723937eb2118cfca21c760812f9c60",
+      "source": "https://benchmarks.bio/scbench-long",
+      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
+      "locator": "Published scBench-Long scores, rows 1–4, including Avg cost / run. https://benchmarks.bio/benchmarks/scbench-long/latest.json, benchmark, evaluationSetComparison and results[0:4]. See also provenance.importHistory, December 29 GPT-6.3 Astra and Claude Opus 5.6 import, eight attempts per scBench-Long evaluation including timeout slots."
+    },
+    "route/scbench-long": {
+      "sha256": "330b9aef480942f693f04b73a63162dad809026d5877f8966d981cb27b98c200",
+      "source": "https://github.com/latchbio/scbench-long",
+      "identifier": "urn:uuid:6f23142f-92df-5b47-b1a0-75af933cf60c",
+      "locator": "latchbio/scbench-long at b3991d83db2fc51b735cbc978d09c9e8a141ea20, README, LICENSE, four matching evals and trajectories directories. https://arxiv.org/abs/2606.26563v1, abstract and submission history. V1 JSON benchmark.evalCount 22 and overallWeightEvaluationCount 21."
+    },
+    "project/scbench-long": {
+      "sha256": "2ccfc16b2dff852735a7eb0a2bbc48473eddbd3076bdc8376fa2eb4c40ce9f1b",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "scbench-long joins reading and route scbench-long to board long. The study and V1 board are separately identified in the index note."
+    },
+    "project/latch-capabilities": {
+      "sha256": "b89e2f0e5379ab382d5285a633e0812295463483282a2cd82cdc0d7b285d42ca",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "latch-capabilities groups only board biology. The scbench route offers examples of one component and stays a separate project."
+    }
+  }
+}

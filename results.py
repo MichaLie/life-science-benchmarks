@@ -1,0 +1,60 @@
+"""Derive the two teaching comparisons from the reviewed snapshots, offline."""
+import re
+from decimal import Decimal
+
+
+def shared_scores(board):
+    """Remove one component only where it was included in the weighted mean."""
+    check = board['coverage_check']
+    inputs = check['inputs']
+    names = [row[0] for row in board['rows']]
+    if len(names) != len(inputs) or set(names) != set(inputs):
+        raise ValueError('Match coverage inputs to each configuration exactly once')
+    total, removed = check['total_weight'], check['excluded_weight']
+    if not 0 < removed < total:
+        raise ValueError('Invalid weight for the omitted benchmark')
+    if {r['excluded_score'] is None for r in inputs.values()} != {True, False}:
+        raise ValueError('The comparison needs both complete and partial coverage')
+
+    rows = []
+    count = None
+    for name, coverage, shown in board['rows']:
+        overall = Decimal(str(inputs[name]['overall']))
+        component = inputs[name]['excluded_score']
+        if f'{overall:.1f}%' != shown:
+            raise ValueError('Published score differs from coverage inputs for '+name)
+        used, possible = map(int, coverage.split('/'))
+        if count is None:
+            count = possible - 1
+        if count < 1 or possible != count + 1 or used != possible - (component is None):
+            raise ValueError('Inconsistent coverage for '+name)
+        adjusted = overall if component is None else (
+            overall * total - Decimal(str(component)) * removed
+        ) / (total - removed)
+        if not 0 <= adjusted <= 100:
+            raise ValueError('Invalid shared score for '+name)
+        rows.append([name, shown, f'{adjusted:.1f}%'])
+    return dict(count=count, rows=rows, weight=total-removed)
+
+
+def vals_pair(science, biology):
+    """Only show a reversal with two distinct, unambiguous leaders on the same date."""
+    if not science['updated'] or science['updated'] != biology['updated']:
+        return []
+    scores = []
+    for board in (science, biology):
+        values = {}
+        for name, *_, score in board['rows']:
+            if name in values or not re.fullmatch(r'\d+(?:\.\d+)?%', score):
+                raise ValueError('Expected a unique model and percentage on '+board['id'])
+            values[name] = score
+        numbers = [Decimal(value[:-1]) for value in values.values()]
+        if max(numbers) > 100 or numbers != sorted(numbers, reverse=True):
+            raise ValueError('Check percentages and source order on '+board['id'])
+        if numbers.count(numbers[0]) != 1:
+            return []
+        scores.append(values)
+    leaders = [next(iter(values)) for values in scores]
+    if leaders[0] == leaders[1] or any(name not in values for name in leaders for values in scores):
+        return []
+    return [[name, scores[0][name], scores[1][name]] for name in leaders]

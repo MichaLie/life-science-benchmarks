@@ -18,8 +18,8 @@
   "name": "Life Science Benchmarks",
   "url": "https://michalie.github.io/life-science-benchmarks/index.html",
   "description": "A searchable index of life science benchmarks, tool tests and results, with guides to interpreting scores and evidence of reuse.",
-  "version": "0.6.1",
-  "dateModified": "2026-12-20",
+  "version": "0.7.0",
+  "dateModified": "2026-12-31",
   "inLanguage": "en",
   "creator": {
     "@type": "Person",
@@ -46,7 +46,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "82709 bytes",
+      "contentSize": "83142 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/index.json"
       },
@@ -63,7 +63,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "42019 bytes",
+      "contentSize": "42380 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/index.csv"
       }
@@ -119,7 +119,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "51648 bytes",
+      "contentSize": "56033 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/fieldwork.json"
       }
@@ -133,7 +133,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "contentSize": "13509 bytes",
+      "contentSize": "13931 bytes",
       "http://www.w3.org/ns/dcat#downloadURL": {
         "@id": "https://michalie.github.io/life-science-benchmarks/access.csv"
       }
@@ -164,7 +164,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:4a67d444-1598-4729-af32-12de21fbf286",
@@ -237,7 +237,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -304,7 +304,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -337,7 +337,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:ba528c86-327a-43d2-b20d-dc43cd8be88f",
@@ -423,7 +423,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -479,7 +479,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:f89b2cb2-6923-4c28-989a-55dd40857064",
@@ -550,7 +550,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -583,7 +583,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:3b2f82c1-5da1-4dcc-b039-ae74f5de99e8",
@@ -654,7 +654,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -687,7 +687,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:a73dd53e-f037-4451-8252-defdf656865a",
@@ -749,7 +749,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -758,7 +758,7 @@
           "name": "scBench-Long",
           "identifier": "urn:uuid:6f23142f-92df-5b47-b1a0-75af933cf60c",
           "url": "https://michalie.github.io/life-science-benchmarks/test.html#scbench-long",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Can an agent follow a single-cell investigation through several decisions?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -784,7 +784,7 @@
           "name": "LatchBio · scBench-Long V1",
           "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#long",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Can an agent follow a whole investigation?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -792,6 +792,12 @@
           "http://www.w3.org/ns/prov#wasDerivedFrom": [
             {
               "@id": "https://benchmarks.bio/scbench-long"
+            },
+            {
+              "@id": "https://benchmarks.bio/benchmarks/scbench-long/latest.json"
+            },
+            {
+              "@id": "https://benchmarks.bio/results/v1/latest.json"
             }
           ]
         }
@@ -825,7 +831,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:aa4a09a1-dd31-49e0-a93f-52a8479cc45e",
@@ -905,7 +911,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -938,7 +944,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:ae4795b1-b43e-48b1-a774-4ce66c807f52",
@@ -996,7 +1002,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -1028,7 +1034,7 @@
           "name": "Open Problems · Label projection v2.0.0",
           "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#single-cell",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Which method can transfer my cell labels?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -1036,6 +1042,9 @@
           "http://www.w3.org/ns/prov#wasDerivedFrom": [
             {
               "@id": "https://www.openproblems.bio/benchmarks/label_projection/"
+            },
+            {
+              "@id": "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
             }
           ]
         }
@@ -1069,7 +1078,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:baacf913-703c-4dd3-89d1-b2446fea2ae1",
@@ -1122,7 +1131,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1155,7 +1164,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:04626da8-510e-4ef3-b0f1-030bb677c724",
@@ -1204,7 +1213,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1237,7 +1246,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:ea11ad92-b1d9-40a3-8753-0f3b1f850643",
@@ -1286,7 +1295,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1319,7 +1328,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:c979f08c-9c58-4bc6-b962-bd7e9a43205e",
@@ -1366,7 +1375,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1399,7 +1408,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:4bd6622e-0569-41c9-ad83-07c68d8d3fa5",
@@ -1495,7 +1504,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1528,7 +1537,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:eb6a5ef1-d101-4364-96ec-f7f1f46d28c6",
@@ -1584,7 +1593,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1617,7 +1626,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:ffef7b43-8fcb-4228-9df9-67d253f4dcda",
@@ -1681,7 +1690,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -1742,7 +1751,7 @@
           "name": "Cell Tracking Benchmark",
           "identifier": "urn:uuid:cb162d71-5162-5431-96f6-f66896446f82",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#imaging",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Did the software follow the same cell to the end?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -1792,7 +1801,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:19cbb363-a181-4dfb-9f75-d288ddef5415",
@@ -1838,7 +1847,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1871,7 +1880,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:575a0a6a-be47-4a32-a63f-02234ada4a09",
@@ -1917,7 +1926,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -1950,7 +1959,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:e5a0bba7-9b66-4e6e-b90f-eeab294470de",
@@ -1996,7 +2005,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2029,7 +2038,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:655396ee-deb0-4313-8f90-30f42b4b01b1",
@@ -2085,7 +2094,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2118,7 +2127,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:f0e3653b-7326-4d94-9974-fa30bbabb6da",
@@ -2184,7 +2193,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2217,7 +2226,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:cc33ceb2-28f2-4d62-878a-e89beae11f9a",
@@ -2279,7 +2288,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2312,7 +2321,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:81424adb-5ffc-4452-a606-a23f33060f31",
@@ -2370,7 +2379,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2403,7 +2412,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:050092a8-5375-4a05-ba10-91c004fe4869",
@@ -2448,7 +2457,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2481,7 +2490,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:f094370d-1993-42e6-9828-2df9539bdd69",
@@ -2529,7 +2538,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2562,7 +2571,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:404b6486-eeb8-4b26-ae41-a3768983bbaa",
@@ -2628,7 +2637,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -2687,7 +2696,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:ab741517-af41-4bed-9293-d1a6742398d3",
@@ -2734,7 +2743,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         },
         {
@@ -2790,7 +2799,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:79176279-3cb0-41f4-8e0d-fb9241ae43d7",
@@ -2837,7 +2846,7 @@
           },
           "http://purl.org/dc/terms/rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
           "inLanguage": "en",
-          "version": "0.6.1",
+          "version": "0.7.0",
           "creativeWorkStatus": "Editorial draft"
         }
       ],
@@ -2870,7 +2879,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:92d5872a-ddd0-586e-a9d3-4218a4ba0641",
@@ -2934,7 +2943,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:e4c1d6ec-d3aa-5e15-9843-6d52947c8fd6",
@@ -2986,7 +2995,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:e293ffa6-977e-5b69-81fe-00758884edc9",
@@ -3044,7 +3053,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:9c560612-9687-5280-a4aa-46e02a349531",
@@ -3096,7 +3105,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
@@ -3104,7 +3113,7 @@
           "name": "BioMysteryBench",
           "identifier": "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
           "url": "https://michalie.github.io/life-science-benchmarks/test.html#mystery",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Can it recover the missing metadata from biological measurements?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -3121,6 +3130,32 @@
             },
             {
               "@id": "https://www.vals.ai/incidents/vals-minimax-m4-biomysterybench-study-lookups"
+            },
+            {
+              "@id": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/blob/main/CHANGELOG.md"
+            }
+          ]
+        },
+        {
+          "@id": "urn:uuid:ca99bd09-2400-4a96-854a-278c4ea23fd0",
+          "@type": "CreativeWork",
+          "name": "BioMysteryBench · full set",
+          "identifier": "urn:uuid:ca99bd09-2400-4a96-854a-278c4ea23fd0",
+          "url": "https://michalie.github.io/life-science-benchmarks/test.html#mystery-full",
+          "dateModified": "2026-12-31",
+          "description": "How much of this test is new to my agent?",
+          "license": {
+            "@id": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          "http://www.w3.org/ns/prov#wasDerivedFrom": [
+            {
+              "@id": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full"
+            },
+            {
+              "@id": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/blob/main/CHANGELOG.md"
+            },
+            {
+              "@id": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
             }
           ]
         },
@@ -3130,7 +3165,7 @@
           "name": "Vals AI · BioMysteryBench",
           "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#investigation",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Who could recover the missing metadata?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -3171,7 +3206,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:f0756f77-c5f9-5b8a-836e-933ce2f705d0",
@@ -3226,7 +3261,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:5d79b58f-236d-55fd-bf74-9690976940d2",
@@ -3281,7 +3316,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:1c4dacad-7665-5ce6-8c52-e8bebadb383f",
@@ -3339,7 +3374,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:b9c28ea1-1f36-5d84-968e-daba6f82a57d",
@@ -3385,7 +3420,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:9422d5f9-32df-5d9a-9423-1d3c6d06afe5",
@@ -3446,7 +3481,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:b705c7de-c919-5ac7-b55b-db086103db54",
@@ -3498,7 +3533,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:4fff03e1-f76a-5a03-afa2-b5b401397539",
@@ -3550,7 +3585,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:a5b124e5-527c-5534-908e-b5fc91106879",
@@ -3611,7 +3646,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa",
@@ -3619,7 +3654,7 @@
           "name": "CAMEO · fixed benchmarks",
           "identifier": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa",
           "url": "https://michalie.github.io/life-science-benchmarks/test.html#cameo",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "How does my structure prediction method fare on an existing set of targets?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -3632,7 +3667,10 @@
               "@id": "https://cameo3d.org/terms"
             },
             {
-              "@id": "https://archive.cameo3d.org/"
+              "@id": "https://cameo3d.org/benchmarks/complex/2026.01"
+            },
+            {
+              "@id": "https://cameo3d.org/"
             }
           ]
         }
@@ -3657,7 +3695,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:bb07ae37-85b7-578e-a387-c97de6a8acab",
@@ -3712,7 +3750,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:4448725a-e00d-58e1-ad0e-88c5c13f9598",
@@ -3770,7 +3808,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:408a4a76-d3ac-5c70-b77f-16cca8a7b619",
@@ -3825,7 +3863,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:01ca9021-f2b5-5937-be36-78d056e8d453",
@@ -3880,7 +3918,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:036e67b3-1587-5bc2-b29a-a012bee14976",
@@ -3932,7 +3970,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:20b7ca89-3f01-5a9c-b233-9363500118ac",
@@ -3984,7 +4022,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:d26eb770-d6be-58d2-aff7-69d68c82e245",
@@ -4042,7 +4080,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:c1a789a8-c38f-5901-b523-947d889679a3",
@@ -4094,7 +4132,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:ceafe0e2-601d-53a3-baab-5a6dbe777663",
@@ -4149,7 +4187,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:3ea66307-6503-5e23-9ce7-1c03edbb9c9f",
@@ -4201,7 +4239,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:a82c6deb-3332-59b0-8d13-6538c127cf12",
@@ -4244,7 +4282,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3",
@@ -4252,7 +4290,7 @@
           "name": "LatchBio · Capabilities V1",
           "identifier": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#biology",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "Which agents did well across biology?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -4260,6 +4298,9 @@
           "http://www.w3.org/ns/prov#wasDerivedFrom": [
             {
               "@id": "https://benchmarks.bio/"
+            },
+            {
+              "@id": "https://benchmarks.bio/results/v1/latest.json"
             }
           ]
         }
@@ -4284,7 +4325,7 @@
       "isPartOf": {
         "@id": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269"
       },
-      "version": "0.6.1",
+      "version": "0.7.0",
       "hasPart": [
         {
           "@id": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a",
@@ -4292,7 +4333,7 @@
           "name": "Vals AI · Science Index",
           "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a",
           "url": "https://michalie.github.io/life-science-benchmarks/results.html#science",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-31",
           "description": "What happens when the job gets broader?",
           "license": {
             "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -4300,6 +4341,15 @@
           "http://www.w3.org/ns/prov#wasDerivedFrom": [
             {
               "@id": "https://www.vals.ai/benchmarks/science_index"
+            },
+            {
+              "@id": "https://www.vals.ai/benchmarks/biomysterybench"
+            },
+            {
+              "@id": "https://www.vals.ai/benchmarks/mysterymechanism"
+            },
+            {
+              "@id": "https://www.vals.ai/benchmarks/terminal-bench-science"
             }
           ]
         }

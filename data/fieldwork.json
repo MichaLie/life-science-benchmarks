@@ -1,6 +1,6 @@
 {
-  "version": "0.6.1",
-  "modified": "2026-12-20",
+  "version": "0.7.0",
+  "modified": "2026-12-31",
   "rights": "CC BY 4.0 for original writing and metadata. Third-party material retains its own terms.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "catalogue": "urn:uuid:a6c8571d-49a7-4da5-82b6-4c443fc8c269",
@@ -230,11 +230,11 @@
       "access": "Subset",
       "gate": "Public",
       "tool": "Analysis agent",
-      "scope": "5 public problems · 99 in the original article",
+      "scope": "5 public problems · v11 preview",
       "question": "Can it recover the missing metadata from biological measurements?",
-      "check": "The July preview changed two problems. Vals documented a suspected source-lookup shortcut on 9 December. Report how access to the original study was controlled.",
-      "run": "Use the five datasets and answer rubrics for a small pilot. Plan a separate reviewer or judge. The preview does not reproduce the private evaluation. Respect the source-lookup restriction.",
-      "checked": "2026-12-12",
+      "check": "All five examples also appear in the 90-problem set. If your agent has seen the preview, report those five separately. Vals documented a suspected source lookup on 9 December.",
+      "run": "Use the five datasets and answer rubrics for a pilot. Keep the rubrics away from the agent and arrange a separate reviewer or judge. The rules prohibit looking up the original study.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Preview & rubric",
@@ -251,6 +251,10 @@
         [
           "Incident note",
           "https://www.vals.ai/incidents/vals-minimax-m4-biomysterybench-study-lookups"
+        ],
+        [
+          "v11 changes",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/blob/main/CHANGELOG.md"
         ]
       ],
       "identifier": "urn:uuid:b94c7b3e-fe50-5bfd-88f6-786eb12183b9",
@@ -258,6 +262,41 @@
         "bioinformatics",
         "LLM",
         "biological data analysis"
+      ]
+    },
+    {
+      "id": "mystery-full",
+      "identifier": "urn:uuid:ca99bd09-2400-4a96-854a-278c4ea23fd0",
+      "name": "BioMysteryBench · full set",
+      "org": "Anthropic",
+      "area": "Omics",
+      "access": "Request",
+      "gate": "Sign-in",
+      "tool": "Analysis agent",
+      "scope": "90 problems · v11 · evaluation only",
+      "question": "How much of this test is new to my agent?",
+      "run": "Sign in to Hugging Face and review the access conditions. Anthropic restricts the benchmark material to evaluation and prohibits training on it. The underlying data retain their own terms. The rules forbid looking up the source study.",
+      "check": "The original article described 99 problems. In July, the authors removed nine and edited 24 after checking the answer keys. All five preview problems are in the revised set. Record any prior exposure and how you graded the answers. Access alone does not reproduce the Vals setup.",
+      "checked": "2026-12-31",
+      "links": [
+        [
+          "Full set and access conditions",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full"
+        ],
+        [
+          "v11 changes",
+          "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview/blob/main/CHANGELOG.md"
+        ],
+        [
+          "Original study",
+          "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench"
+        ]
+      ],
+      "keywords": [
+        "bioinformatics",
+        "gated",
+        "overlap",
+        "v11"
       ]
     },
     {
@@ -270,9 +309,9 @@
       "tool": "Analysis agent",
       "scope": "4 examples · 21 in paper · 22 on V1 board",
       "question": "Can an agent follow a single-cell investigation through several decisions?",
-      "check": "The June preprint reports 21 evaluations. On 11 December V1 lists 22, with a weight of 21 in the capabilities aggregate. The guide currently covers the June paper.",
-      "run": "The release lists four example evaluations, prompts, answer vocabularies and agent traces. Check the input data and grader for each before claiming a rerun.",
-      "checked": "2026-12-12",
+      "check": "The June preprint reports 21 evaluations. The V1 board scores 22. LatchBio still uses 21 as the weight in its broader index. The guide covers the June paper.",
+      "run": "Inspect four public examples, their prompts, answer vocabularies and agent traces. Check which input data and grading tools you can obtain before planning a rerun.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Public examples",
@@ -611,9 +650,9 @@
       "tool": "Method or server",
       "scope": "Fixed target sets · prediction upload via API",
       "question": "How does my structure prediction method fare on an existing set of targets?",
-      "check": "The archive describes a weekly blind service. A new score on a fixed set answers a different question from a prediction made before a structure was released.",
-      "run": "Choose a fixed benchmark, check its input and submission requirements and decide whether the results should be private or public. The service scores uploaded predictions.",
-      "checked": "2026-12-12",
+      "check": "Your training cutoff determines which leaderboards include your run. You cannot change it later. CAMEO prohibits using the target structures to produce, choose or tune predictions. A fixed set cannot establish how well you would predict structures before release.",
+      "run": "Choose a fixed set and sign in to get an API token. Check the rules for sharing predictions before uploading. CAMEO scores runs privately at first. To publish results you must make the run public and provide a description of your method.",
+      "checked": "2026-12-31",
       "links": [
         [
           "Fixed sets",
@@ -624,8 +663,12 @@
           "https://cameo3d.org/terms"
         ],
         [
-          "Archived weekly service",
-          "https://archive.cameo3d.org/"
+          "Protein complexes 2026.01 · upload instructions",
+          "https://cameo3d.org/benchmarks/complex/2026.01"
+        ],
+        [
+          "Service notices",
+          "https://cameo3d.org/"
         ]
       ],
       "identifier": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa"
@@ -1070,9 +1113,9 @@
       "area": "Life sciences",
       "name": "LatchBio · Capabilities V1",
       "question": "Which agents did well across biology?",
-      "operator": "LatchBio combines 13 capability benchmarks. Pi and Claude Code are the software running the model. LSVP marks a special evaluation variant exempt from Anthropic’s safety filters.",
+      "operator": "LatchBio combines 13 benchmarks. Pi, Codex and Claude Code are the programs running the models. LSVP marks a special evaluation variant exempt from Anthropic’s safety filters.",
       "source": "https://benchmarks.bio/",
-      "updated": "2026-12-11",
+      "updated": "2026-12-30",
       "metric": "Weighted score",
       "columns": [
         "Model and agent software",
@@ -1080,6 +1123,16 @@
         "Score"
       ],
       "rows": [
+        [
+          "GPT-6.3 Astra · Pi",
+          "12/13",
+          "61.7%"
+        ],
+        [
+          "GPT-6.3 Astra · Codex",
+          "12/13",
+          "59.6%"
+        ],
         [
           "Claude Opus 5.5 · Pi · LSVP",
           "13/13",
@@ -1089,18 +1142,44 @@
           "Claude Opus 5.5 · Claude Code · LSVP",
           "13/13",
           "57.7%"
-        ],
-        [
-          "Claude Sonnet 5.5 · Pi · standard",
-          "12/13",
-          "52.5%"
         ]
       ],
-      "takeaway": "The highest standard run covers one fewer benchmark than the two LSVP runs. Which setup can your lab actually use?",
-      "limit": "We show the first two configurations and the highest one without that exemption. V1 weights observed scores by configured evaluation counts and allows up to two missing benchmarks. Missing scores drop out of the average. V0 used different rules. The 29 individual boards include tests outside this index.",
+      "takeaway": "Both GPT-6.3 Astra runs lack an OncologyBench score. Both Opus runs include it. Would you still pick the same system if you compared only the tests they share?",
+      "limit": "LatchBio weights each test by its assigned number of evaluations. V1 allows up to two missing tests and leaves them out of the average. Only 13 of the 36 boards contribute to this score. The earlier V0 used different rules.",
       "route": "scbench",
-      "checked": "2026-12-12",
-      "identifier": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3"
+      "checked": "2026-12-31",
+      "identifier": "urn:uuid:a12dd17e-4ce5-5112-9d1d-6dcbc051d2a3",
+      "selection": "First four configurations by weighted score.",
+      "evidence": [
+        [
+          "V1 scores and weights · latest JSON",
+          "https://benchmarks.bio/results/v1/latest.json"
+        ]
+      ],
+      "coverage_check": {
+        "excluded": "OncologyBench",
+        "total_weight": 1230,
+        "excluded_weight": 25,
+        "inputs": {
+          "GPT-6.3 Astra · Pi": {
+            "overall": 61.71366804979253,
+            "excluded_score": null
+          },
+          "GPT-6.3 Astra · Codex": {
+            "overall": 59.63635684647303,
+            "excluded_score": null
+          },
+          "Claude Opus 5.5 · Pi · LSVP": {
+            "overall": 57.973501355014236,
+            "excluded_score": 50.6666666667
+          },
+          "Claude Opus 5.5 · Claude Code · LSVP": {
+            "overall": 57.728723577235776,
+            "excluded_score": 40
+          }
+        },
+        "interpretation": "GPT-6.3 Astra with Pi still leads these four. The two Opus scores now round to the same value. Matching the tests leaves differences in the software and the model variants. It tells us nothing about how Astra would do on OncologyBench."
+      }
     },
     {
       "id": "investigation",
@@ -1109,7 +1188,7 @@
       "question": "Who could recover the missing metadata?",
       "operator": "Anthropic designed the test and makes Claude. Vals AI ran each model with Terminus 2, the software that lets the model work with files and tools.",
       "source": "https://www.vals.ai/benchmarks/biomysterybench",
-      "updated": "2026-12-09",
+      "updated": "2026-12-21",
       "metric": "Mean accuracy over three runs",
       "columns": [
         "Model",
@@ -1139,10 +1218,11 @@
         ]
       ],
       "takeaway": "These agents investigate biological data. This comparison leaves open whether a specialist pipeline would do the job more reliably or cheaply.",
-      "limit": "We show the first three and the Science Index leader. Several configurations share 79.26% at the displayed precision. Vals averages three runs, using each model’s default reasoning effort. GPT-5.6 Terra judged the answers. The error bars use standard errors across task averages. Check them on the source board before interpreting small differences. The five public problems are only a preview.",
+      "limit": "We included the Science Index leader alongside the first three models. Vals used each model’s default reasoning effort and GPT-5.6 Terra as judge. Failures and refusals scored zero. The error bars show standard errors across task averages. Check them before interpreting small differences. We could not confirm which release Vals used from the board alone.",
       "route": "mystery",
-      "checked": "2026-12-12",
-      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438"
+      "checked": "2026-12-31",
+      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438",
+      "selection": "Source rows 1–3 and 9. Rows 7–10 all show 79.26%."
     },
     {
       "id": "imaging",
@@ -1177,9 +1257,9 @@
         ]
       ],
       "takeaway": "KIT-GE (4) placed second overall. If you need uninterrupted trajectories, look again. AC (7) finished fifth overall but recovered more complete tracks.",
-      "limit": "The overall score averages segmentation and tracking accuracy. A single break can spoil an entire track. We show the top two overall and the runner-up for complete tracks. In the regular submissions workbook, read column B on “Cell Tracking Benchmark” (rows 196, 188, 154) and “CT” (121, 113, 79). Values rounded to three decimals. The date is the workbook’s stated results date.",
+      "limit": "The overall score averages segmentation and tracking accuracy. A single break can spoil an entire track. In the regular submissions workbook, read column B on “Cell Tracking Benchmark” (rows 196, 188, 154) and “CT” (121, 113, 79). Values rounded to three decimals. The date comes from the workbook’s Introduction.",
       "route": "cell-tracking-official",
-      "checked": "2026-12-12",
+      "checked": "2026-12-31",
       "evidence": [
         [
           "Regular submissions · workbook",
@@ -1193,7 +1273,8 @@
           "Data & challenge",
           "https://celltrackingchallenge.net/"
         ]
-      ]
+      ],
+      "selection": "First and second overall, plus the runner-up for complete tracks."
     },
     {
       "id": "single-cell",
@@ -1225,17 +1306,24 @@
       "takeaway": "First compare methods on datasets they both completed. Then ask how often they recovered the cell type you care about. A missing result and a wrong label mean different things.",
       "limit": "These three rows come from the quality-control table, which flags nine errors overall. We have left out a headline winner. Overall accuracy gives every cell one vote. Macro F1 gives each class equal weight when averaging its F1 score, but even that average can hide a particular rare type.",
       "route": "open-problems",
-      "checked": "2026-12-12",
-      "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28"
+      "checked": "2026-12-31",
+      "identifier": "urn:uuid:1239e47d-f788-58fe-96b5-54ae2dfaaf28",
+      "selection": "Three of the seven methods flagged for missing results.",
+      "evidence": [
+        [
+          "Label projection v2.0.0",
+          "https://www.openproblems.bio/benchmarks/label_projection/v2.0.0/"
+        ]
+      ]
     },
     {
       "id": "long",
       "area": "Single-cell agents",
       "name": "LatchBio · scBench-Long V1",
       "question": "Can an agent follow a whole investigation?",
-      "operator": "LatchBio reports 22 evaluations of multi-step single-cell work. Pi and Claude Code run the model. LSVP marks a special evaluation variant exempt from Anthropic’s safety filters.",
+      "operator": "LatchBio scores 22 multi-step single-cell evaluations. Each row pairs a model with the software that ran it. LSVP marks a special evaluation variant exempt from Anthropic’s safety filters.",
       "source": "https://benchmarks.bio/scbench-long",
-      "updated": "2026-12-11",
+      "updated": "2026-12-30",
       "metric": "Task performance",
       "columns": [
         "Model and agent software",
@@ -1244,31 +1332,42 @@
       ],
       "rows": [
         [
+          "GPT-6.3 Astra · Pi",
+          "$7.85",
+          "53.4%"
+        ],
+        [
+          "GPT-6.3 Astra · Codex",
+          "$5.02",
+          "46.0%"
+        ],
+        [
+          "Claude Opus 5.6 · Claude Code · LSVP",
+          "$4.30",
+          "38.1%"
+        ],
+        [
           "Claude Opus 5.5 · Pi · LSVP",
           "$10.95",
           "36.9%"
-        ],
-        [
-          "Claude Opus 5.5 · Claude Code · LSVP",
-          "$8.25",
-          "32.4%"
-        ],
-        [
-          "Claude Sonnet 5.5 · Claude Code · standard",
-          "$11.97",
-          "31.8%"
-        ],
-        [
-          "Claude Sonnet 5.5 · Pi · standard",
-          "$8.34",
-          "30.3%"
         ]
       ],
-      "takeaway": "The top two runs use a special LSVP variant. For the standard Sonnet runs, the higher score also came with a higher reported cost.",
-      "limit": "These are the first four configurations. The paper covers 21 evaluations, and the index still gives this test a weight of 21. Cite the V1 board for the 22-evaluation comparison. Costs are reported averages in US dollars.",
+      "takeaway": "Same model, different software. GPT-6.3 Astra scored higher with Pi and cost more per run. Which combination would you test on your own study?",
+      "limit": "The June preprint reports 21 evaluations. V1 scores 22, although the broader Capabilities index still assigns this test a weight of 21. For the two Astra rows, LatchBio counted eight attempts per evaluation, including timeouts. The table alone cannot isolate the effect of the software.",
       "route": "scbench-long",
-      "checked": "2026-12-12",
-      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b"
+      "checked": "2026-12-31",
+      "identifier": "urn:uuid:48e3b128-bbd7-52cb-bd9d-af8e5cfc6d5b",
+      "selection": "First four configurations by task performance. Costs are averages in US dollars.",
+      "evidence": [
+        [
+          "V1 scores and costs · latest JSON",
+          "https://benchmarks.bio/benchmarks/scbench-long/latest.json"
+        ],
+        [
+          "Weights and import notes",
+          "https://benchmarks.bio/results/v1/latest.json"
+        ]
+      ]
     },
     {
       "id": "science",
@@ -1277,7 +1376,7 @@
       "question": "What happens when the job gets broader?",
       "operator": "Vals AI gives equal weight to BioMysteryBench, MysteryMechanism and Terminal-Bench-Science.",
       "source": "https://www.vals.ai/benchmarks/science_index",
-      "updated": "2026-12-09",
+      "updated": "2026-12-21",
       "metric": "Three-test average",
       "columns": [
         "Model",
@@ -1293,19 +1392,34 @@
           "71.77%"
         ],
         [
-          "GPT-6 Astra",
-          "66.99%"
+          "Claude Opus 5.6",
+          "68.44%"
         ],
         [
           "Claude Fable 5.2",
           "65.17%"
         ]
       ],
-      "takeaway": "Compare GPT-6.3 Astra with Claude Fable 5.2 here and on BioMysteryBench. The order reverses. The biology result is already part of this average.",
-      "limit": "These are the first four rows. A mixed science index rewards breadth. Citing it alongside its biology component counts some of the same evidence twice.",
+      "takeaway": "GPT-6.3 Astra leads this index. Claude Fable 5.2 comes sixth. On BioMysteryBench, the order reverses.",
+      "limit": "The index already includes BioMysteryBench. Citing both scores as separate evidence for a model’s biology skills would count the same tasks twice.",
       "route": "tbs",
-      "checked": "2026-12-12",
-      "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a"
+      "checked": "2026-12-31",
+      "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a",
+      "selection": "Source rows 1–3 and 6. Claude Fable 5.2 leads the biology test.",
+      "evidence": [
+        [
+          "BioMysteryBench",
+          "https://www.vals.ai/benchmarks/biomysterybench"
+        ],
+        [
+          "MysteryMechanism",
+          "https://www.vals.ai/benchmarks/mysterymechanism"
+        ],
+        [
+          "Terminal-Bench-Science",
+          "https://www.vals.ai/benchmarks/terminal-bench-science"
+        ]
+      ]
     }
   ]
 }

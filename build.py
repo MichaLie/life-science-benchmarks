@@ -2,6 +2,7 @@
 from __future__ import annotations
 import audit
 import directory
+import results
 import argparse, csv, hashlib, json, math, random, shutil, uuid
 from datetime import date
 from pathlib import Path
@@ -112,6 +113,9 @@ def validate_fieldwork(c,fw):
         assert b['route'] in {a['id'] for a in fw['access']}
         assert not b['updated'] or b['updated']<=b['checked']
         assert all(len(row)==len(b['columns']) for row in b['rows'])
+        if 'coverage_check' in b:
+            assert b['id']=='biology' and b['columns'][1:]==['Coverage','Score']
+            results.shared_scores(b)
 
 def validate_index(index):
     schema=audit.read(DATA/'index.schema.json')
@@ -145,6 +149,7 @@ def build(base=''):
     year=int(c['modified'][:4])
     env=Environment(loader=FileSystemLoader(ROOT/'templates'),autoescape=select_autoescape(['html']),undefined=StrictUndefined,trim_blocks=True,lstrip_blocks=True)
     env.tests['contains']=lambda seq, key: key in seq
+    env.globals.update(shared_scores=results.shared_scores, vals_pair=results.vals_pair)
     env.filters['nice']=lambda d: date.fromisoformat(d).strftime('%d %b %Y').lstrip('0')
     (OUT/'benchmarks').mkdir(parents=True,exist_ok=True)
     (OUT/'.nojekyll').write_text('')

@@ -7,6 +7,7 @@ import yaml
 import uuid
 import build
 import directory
+import results
 from collections import Counter
 
 site=build.OUT
@@ -233,6 +234,12 @@ def run():
             if group=='boards':
                 ensure(block.select_one('.numbers a')['href']==r['source'],'Missing original board')
                 ensure([[x.get_text() for x in tr.select('th,td')] for tr in block.select('.numbers tr')]==[r['columns'],*r['rows']],'Wrong results')
+                caption=block.select_one('.numbers caption')
+                ensure((caption.get_text() if caption else None)==r.get('selection'),'Wrong row selection')
+                ensure([a['href'] for a in block.select('.explain details a')]==[url for _,url in r.get('evidence',[])],'Wrong board evidence')
+                if 'coverage_check' in r:
+                    derived=[[x.get_text() for x in tr.select('th,td')] for tr in block.select('#same-tests tbody tr')]
+                    ensure(derived==results.shared_scores(r)['rows'],'Wrong comparison on shared tests')
             else:
                 ensure([a['href'] for a in block.select('.sources a')]==[url for label,url in r['links']],'Missing test link')
     with (site/'access.csv').open(newline='',encoding='utf-8') as fp:
@@ -256,6 +263,9 @@ def run():
             ensure({x['@id'] for x in md['isBasedOn']}<={r['identifier'] for r in rows},'Unknown source')
             ensure(any(t['@id']==md['@id'] for t in meta['subjectOf']),'Teaching identifier mismatch')
     board_doc=pages[site/'results.html']
+    pair=results.vals_pair(boards['science'],boards['investigation'])
+    ensure([[x.get_text() for x in tr.select('th,td')] for tr in board_doc.select('.flip tbody tr')]==pair,
+           'Incorrect Vals comparison or missing leaders')
     for tr in board_doc.select('.flip tbody tr'):
         name=tr.th.get_text()
         for cell,slug in zip(tr.select('td'),['science','investigation']):

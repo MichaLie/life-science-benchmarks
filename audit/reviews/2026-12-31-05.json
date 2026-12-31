@@ -1,0 +1,32 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (separate editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "CAMEO fixed target sets and the current submission route.",
+  "limitations": "The archive timed out and its status is unresolved. The current service showed a possible disruption notice. No service availability guarantee, uploads, account access or new scores.",
+  "checks": {
+    "identity_and_version": "Checked the fixed benchmark directory and the Protein complexes 2026.01 example. Kept this entry scoped to fixed targets.",
+    "sources_and_corrections": "The historical weekly archive did not respond. Replaced that secondary link with current organiser instructions and service notices. No inference about closure or retirement.",
+    "claims_and_limits": "Confirmed that the declared training cutoff affects ranking eligibility and cannot be changed. Ground-truth use is restricted and public results require method documentation.",
+    "access_and_rights": "Reviewed the sign-in and API token requirement, run visibility, service terms and sharing conditions. No credentials, submissions or files used.",
+    "metadata_and_links": "Kept the fixed-set source first, route and project IDs stable, and the hosted submission classification. The check date covers current documentation only.",
+    "dependent_pages": "Checked the test page and project shortcut. No teaching comparison or study score depends on the unreachable archive."
+  },
+  "records": {
+    "route/cameo": {
+      "sha256": "62599e486a268c8bc46b7c98e5a317b346e2ea812c408bfa8648f886b2bbf00a",
+      "source": "https://cameo3d.org/benchmarks",
+      "identifier": "urn:uuid:1987814e-90c1-55c2-af35-18fea34b2aaa",
+      "locator": "https://cameo3d.org/benchmarks, fixed target sets. https://cameo3d.org/benchmarks/complex/2026.01, Uploading predictions and run creation. https://cameo3d.org/terms, Description and Terms items 3–8. https://cameo3d.org/ service notice, 23 December to 11 January."
+    },
+    "project/cameo": {
+      "sha256": "2104ada599efd744fcc938a1a665cbd8d05665d5851890bf92b748fa795bdc81",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "cameo groups only route cameo, the fixed-set hosted submission service. No weekly prediction score is attributed to it."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "author": "OpenAI Codex",
+  "reviewer": "OpenAI Codex (separate editorial self-check)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Cell Tracking Benchmark regular submissions for BF-C2DL-HSC.",
+  "limitations": "One dataset and two videos. No generalisation across microscopy datasets, no submissions or new claims about the 2023 study.",
+  "checks": {
+    "identity_and_version": "Confirmed the regular submissions workbook, its 8 August 2026 results date and the identical method labels on both sheets.",
+    "sources_and_corrections": "Checked the organiser’s latest results history, evaluation methodology and workbook Introduction. The August update concerns AC (9). The selected row is AC (7).",
+    "claims_and_limits": "Recalculated the mean of SEG and TRA and the two-video mean for CT. Checked all six rounded values. Overall ranks 1, 2 and 5 correspond to CT ranks 1, 3 and 2.",
+    "access_and_rights": "The workbook is publicly linked. Only the selected scores and original commentary are included. Registration and practice remain separate routes.",
+    "metadata_and_links": "Preserved both IDs, the workbook date and the selected dataset. Added a visible description of the row selection.",
+    "dependent_pages": "Checked the results caption, practice and submission links and the separate historical reading. The conclusion about uninterrupted tracks remains supported."
+  },
+  "records": {
+    "board/imaging": {
+      "sha256": "c9734dae0b90a158e5fead7ab001cb785124a65046a2afa5d8fd8c2f71eea901",
+      "source": "https://celltrackingchallenge.net/latest-ctb-results/",
+      "identifier": "urn:uuid:cb162d71-5162-5431-96f6-f66896446f82",
+      "locator": "Latest CTB results, regular submissions link. CellTrackingBenchmark.xlsx, Introduction B2. Cell Tracking Benchmark, BF-C2DL-HSC, B:C rows 46, 38, 4 and 196, 188, 154. CT, B:C rows 46, 38, 4 and 121, 113, 79. Evaluation Methodology, Complete Tracks and OP_CTB. Workbook SHA-256 12de709f97ec6312e427dd4589b49111d78ea18b4b2cd1fc89c593709b1d263f."
+    },
+    "project/cell-tracking": {
+      "sha256": "2ed65adb66b4648a62eba7c07973936190b3d74a792c9aa6e9b33df2281a03e7",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "cell-tracking links the historical reading, routes cell-tracking and cell-tracking-official, and the dated board imaging. The source distinguishes regular and generalizable submissions."
+    }
+  }
+}

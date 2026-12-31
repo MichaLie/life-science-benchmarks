@@ -16,6 +16,7 @@
 <div class="numbers">
 <div class="stamp">{{b.metric}}<span>{% if b.updated %}Board {{b.updated|nice}}{% else %}Release date unconfirmed{% endif %}</span></div>
 <table aria-label="{{b.name}} · {{b.metric}}">
+{% if b.selection is defined %}<caption>{{b.selection}}</caption>{% endif %}
 <thead><tr>{% for col in b.columns %}<th scope="col">{{col}}</th>{% endfor %}</tr></thead>
 <tbody>{% for row in b.rows %}<tr><th scope="row">{{row[0]}}</th>{% for cell in row[1:] %}<td>{{cell}}</td>{% endfor %}</tr>{% endfor %}</tbody>
 </table>
@@ -26,18 +27,30 @@
 {% if b.evidence is defined %}<p>{% for label,url in b.evidence %}<a href="{{url}}">{{label}} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</details>
 <div class="bridges"><a href="test.html#{{b.route}}">{{'Try scBench samples' if b.id=='biology' else 'Test one component' if b.id=='science' else labels[tests[b.route].access]}} →</a>
 {% if b.id=='imaging' %}<a href="test.html#cell-tracking">Practise on labelled videos →</a><a href="benchmarks/cell-tracking.html">2023 study →</a>{% elif b.id=='single-cell' %}<a href="reading.html#rare">Check a rare-cell claim →</a>{% elif b.id=='science' %}<a href="#investigation">See the biology result ↑</a>{% elif b.id=='investigation' %}<a href="#science">Compare the Science Index ↓</a>{% elif b.id=='biology' %}<a href="#long">Zoom in on single-cell agents ↓</a>{% else %}<a href="benchmarks/scbench-long.html">Read the original study guide →</a>{% endif %}</div></div>
+{% if b.coverage_check is defined %}
+{% set check=b.coverage_check %}{% set shared=shared_scores(b) %}
+<details class="worked" id="same-tests">
+<summary>Who leads on the same {{shared.count}} tests?</summary>
+<p>We left {{check.excluded}} out of every row in the <a href="#biology">LatchBio comparison{% if b.updated %} of {{b.updated|nice}}{% endif %}</a> and kept the weights for the other tests. The last column is our calculation.</p>
+<table aria-label="Published and recalculated scores for {{b.name}}">
+<thead><tr><th scope="col">Configuration</th><th scope="col">As reported</th><th scope="col">Same {{shared.count}} tests</th></tr></thead>
+<tbody>{% for name,reported,matched in shared.rows %}
+<tr><th scope="row">{{name}}</th><td>{{reported}}</td><td>{{matched}}</td></tr>
+{% endfor %}</tbody></table>
+<p>{{check.interpretation}}</p>
+<p class="quiet">For rows that included {{check.excluded}}, multiply the unrounded average by {{'{:,}'.format(check.total_weight)}}, subtract {{check.excluded_weight}} times the {{check.excluded}} score, then divide by {{'{:,}'.format(shared.weight)}}. The other rows stay as published. <a href="fieldwork.json" download>Download the inputs</a> under <code>coverage_check</code>.</p>
+</details>
+{% endif %}
 {% if b.id=='investigation' %}
-{% set science=boards.science %}
-{% set m1=science.rows[0][0] %}{% set m2=b.rows[0][0] %}
-{% set bio_match=b.rows|selectattr('0','equalto',m1)|first|default(none) %}
-{% set sci_match=science.rows|selectattr('0','equalto',m2)|first|default(none) %}
-{% if bio_match and sci_match and m1!=m2 and science.updated and science.updated==b.updated %}
-<details class="flip"><summary>What if I picked the winner of the broader Science Index?</summary>
+{% set pair=vals_pair(boards.science,b) %}
+{% if pair %}
+<details class="worked flip"><summary>What if I picked the winner of the broader Science Index?</summary>
 <p>Keep the same two models. Read down each column. The order changes when the question narrows to investigating biological data.</p>
 <table aria-label="Two models on two Vals evaluations">
 <thead><tr><th scope="col">Model · {{b.updated|nice}}</th><th scope="col"><a href="#science">Science Index</a></th><th scope="col">BioMysteryBench</th></tr></thead>
-<tbody><tr><th scope="row">{{m1}}</th><td class="winner">{{science.rows[0][-1]}}</td><td>{{bio_match[-1]}}</td></tr>
-<tr><th scope="row">{{m2}}</th><td>{{sci_match[-1]}}</td><td class="winner">{{b.rows[0][-1]}}</td></tr></tbody></table>
+<tbody>{% for row in pair %}{% set leader=loop.index %}
+<tr><th scope="row">{{row[0]}}</th>{% for score in row[1:] %}<td{% if loop.index==leader %} class="winner"{% endif %}>{{score}}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table>
 <p>The index includes BioMysteryBench. This is a change in what gets averaged. It gives you one reason to read the component scores.</p></details>
 {% endif %}
 {% endif %}
@@ -70,6 +83,6 @@
 {% for label,url in r.links if 'report' in label or 'Google' in label %}<a href="{{url}}">{{'OpenAI · second report' if label=='Second report' else label}} ↗</a>{% endfor %}</div>
 {% endfor %}</div>
 </section>
-<div class="footnote">These snapshots are manually checked. Sources can change between checks. Rows show reported values. Small differences alone cannot establish a reliable lead. <a href="basics.html#open">What if a model has seen the test?</a> · <a href="fieldwork.json" download>Download the comparison and access data</a></div>
+<div class="footnote">These snapshots are manually checked. Sources can change between checks. We label our own calculations separately. Small differences alone cannot establish a reliable lead. <a href="basics.html#open">What if a model has seen the test?</a> · <a href="fieldwork.json" download>Download the comparison and access data</a></div>
 <div class="next"><span>More comparisons</span><a href="https://fireworks.ai/specialized-intelligence-index/life-sciences">Fireworks · Life Sciences ↗</a><a href="https://openebench.bsc.es/">OpenEBench ↗</a><a href="questions.html">Six paired readings →</a></div>
 </article>{% endblock %}
