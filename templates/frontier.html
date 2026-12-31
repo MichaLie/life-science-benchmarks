@@ -5,11 +5,12 @@
 <div class="report">
 <div class="report-source"><a href="{{report.source}}">{{report.publisher}} ↗</a>
 <span>{{report.kind}} · {% if report.published %}{{report.published|nice}}{% else %}checked {{topic.checked|nice}}{% endif %}</span></div>
-<table aria-label="{{topic.name}} · {{report.publisher}} · {{report.metric}}">
+<table class="score-table" aria-label="{{topic.name}} · {{report.publisher}} · {{report.metric}}">
+{% if report.source_rows is defined %}<caption>Selected rows {{report.source_rows|join(', ')}}. Gaps in the source order are intentional.</caption>{% endif %}
 <thead><tr><th scope="col">Model{% if report.publisher=='Artificial Analysis' %} and setting{% endif %}</th><th scope="col">{{report.metric}}</th></tr></thead>
 <tbody>{% for name,score in report.rows %}
 <tr{% if loop.index<=stats.leaders %} class="leading"{% endif %}><th scope="row"><span>{{name}}</span>{% if loop.index<=stats.leaders %} <span class="rank">{{'Tied first' if stats.leaders>1 else 'First'}}</span>{% endif %}</th>
-<td>{% if score==none %}<em>Unreported</em>{% else %}{{score}}{{'%' if report.unit=='%' else ''}}{% endif %}</td></tr>
+<td>{% if score==none %}<em>Unreported</em>{% else %}<span class="score-cell">{% if 0<=score|float<=100 %}<i aria-hidden="true"><i style="width:{{score}}%"></i></i>{% endif %}<span>{{score}}{{'%' if report.unit=='%' else ''}}</span></span>{% endif %}</td></tr>
 {% endfor %}</tbody></table>
 <p class="setup">{{report.setup}}</p>
 {% if report.leader_se is defined %}
@@ -24,6 +25,7 @@
 {%- endmacro %}
 {% block body %}
 <script defer src="assets/live.js"></script>
+<script defer src="assets/chart.js"></script>
 {% set main=frontier['terminal-science'] %}
 {% set releases=main.reports|selectattr('kind','equalto','Release')|list %}
 {% set vals=main.reports|selectattr('publisher','equalto','Vals AI')|first %}
@@ -32,12 +34,14 @@
 <header class="front-header">
 <div class="eyebrow"><a href="results.html">← Model and method results</a></div>
 <h1>Frontier LLM results</h1>
-<p>Anthropic’s chart puts Claude first. <a href="#independent">Vals AI reports a tie</a> between two GPT models. How can both be true on the same science test?</p>
-<div class="jump">{% for topic in frontier.values() %}<a href="#{{topic.id}}">{{topic.name}}</a>{% endfor %}</div>
+<p>How do Kimi and DeepSeek compare with Claude, Gemini and GPT on the same tasks?</p>
 </header>
+{% include 'model_chart.html' %}
+<div class="jump report-links"><b>Release charts</b>{% for topic in frontier.values() %}<a href="#{{topic.id}}">{{topic.name}}</a>{% endfor %}</div>
 <section class="focus-report" id="{{main.id}}" data-checked="{{main.checked}}">
 <div class="stamp"><h2>{{main.name}}</h2><span>Checked {{main.checked|nice}}</span></div>
 <small class="stale" hidden>Review due. Check the original boards for newer results.</small>
+<p><b>Anthropic’s chart puts Claude first. <a href="#independent">Vals AI reports a tie</a> between two GPT models.</b> How can both be true on the same science test?</p>
 <p>{{main.reading}}</p>
 <div class="twin">
 <div>
@@ -78,6 +82,6 @@
 </details>
 {% endfor %}
 </section>
-<div class="footnote">We show the models in each release row and selected leading rows from independent boards. “First” applies within one table, including ties at the precision shown. Launch dates and board dates come from the publisher. Where a board gives no date, we show when we checked it. “Check live results” contacts Vals AI only when you choose it. The saved tables stay available offline. <a href="fieldwork.json" download>Download the reviewed figures</a>.</div>
+<div class="footnote">We show the models in each release row and selected rows from independent boards. “First” applies within one table, including ties at the precision shown. The small bars use a 0–100 scale in each table’s own units. Launch dates and board dates come from the publisher. Where a board gives no date, we show when we checked it. Live checks contact Vals AI only when you choose them. The saved tables stay available offline. <a href="fieldwork.json" download>Download the reviewed figures</a>.</div>
 </article>
 {% endblock %}

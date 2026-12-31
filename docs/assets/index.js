@@ -44,7 +44,7 @@ function matchesName(name, query) {
 
 function matchesTopic(title,query){
   const aliases={'HLE-Diamond':'Humanity’s Last Exam','AA Intelligence Index':'Artificial Analysis',
-    'Terminal-Bench-Science 0.1':'TBS'};
+    'Terminal-Bench-Science 0.1':'TBS','Model graph':'open weights on-prem local models'};
   const keys=terms(query);
   return (keys.length>1 || keys[0]?.length>=3) && matchExtra(title+' '+(aliases[title]||''),query);
 }
@@ -66,6 +66,8 @@ if ($('#lookup')) {
     clear.hidden=!q;
     links.replaceChildren();
     for (const {section,rows} of groups) {
+      const graph=section.querySelector('a[href$="#model-chart"]');
+      if(graph)graph.href='frontier.html?'+new URLSearchParams({plot:section.id,...(q?{q}:{})})+'#model-chart';
       const names=new Set();
       for (const row of rows) {
         const label=row.firstElementChild.textContent;

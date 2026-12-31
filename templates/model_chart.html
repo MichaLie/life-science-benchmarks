@@ -1,0 +1,74 @@
+<section id="model-chart" aria-label="Open weights and other frontier models">
+<div class="graph-layout">
+<fieldset>
+<legend class="sr">Choose a Vals AI benchmark</legend>
+<div class="switch graph-switch">
+{% for chart in charts %}
+<input type="radio" name="benchmark" id="plot-{{chart.id}}" value="{{chart.id}}"{% if loop.first %} checked{% endif %}>
+<label for="plot-{{chart.id}}"><span>{% if chart.id=='investigation' %}BioMystery<wbr>Bench{% else %}{{chart.label}}{% endif %}</span></label>
+<figure data-plot="{{chart.id}}" data-updated="{{chart.updated}}" data-reviewed="{{chart.checked}}">
+<figcaption>
+{% if chart.id=='investigation' %}<strong>BioMysteryBench</strong> · Recover missing information from biological data. The score is average accuracy over three runs with Terminus 2.
+{% elif chart.id=='terminal-science' %}<strong>Terminal-Bench-Science 0.1</strong> · Percentage of 70 research tasks passed in a terminal with mini-swe-agent. Each task gets one graded attempt and counts for about 1.43 points.
+{% else %}<strong>Vals Science Index</strong> · The mean of BioMysteryBench, MysteryMechanism and Terminal-Bench-Science. The other two charts already contribute to this score.
+{% endif %}
+</figcaption>
+<table class="bar-plot" aria-label="{{chart.label}} · Vals AI · selected models">
+<thead><tr><th scope="col">Model</th>
+<th scope="col"><span class="sr">Bar from zero to one hundred percent</span>
+<span class="ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></span></th>
+<th scope="col">Score</th></tr></thead>
+<tbody>{% for row in chart.rows %}
+<tr data-model="{{row.name}}" data-position="{{row.position}}"{% if row.name in weights %} class="open-model"{% endif %}>
+<th scope="row"><span>{{row.name}}</span>{% if row.name in weights %}<span class="sr"> · Open weights</span>{% endif %}</th>
+<td class="track"><span style="width:{{row.score}}%"></span></td><td class="value">{{row.score}}%</td></tr>
+{% endfor %}</tbody>
+<tfoot hidden><tr><th scope="row">Your run</th><td class="track"><span></span></td><td class="value"></td></tr></tfoot>
+</table>
+<div class="plot-key"><span>Reference models</span><span class="open-model">Open weights</span></div>
+<div class="plot-source"><a href="{{chart.source}}">Vals AI ↗</a>
+<span class="source-date">Board {{chart.updated|nice}}</span>
+<button type="button" class="with-js text-btn check-chart">Check live scores</button>
+<button type="button" class="text-btn restore-chart" hidden>Show saved scores</button></div>
+<p class="plot-status" role="status"></p>
+<small class="chart-due" hidden>Review due. Check the publisher for newer scores.</small>
+</figure>
+{% endfor %}
+</div>
+</fieldset>
+<div class="graph-notes">
+<div class="with-js">
+<h2>Compare two models</h2>
+<label for="weight-choice">Open weights</label>
+<select id="weight-choice">{% for name in weights %}<option>{{name}}</option>{% endfor %}</select>
+<label for="reference-choice">Reference model</label>
+<select id="reference-choice">{% for row in charts[0].rows if row.name not in weights %}
+<option{% if row.name=='Claude Opus 5.6' %} selected{% endif %}>{{row.name}}</option>
+{% endfor %}</select>
+<output id="model-gap" for="weight-choice reference-choice" aria-live="polite"></output>
+</div>
+<noscript><h2>Reading the graph</h2><p>Each tab shows the same models on a scale from 0 to 100%. Change tabs to see how the order changes with the task.</p></noscript>
+<p class="plot-note with-js" data-for-plot="investigation">Small differences may reflect variation across tasks. Check the error bars at Vals AI before drawing conclusions.</p>
+<p class="plot-note" data-for-plot="terminal-science" hidden>Only 19 of the 70 tasks cover life science. The total leaves open how many of those 19 each model passed.</p>
+<p class="plot-note" data-for-plot="science" hidden>A high average can hide a weaker biology score. Switch to BioMysteryBench to check that part of the index.</p>
+<details class="with-js" id="lab-score">
+<summary>Add your lab’s score</summary>
+<p data-for-plot="investigation">Use the same tools, judge and edition. The <a href="test.html#mystery">public preview</a> is a pilot. Check <a href="test.html#mystery-full">full-set access</a> and confirm which edition Vals used before comparing.</p>
+<p data-for-plot="terminal-science" hidden>Use <a href="test.html#tbs">all 70 tasks</a> with the same agent software and scoring rules. A run on just the 19 life-science tasks needs its own comparison.</p>
+<p data-for-plot="science" hidden>Use the equal-weight mean of all three component scores with matching settings. For a single test, choose its tab above.</p>
+<label for="lab-input">Your score (%)</label>
+<div class="lab-controls"><input type="number" id="lab-input" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="lab-hint"><button type="button" class="text-btn" id="clear-lab">Clear</button></div>
+<small id="lab-hint">Only the graph in this tab changes. The value stays off the network and out of shared links.</small>
+<p id="lab-message" role="status"></p>
+</details>
+</div>
+</div>
+<p class="graph-limit">Vals AI ran these evaluations. Your own results can change with model version, precision, agent software and tool access.</p>
+<details class="graph-method"><summary>Which models and settings are included?</summary>
+<p>We took the first three models on each Vals AI board, including ties, and added Gemini 4 Neon and two models with downloadable weights. The same {{charts[0].rows|length}} models appear in all three views. Other models can score as well or better. The linked tables give source positions and dates.</p>
+<p>Check the model cards and licence terms for {% for name,url in weights.items() %}<a href="{{url}}">{{name}} ↗</a>{{' and ' if not loop.last else '.'}}{% endfor %} A matching name on a public board does not verify how your checkpoint was served.</p>
+<p>We subtract the displayed percentages within each test. A difference of one percentage point means, for example, 75% versus 74%. Vals used default reasoning settings on BioMysteryBench. Its board does not identify the dataset release, so check the version before comparing a local score.</p>
+<div class="bridges"><a href="results.html#investigation">BioMysteryBench rows →</a><a href="#independent">Terminal-Bench-Science rows →</a><a href="results.html#science">Science Index rows →</a></div>
+<small>Saved scores checked {{charts|map(attribute='checked')|min|nice}}. A live check reads the same model names for one test. It leaves the saved tables unchanged.</small>
+</details>
+</section>

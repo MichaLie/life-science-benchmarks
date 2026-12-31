@@ -6,7 +6,9 @@ Find a benchmark for your biological question, see what its scores mean and chec
 
 Start with a field below or [browse entries with results](https://michalie.github.io/life-science-benchmarks/index.html?view=compare#catalogue). Each row describes the task. Open **What the score means** for the finding, its limits and the source.
 
-**Saw a new model claim?** [Compare frontier LLMs](https://michalie.github.io/life-science-benchmarks/frontier.html) across five benchmarks. Switch between Anthropic, OpenAI and Google release tables, check current results at Vals AI and see why a lead on a science benchmark can tell you little about biology.
+**Comparing models for your lab?** [See the graph](https://michalie.github.io/life-science-benchmarks/frontier.html#model-chart) for Kimi K3.1 Pro, DeepSeek V4.1 Flash and six Claude, Gemini and GPT models. Switch between biological data analysis, terminal tasks and a broader science index. The scores come from Vals AI. Add your own comparable score in the browser to see where it falls.
+
+**Saw a new model claim?** [Compare release charts](https://michalie.github.io/life-science-benchmarks/frontier.html#terminal-science) from Anthropic, OpenAI and Google with independent results. See why a lead on a science benchmark can tell you little about biology.
 
 <details>
 <summary>Browse all 53 projects by field</summary>
@@ -68,7 +70,7 @@ Of the [33 entries with testing information](https://michalie.github.io/life-sci
 
 ## Coverage and review
 
-**Community preview 0.8.0** includes 6 dated source tables and 35 testing routes. We checked all six tables on 31 December 2026. Individual records give their own check dates. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
+**Community preview 0.9.0** includes 6 dated source tables and 35 testing routes. We checked all six tables on 31 December 2026. Individual records give their own check dates. The 27 readings include 6 worked guides and 21 short briefs. Single-cell biology has the most detailed coverage.
 
 - [Documented reuse](https://michalie.github.io/life-science-benchmarks/index.html?view=use#catalogue) links to later applications. Unassessed projects may also be widely used.
 - [Recently added](https://michalie.github.io/life-science-benchmarks/index.html?view=recent#catalogue) means new to the catalogue. Choose **More filters → Report date** for the publication year.

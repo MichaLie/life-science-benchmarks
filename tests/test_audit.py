@@ -39,6 +39,12 @@ class AuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'board/long'):
             self.check()
 
+    def test_graph_requires_review_of_its_sources(self):
+        self.fw['open_weights']['Example']='https://example.org/model'
+        self.assertEqual(set(self.check(True)),{'models/open-weights','page/frontier'})
+        next(b for b in self.fw['boards'] if b['id']=='science')['rows'][0][-1]='changed number'
+        self.assertEqual(set(self.check(True)),{'models/open-weights','page/frontier','board/science','project/vals-science'})
+
     def test_changed_reading_invalidates_pair_and_project(self):
         entry=next(r for r in self.catalog['records'] if r['slug']=='virtual-cell-2025')
         entry['limit']+=' Changed interpretation.'

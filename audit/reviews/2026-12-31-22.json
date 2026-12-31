@@ -1,0 +1,26 @@
+{
+  "version": "0.9.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Check task coverage and access guidance for the optional local score.",
+  "limitations": "AI editorial review. The board does not identify a BioMysteryBench release. Readers must confirm that and their own run conditions before comparing scores.",
+  "checks": {
+    "identity_and_version": "Checked the public preview and full v11 problem set separately. The terminal board uses the 70 tasks in v0.1.0, including 19 in life science.",
+    "sources_and_corrections": "Re-read the announcement, revision notes, dataset card and the three Vals AI scoring and setup sections. A pass contributes one seventieth of the terminal score.",
+    "claims_and_limits": "Kept pilot scores, the life-science subset and one component of an index out of the advice for comparing a full run. Percentages are converted to pass counts only if they round back to the same score.",
+    "access_and_rights": "The preview is public, full access requires a request and the terminal test has a public self-scoring route. No external access request, submission or model execution took place.",
+    "metadata_and_links": "Checked internal links to mystery, mystery-full and tbs against the testing directory identifiers. The index notes give the equal-weight formula.",
+    "dependent_pages": "Inspected the per-test text switch, reference score difference and the guard for a changed judge, number of attempts or agent harness. Local entries stay separate from the published data."
+  },
+  "records": {
+    "page/model_chart": {
+      "sha256": "b3ccd95da2407598e78bccc1534c356c972adf8b419ffa78dfcbc955ee002b49",
+      "source": "templates/model_chart.html",
+      "identifier": null,
+      "locator": "Local score notes beside each graph. Anthropic BioMysteryBench full model dataset card and preview changelog for v11, Terminal-Bench-Science 0.1 announcement under Task Coverage and Vals Science Index weighting paragraph."
+    }
+  }
+}

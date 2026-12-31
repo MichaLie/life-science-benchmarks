@@ -7,6 +7,39 @@ import results
 from tools import check_latch, check_projection, review
 
 
+class GraphTests(unittest.TestCase):
+    def setUp(self):
+        rows=[['A','90.00'],['B','88.00'],['C','83.00'],['D','83.00'],
+              ['Gemini 4 Neon','77.00'],['Extra','60.00'],['Open','45.00']]
+        date='2026-12-01'
+        self.report=dict(publisher='Vals AI',kind='Board',unit='%',published=date,source='t',
+                         source_rows=[1,2,3,4,8,11,14],rows=rows)
+        self.boards=[dict(id=key,updated=date,checked=date,source=key,rows=[
+            [name,str(i),score+'%'] for i,(name,score) in enumerate(rows,1)])
+            for key in ['science','investigation']]
+        self.data=dict(open_weights={'Open':'url'},boards=self.boards,
+                       frontier=[dict(id='terminal-science',reports=[self.report],checked=date)])
+
+    def test_match_names_across_different_positions_and_include_ties(self):
+        self.boards[0]['rows'][0][0],self.boards[0]['rows'][-1][0]='Open','A'
+        bio,terminal,index=results.model_chart(self.data)
+        self.assertEqual([r['name'] for r in bio['rows']],['A','B','C','D','Gemini 4 Neon','Open'])
+        self.assertEqual(terminal['rows'][-1]['position'],14)
+        self.assertEqual(index['rows'][0]['name'],'Open')
+        self.assertEqual(str(index['rows'][0]['score']),'90.00')
+
+    def test_mismatched_selection_dates_precision_and_order(self):
+        self.report['published']='2026-12-02'
+        with self.assertRaises(ValueError):
+            results.model_chart(self.data)
+        self.report['published']=self.boards[0]['updated']
+        for row in (['Open v2','7','45.00%'],['Open','7','45%'],['Open','5','45.00%'],
+                    ['Open','7','95.00%'],['A','7','45.00%']):
+            self.boards[0]['rows'][-1]=row
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                results.model_chart(self.data)
+
+
 class ReportTests(unittest.TestCase):
     def test_equal_displayed_scores_and_missing(self):
         report=dict(rows=[['X','65'],['Y','65.0'],['Z',None]],unit='points')

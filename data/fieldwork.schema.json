@@ -11,9 +11,16 @@
     "license",
     "access",
     "boards",
-    "frontier"
+    "frontier",
+    "open_weights"
   ],
   "properties": {
+    "open_weights": {
+      "description": "Exact labels of selected open-weight models on the Vals AI boards, mapped to the original model cards.",
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/board/properties/source"}
+    },
     "catalogue": {
       "type": "string",
       "minLength": 1,
@@ -75,6 +82,10 @@
       "properties": {
         "publisher": {"type": "string", "minLength": 1},
         "kind": {"enum": ["Release", "Board", "Archive"]},
+        "source_rows": {
+          "description": "One-based positions of the selected rows on the original board, including gaps.",
+          "type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}
+        },
         "published": {"type": ["string", "null"], "format": "date"},
         "source": {"$ref": "#/$defs/board/properties/source"},
         "metric": {"type": "string", "minLength": 1},

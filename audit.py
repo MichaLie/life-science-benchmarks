@@ -57,6 +57,7 @@ def inventory(c, fw, specs, templates, vocabulary=None):
         add('board/'+b['id'], b, b['source'], identifier=b['identifier'])
     for topic in fw['frontier']:
         add('frontier/'+topic['id'], topic, topic['reports'][0]['source'], identifier=topic['identifier'])
+    add('models/open-weights',fw['open_weights'],'data/fieldwork.json')
     for pair in c['comparisons']:
         deps = ['reading/'+side['record'] for side in pair['sides']]
         add('pair/'+pair['slug'], pair, 'data/catalog.json', deps)
@@ -69,8 +70,9 @@ def inventory(c, fw, specs, templates, vocabulary=None):
         require(deps, 'No members in '+spec['slug'])
         add('project/'+spec['slug'], spec, 'data/projects.json', deps)
     for path in sorted(templates.glob('*.html')):
-        # The opening headline interprets the two saved science tables.
-        deps = ['frontier/terminal-science'] if path.stem=='frontier' else []
+        # The graph and interpretation rely on the same three Vals boards and model identities.
+        deps = (['frontier/terminal-science','board/investigation','board/science','models/open-weights']
+                if path.stem=='frontier' else [])
         add('page/'+path.stem, path.read_text(), 'templates/'+path.name, deps)
     if vocabulary is not None:
         add('vocabulary/edam', vocabulary, vocabulary['source'])

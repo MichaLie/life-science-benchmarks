@@ -125,6 +125,7 @@ def validate_fieldwork(c,fw):
         if 'coverage_check' in b:
             assert b['id']=='biology' and b['columns'][1:]==['Coverage','Score']
             results.shared_scores(b)
+    return results.model_chart(fw)
 
 def validate_index(index):
     schema=audit.read(DATA/'index.schema.json')
@@ -138,7 +139,7 @@ def build(base=''):
     c=audit.read(DATA/'catalog.json')
     validate(c)
     fw=audit.read(DATA/'fieldwork.json')
-    validate_fieldwork(c,fw)
+    charts=validate_fieldwork(c,fw)
     tests={r['id']:r for r in fw['access']}
     boards={r['id']:r for r in fw['boards']}
     frontier={r['id']:r for r in fw['frontier']}
@@ -173,7 +174,7 @@ def build(base=''):
     (OUT/'.nojekyll').write_text('')
     (OUT/'compare').mkdir(exist_ok=True)
     (OUT/'assets').mkdir(exist_ok=True)
-    for name in ['site.css','index.js','live.js','mark.svg']:
+    for name in ['site.css','index.js','live.js','chart.js','mark.svg']:
         shutil.copyfile(ROOT/'assets'/name, OUT/'assets'/name)
     (OUT/'assets/clusters.svg').write_text(art())
     for name in ['catalog.json','catalog.schema.json','fieldwork.json','fieldwork.schema.json','index.schema.json','edam.json']:
@@ -292,6 +293,9 @@ def build(base=''):
         if section in collections:
             collection=collections[section]
             page['hasPart']=[field_entity(a,section) for a in collection.values()]
+            if section=='frontier':
+                page['isBasedOn']=[{'@id':b['source']} for b in charts]
+                page['citation']=[{'@id':url,'name':name} for name,url in fw['open_weights'].items()]
             meta['subjectOf'].append({'@id':stable,'@type':page_type,'name':title,'url':base+path})
         if minutes:
             topics={byslug[k]['edam']['uri']:term(byslug[k]) for k in slugs}
@@ -304,6 +308,7 @@ def build(base=''):
             meta['subjectOf'].append({'@id':stable,'@type':page_type,'name':title,'url':base+path})
         nav='results' if section=='frontier' else section
         render('compare.html' if pair else path,path,nav='questions' if pair else nav,
+               charts=charts,weights=fw['open_weights'],
                title=title,metadata=page,description=aim,pair=pair,minutes=minutes)
 
     teaching_page('results','Model and method results',

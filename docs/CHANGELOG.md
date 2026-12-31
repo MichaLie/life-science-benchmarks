@@ -1,5 +1,11 @@
 # Change history
 
+## 0.9.0 · 31 December 2026 · Community preview
+
+The frontier page now graphs the same eight models across three Vals AI boards. Compare Kimi K3.1 Pro or DeepSeek V4.1 Flash with a Claude, Gemini or GPT model in percentage points. Check the latest board on demand or add your own comparable score for that benchmark in this tab. The Science Index includes both of the other tests.
+
+Results search links to the graph. The public tables and fieldwork download now include the additional source rows, and the download links to both open-weight model cards. Provider release tables retain their original settings and reported precision.
+
 ## 0.8.0 · 31 December 2026 · Community preview
 
 Frontier model comparisons now cover Terminal-Bench-Science 0.1, GPQA Diamond, HLE-Diamond, HealthBench Professional and two versions of the Artificial Analysis Intelligence Index. Search for a model in Results or follow the catalogue link to compare release charts and independent evaluations. The examples explain changes in tools, attempts, competitors, scoring rules and uncertainty.

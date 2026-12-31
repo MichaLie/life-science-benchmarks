@@ -1,0 +1,44 @@
+{
+  "version": "0.9.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Model comparison graph, controls, interpretation, result lookup and documentation.",
+  "limitations": "Editorial code and source review by AI. Live figures can change and remain separate from reviewed exports. No inference about significance or performance on another deployment.",
+  "checks": {
+    "identity_and_version": "Compared the three captions and publisher labels with the same 21 December boards. The selectors retain exact checkpoint labels and a shared set of eight models.",
+    "sources_and_corrections": "Checked the graph inputs against all 24 selected values and positions, the two additional model cards, the three Vals method sections and the linked source tables.",
+    "claims_and_limits": "Verified the displayed-score subtraction in percentage points and the limiting statements about small gaps, the shared index components and local serving conditions.",
+    "access_and_rights": "Inspected request and URL construction. Only public board pages can be requested on explicit action. Optional local values use a per-benchmark map in browser memory.",
+    "metadata_and_links": "Reviewed the data export fields, linked source metadata, named selectors, model-card targets and dated board labels.",
+    "dependent_pages": "Checked the links between Results, the comparison graph, existing launch reports, independent tables and the explanation of the data fields."
+  },
+  "records": {
+    "page/frontier": {
+      "sha256": "68180463a7ea5a4741e21f45b9ed45226ad79bf5ad034e6ddd7c463f73ac295f",
+      "source": "templates/frontier.html",
+      "identifier": null,
+      "locator": "Frontier header, graph inclusion, selected row caption and provider tables. Compare Vals AI and launch report methods below the graph."
+    },
+    "page/model_chart": {
+      "sha256": "340120f96b03d0229ae40ef5fe3d5b0739b32967b2a3f86e907f7d856639c948",
+      "source": "templates/model_chart.html",
+      "identifier": null,
+      "locator": "Model chart, benchmark captions, pairwise percentage differences, optional local bar, links and selection explanation. Vals AI methods for all three boards and original model cards."
+    },
+    "page/results": {
+      "sha256": "4d67c39a143bcfb689bb406f5f81335748f768ba0e72978d8232fc62bbd35f0b",
+      "source": "templates/results.html",
+      "identifier": null,
+      "locator": "Frontier graph link for matching model names and the two Vals board links in Results."
+    },
+    "page/about": {
+      "sha256": "b5b9feffde50d77f257ed5b4fd631f50ec14a37046a498e2ceef079542e08188",
+      "source": "templates/about.html",
+      "identifier": null,
+      "locator": "Public comparisons, scope of browser-only scores, fieldwork export and model-card key definitions."
+    }
+  }
+}

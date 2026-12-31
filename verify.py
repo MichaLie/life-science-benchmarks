@@ -46,6 +46,33 @@ def check_readme(text, pages, base):
     print(f'Checked {len(links)} README links and images.')
 
 
+def check_model_chart(page,lookup,fieldwork):
+    """The visible numbers, bars, lookup and public sources must agree."""
+    meta=json.loads(page.select_one('script[type="application/ld+json"]').string)
+    charts=results.model_chart(fieldwork)
+    cards=fieldwork['open_weights']
+    ensure([r['@id'] for r in meta['isBasedOn']]==[c['source'] for c in charts],'Missing graph sources')
+    ensure({r['name']:r['@id'] for r in meta['citation']}==cards,'Incorrect model card metadata')
+    ensure([a['href'] for a in page.select('.graph-method a[href^="https:"]')]==list(cards.values()),'Missing weight links')
+    options={o.get_text() for o in page.select('#model-chart option')}
+    ensure({o.get_text() for o in page.select('#weight-choice option')}==set(cards),'Missing weight choices')
+    link=lookup.find('a',href='frontier.html#model-chart')
+    ensure(link and set(json.loads(link['data-names']))==options,'Graph search differs from controls')
+    ensure([p['data-plot'] for p in page.select('#model-chart figure')]==[c['id'] for c in charts],'Graph selector drift')
+    for chart in charts:
+        plot=page.find('figure',attrs={'data-plot':chart['id']})
+        ensure(plot['data-reviewed']==chart['checked'] and plot['data-updated']==chart['updated']
+               and plot.a['href']==chart['source'],'Incorrect graph source or date')
+        ensure(options=={r['name'] for r in chart['rows']},'Inconsistent graph selection')
+        for item,row in zip(chart['rows'],plot.select('tbody tr'),strict=True):
+            name=item['name']
+            value=str(item['score'])+'%'
+            ensure(row['data-model']==row.th.span.get_text()==name and int(row['data-position'])==item['position']
+                   and ('open-model' in row.get('class',[]))==(name in cards)
+                   and row.select_one('.track span')['style']=='width:'+value
+                   and row.select_one('.value').get_text()==value,'Graph drift for '+name)
+
+
 def check_frontier(page,lookup,topics,root,identities):
     """Keep provenance, names, precision, ties and absent scores in each report."""
     meta=json.loads(page.select_one('script[type="application/ld+json"]').string)
@@ -307,6 +334,7 @@ def run():
             else:
                 ensure([a['href'] for a in block.select('.sources a')]==[url for label,url in r['links']],'Missing test link')
     check_frontier(pages[site/'frontier.html'],pages[site/'results.html'].find(id='matching-reports'),fw['frontier'],root,identities)
+    check_model_chart(pages[site/'frontier.html'],pages[site/'results.html'].find(id='matching-reports'),fw)
     with (site/'access.csv').open(newline='',encoding='utf-8') as fp:
         access=list(csv.DictReader(fp))
     ensure(len(access)==len(fw['access']),'Access count drift')

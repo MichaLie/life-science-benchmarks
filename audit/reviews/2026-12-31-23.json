@@ -1,0 +1,26 @@
+{
+  "version": "0.9.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Context for the difference between selected models on each benchmark.",
+  "limitations": "AI editorial verification. No significance inference, estimate of performance for just the 19 tasks or independent human review.",
+  "checks": {
+    "identity_and_version": "Matched the notes to the three displayed evaluations and their current editions. Checked the terminal subset against the project coverage table.",
+    "sources_and_corrections": "Read the BioMysteryBench task-average standard error paragraph, terminal score and release coverage, and the index components. Verified all possible rounded pass counts for 70 tasks.",
+    "claims_and_limits": "Distinguished variation across biology tasks, coverage of life science in a mixed test, and averaging in the wider index. A percentage inconsistent with a whole number of passes receives a caution.",
+    "access_and_rights": "These notes explain public aggregate figures only. The optional local check uses arithmetic on an entered percentage. The public sources retain their terms.",
+    "metadata_and_links": "Reviewed the three plot identifiers, Vals AI source links and local score labels including the two testing links for BioMysteryBench.",
+    "dependent_pages": "Checked that switching task changes the interpretation and local advice together. The script-free view gives general guidance that applies to all tabs."
+  },
+  "records": {
+    "page/model_chart": {
+      "sha256": "4fe5f4afdf4b3bf31eaec8a2bb6da7fc5413ef27f4581b23d493cc41c5a593ef",
+      "source": "templates/model_chart.html",
+      "identifier": null,
+      "locator": "Graph interpretation notes, BioMysteryBench error bar method, Terminal-Bench-Science 0.1 Task Coverage announcement, Vals Science Index equal-weight description and fallback caption."
+    }
+  }
+}

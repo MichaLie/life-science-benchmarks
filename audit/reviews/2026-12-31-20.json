@@ -1,0 +1,56 @@
+{
+  "version": "0.9.0",
+  "date": "2026-12-31",
+  "author": "Codex (AI)",
+  "reviewer": "Codex (AI, separate editorial pass)",
+  "role": "AI editorial",
+  "decision": "accepted",
+  "scope": "Recheck the shared model selection and public weight availability in the 21 December Vals AI comparisons.",
+  "limitations": "AI editorial verification of public tables only. No local inference, model download, access test of the full private task set or independent human review.",
+  "checks": {
+    "identity_and_version": "Matched exact displayed model labels, benchmark titles and board dates. The common selection uses three leaders including ties per board, Gemini 4 Neon and two models whose weights are published.",
+    "sources_and_corrections": "Read the three public leaderboards and their evaluation notes again. Checked original positions, percentages, harness names and published durations. Preserved the additional tied GPT row in the detailed terminal table.",
+    "claims_and_limits": "Kept the BioMysteryBench three-run mean, single graded terminal run and equal-weight index separate. Public model names cannot establish the configuration on a research cluster.",
+    "access_and_rights": "Inspected both model cards, weight shard listings and licence files. Kimi has a model-specific licence and DeepSeek lists MIT. Linked to the publishers and retained factual scores only.",
+    "metadata_and_links": "Matched model card links, board URLs, publication and check dates and stable identifiers. Confirmed source gaps and score ties against the full boards.",
+    "dependent_pages": "Checked the effects on the two projects, the original cross-board reversal, graph, selected results and report tables. The broader index already includes the biology score."
+  },
+  "records": {
+    "board/investigation": {
+      "sha256": "dadaebdc8ec96c66440d30ade0ddf09c7d5e31799096f1180961e3d3d152f2e8",
+      "source": "https://www.vals.ai/benchmarks/biomysterybench",
+      "identifier": "urn:uuid:9c32ceda-c8a8-57f5-bbd3-d47a54322438",
+      "locator": "Vals AI BioMysteryBench leaderboard, rows 1–4, 9, 13, 15, 27 and adjacent ties, score and duration columns. Evaluation setup and scoring paragraphs."
+    },
+    "board/science": {
+      "sha256": "e2cb5d924b485ea808e2e84f9df96e7ba1d37dfa18183e47fca0661f4413891e",
+      "source": "https://www.vals.ai/benchmarks/science_index",
+      "identifier": "urn:uuid:17ff45b3-9cdd-5f41-9b27-4d0817792b7a",
+      "locator": "Vals Science Index leaderboard rows 1–3, 6, 7, 10, 16, 30 and index composition. The three components have equal weights."
+    },
+    "frontier/terminal-science": {
+      "sha256": "ea12737076bd39bdc4374f9dbad5f9602319f6ea0b5debbfd8d2dc08e17105b3",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "identifier": "urn:uuid:419df2ff-2448-5c5a-b0e9-c24ddd27bc7a",
+      "locator": "Vals AI Terminal-Bench-Science leaderboard, rows 1–5, 7, 11, 16 and 49, Harness and Score. Evaluation and grading for upstream v0.1.0. Other publisher figures remain unchanged."
+    },
+    "models/open-weights": {
+      "sha256": "b02b7326f225cb32939f1ae1a8f81050fc517526f1b3cb17ea9468905d66b7eb",
+      "source": "data/fieldwork.json",
+      "identifier": null,
+      "locator": "Publisher model cards, Files and versions and LICENSE on Hugging Face at moonshotai/Kimi-K3.1-Pro and deepseek-ai/DeepSeek-V4.1-Flash."
+    },
+    "project/mystery": {
+      "sha256": "b741f8953adc41df1b61b8e5d4feca22fe26e17603b1e2cf8e0dd60e54499544",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "BioMysteryBench project, Vals AI comparison, original research and preview access route. The leaderboard leaves the dataset release unspecified."
+    },
+    "project/vals-science": {
+      "sha256": "f968e3a27a22b12378942e437cd286a1808fe29e4d7e416aa0f747907b5edaec",
+      "source": "data/projects.json",
+      "identifier": null,
+      "locator": "Science Index project and Vals AI composition note. Both standalone comparisons feed into this index."
+    }
+  }
+}

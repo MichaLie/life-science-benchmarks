@@ -35,7 +35,8 @@ async function checkLive(browser,errors) {
         (terminal?'<td>Mini-SWE-agent</td>':'')+'<td>'+score+'</td></tr>').join('')+
       '</tbody></table><img src="https://invalid.example/image"><script>document.title="injected"</script>';
   }
-  const sample=fixture('Terminal-Bench-Science','70 tasks from upstream v0.1.0',
+  const terminalMethod='70 tasks from upstream v0.1.0 with pass@1 from a single run per model';
+  const sample=fixture('Terminal-Bench-Science',terminalMethod,
     [['Example A','83.00%'],['Example B','83.00%'],['Example C','78.50%'],['Example D','78.50%'],['Example E','60.00%']],true);
   const click=async(key,body,path)=>{
     html=body;
@@ -50,6 +51,75 @@ async function checkLive(browser,errors) {
   await page.goto(local('frontier.html')+'?q=private+lookup');
   assert.equal(requests.length,0);
   const saved=await page.innerText('#independent>.report');
+  // The graph tracks fixed model names, including rows outside the top three.
+  const graph=page.locator('.graph-switch figure:visible');
+  const gap=page.locator('#model-gap strong');
+  assert.equal(await graph.locator('tbody tr').count(),8);
+  assert.equal(await graph.locator('tbody .open-model').count(),2);
+  assert.equal(await gap.innerText(),'1.12 percentage points higher');
+  assert(await graph.locator('.ticks').evaluate(e=>e.clientHeight<30));
+  await page.click('#lab-score summary');
+  for(const value of ['-1','101','0.001']) {
+    await page.fill('#lab-input',value);
+    assert(await graph.locator('tfoot').isHidden());
+    assert.match(await page.innerText('#lab-message'),/0 to 100/);
+  }
+  for(const value of ['0','100','42.93']) {
+    await page.fill('#lab-input',value);
+    assert.equal(await graph.locator('tfoot .value').innerText(),Number(value).toFixed(2)+'%');
+  }
+  await page.click('[for=plot-terminal-science]');
+  assert.equal(await gap.innerText(),'37.14 percentage points lower');
+  assert.match(await page.innerText('#model-gap'),/Kimi K3.1 Pro passed 24 of 70 tasks/);
+  assert(await page.isVisible('#lab-score a[href="test.html#tbs"]'));
+  assert(await page.isHidden('#lab-score a[href="test.html#mystery"]'));
+  assert.equal(await page.inputValue('#lab-input'),'');
+  assert(await graph.locator('tfoot').isHidden());
+  await page.selectOption('#weight-choice','DeepSeek V4.1 Flash');
+  await page.selectOption('#reference-choice','GPT-6.3 Astra');
+  assert.equal(await gap.innerText(),'80.00 percentage points lower');
+  assert.match(await page.innerText('#model-gap'),/DeepSeek V4.1 Flash passed 1 of 70 tasks/);
+  await page.fill('#lab-input','42.93');
+  assert.match(await page.innerText('#lab-message'),/whole number of passes/);
+  await page.fill('#lab-input','42.86');
+  assert.match(await page.innerText('#lab-message'),/38.57 percentage points lower than GPT-6.3 Astra/);
+  assert(!page.url().includes('42.86'));
+  assert.equal(requests.length,0);
+  const scores=fw.frontier.find(t=>t.id==='terminal-science').reports.find(r=>r.publisher==='Vals AI').rows;
+  const changed=fixture('Terminal-Bench-Science',terminalMethod,
+    scores.map(([name,score])=>[name,name==='DeepSeek V4.1 Flash'?'2.86%':score+'%']),true);
+  const checkGraph=async(body)=>{
+    html=body;
+    const count=requests.length;
+    await graph.locator('.check-chart').click();
+    await graph.locator('.check-chart:enabled').waitFor();
+    assert.deepEqual(requests.slice(count),[[source+'terminal-bench-science',undefined,undefined]]);
+    assert.equal(await page.innerText('#independent>.report'),saved);
+    assert.equal(await graph.locator('tfoot .value').innerText(),'42.86%');
+  };
+  await checkGraph(changed);
+  assert.equal(await gap.innerText(),'78.57 percentage points lower');
+  assert.equal(await graph.locator('tbody tr:last-child .track span').evaluate(e=>e.style.width),'2.86%');
+  assert.match(await graph.locator('.source-date').innerText(),/Live board 2 Jan 2027/);
+  await graph.locator('.restore-chart').click();
+  assert.equal(await gap.innerText(),'80.00 percentage points lower');
+  await checkGraph(changed.replace('2.86%','1.43%'));
+  assert.match(await graph.locator('.plot-status').innerText(),/All 8 scores match/);
+  for(const broken of [changed.replace('Kimi K3.1 Pro','Kimi K3'),changed.replace('Mini-SWE-agent','Other'),
+    changed.replace('pass@1','pass@3'),null]){
+    await checkGraph(broken);
+    assert.match(await graph.locator('.plot-status').innerText(),/Could not verify/);
+    assert.equal(await gap.innerText(),'80.00 percentage points lower');
+    assert(await graph.locator('.restore-chart').isHidden());
+  }
+  await page.click('#clear-lab');
+  assert(await graph.locator('tfoot').isHidden());
+  await page.click('[for=plot-investigation]');
+  assert.equal(await page.inputValue('#lab-input'),'42.93');
+  await page.click('[for=plot-science]');
+  assert.equal(await page.inputValue('#lab-input'),'');
+  assert.equal(await gap.innerText(),'43.70 percentage points lower');
+  assert(!page.url().includes('42.93'));
   const run=body=>click('terminal-science',body,'terminal-bench-science');
   const panel=await run(sample);
   assert.notEqual(await page.title(),'injected');
@@ -68,7 +138,7 @@ async function checkLive(browser,errors) {
   await page.goto(local('results.html')+'?q=private+lookup');
   for(const [key,path,title,method] of [
     ['science','science_index','Vals Science Index','even weighting of three benchmarks BioMysteryBench, MysteryMechanism, and Terminal-Bench-Science'],
-    ['investigation','biomysterybench','BioMysteryBench','Terminus 2 agent harness']]){
+    ['investigation','biomysterybench','BioMysteryBench','Terminus 2 agent harness, mean of three independent full-benchmark runs, openai/gpt-5.6-terra']]){
     const rows=fw.boards.find(b=>b.id===key).rows.slice(0,3).map(r=>[r[0],r.at(-1)]);
     const board=await click(key,fixture(title,method,rows,false),path);
     assert.match(await board.innerText(),/match the saved table/);
@@ -133,6 +203,9 @@ async function checkLive(browser,errors) {
     await page.click('#lookup-tip a');
     await page.locator('#lookup').waitFor();
     assert.equal(await page.inputValue('#lookup input'),'Gemini 4 Neon');
+    assert.equal(await page.locator('#matching-boards a').count(),2);
+    assert(await page.isVisible('#matching-reports a[href$="#model-chart"]'));
+    await page.fill('#lookup input','Gemini Helium');
     assert.match(await page.innerText('#matches'),/No match in the selected rows/);
     assert(await page.isVisible('#matching-reports a[href$="#terminal-science"]'));
     assert(await page.isVisible('#sources a[href="#providers"]'));
@@ -553,6 +626,21 @@ async function checkLive(browser,errors) {
   assert(await page.isVisible('#hle-diamond table'));
   await page.goto(local('results.html')+'?q=HealthBench');
   assert(await page.isVisible('#matching-reports a[href$="#healthbench-professional"]'));
+  await page.goto(local('results.html')+'?q=DeepSeek');
+  assert.match(await page.getAttribute('#science a[href$="#model-chart"]','href'),/plot=science&q=DeepSeek/);
+  await page.click('#matching-reports a[href$="#model-chart"]');
+  assert.equal(await page.inputValue('#weight-choice'),'DeepSeek V4.1 Flash');
+  assert.equal(await page.innerText('#model-gap strong'),'6.66 percentage points lower');
+  await page.click('[for=plot-terminal-science]');
+  await page.selectOption('#reference-choice','Gemini 4 Neon');
+  await page.click('[for=show-3]');
+  const shared=new URL(page.url());
+  assert.equal(shared.searchParams.get('provider'),'google');
+  assert.equal(shared.searchParams.get('plot'),'terminal-science');
+  assert.equal(shared.searchParams.get('model'),'DeepSeek V4.1 Flash');
+  assert.equal(shared.searchParams.get('reference'),'Gemini 4 Neon');
+  await page.reload();
+  assert.equal(await page.innerText('#model-gap strong'),'67.14 percentage points lower');
   await page.goto(local('results.html')+'?q=Gemini+4+Neon');
   await page.click('#matching-reports a[href$="#terminal-science"]');
   assert.equal(await page.innerText('.release:visible .match'),'Gemini 4 Neon');
@@ -632,6 +720,12 @@ async function checkLive(browser,errors) {
   await offline.click('#same-tests summary');
   assert(await offline.isVisible('#same-tests table'));
   await offline.goto(local('frontier.html'));
+  for(const id of ['investigation','science','terminal-science']) {
+    await offline.click('[for=plot-'+id+']');
+    assert.equal(await offline.locator('[data-plot="'+id+'"] tbody tr:visible').count(),8);
+    assert.equal(await offline.locator('.bar-plot:visible').count(),1);
+    assert.equal(await offline.locator('.check-chart:visible').count(),0);
+  }
   await offline.click('[for=show-3]');
   assert.equal(await offline.innerText('.release:visible .leading th span:first-child'),'Gemini 4 Neon');
   assert(await offline.isHidden('.live button'));

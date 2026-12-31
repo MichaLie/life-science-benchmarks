@@ -63,6 +63,8 @@ def sources():
         for report in topic['reports']:
             links = [(report['publisher'], report['source']), *report['evidence']]
             yield topic['id'], 'frontier', topic['checked'], 7, links
+        if topic['id']=='terminal-science':
+            yield 'open-weights', 'model cards', topic['checked'], 7, list(fieldwork['open_weights'].items())
 
 
 def main():

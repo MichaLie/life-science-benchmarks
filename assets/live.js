@@ -3,11 +3,14 @@
 // Each check reads one published, human-visible table. Never request a URL
 // taken from a query string, or copy a remote element into the live document.
 const valsBoards = {
-  'terminal-science': ['terminal-bench-science','Terminal-Bench-Science',/70 tasks from upstream v0\.1\.0/],
-  science: ['science_index','Vals Science Index',/even weighting of three benchmarks.*BioMysteryBench.*MysteryMechanism.*Terminal-Bench-Science/],
-  investigation: ['biomysterybench','BioMysteryBench',/Terminus 2 agent harness/]
+  'terminal-science': ['terminal-bench-science','Terminal-Bench-Science',
+    /70 tasks from upstream v0\.1\.0/, /pass@1 from a single run per model/],
+  science: ['science_index','Vals Science Index',
+    /even weighting of three benchmarks.*BioMysteryBench.*MysteryMechanism.*Terminal-Bench-Science/],
+  investigation: ['biomysterybench','BioMysteryBench',
+    /Terminus 2 agent harness/, /mean of three independent full-benchmark runs/, /openai\/gpt-5\.6-terra/]
 };
-function readVals(html, title, method, earliest) {
+function readVals(html, title, methods, earliest) {
   const check = valid => { if (!valid) throw new Error('Unrecognised results'); };
   // A detached template keeps images, embedded frames and scripts inert.
   const template=document.createElement('template');
@@ -17,7 +20,7 @@ function readVals(html, title, method, earliest) {
   check(text(doc.querySelector('h1'))===title);
   check(text(doc.querySelector('#benchmark-leaderboard-title'))===title+' leaderboard');
   const paragraphs=Array.from(doc.querySelectorAll('p'),text);
-  check(paragraphs.some(p=>method.test(p)));
+  check(methods.every(method=>paragraphs.some(p=>method.test(p))));
   const dates=paragraphs.filter(t=>/^Updated \d/.test(t));
   check(dates.length===1 && !doc.textContent.includes('Archived Benchmark'));
   const [,m,d,y]=dates[0].match(/^Updated (\d{1,2})\/(\d{1,2})\/(\d{4})$/);
@@ -42,11 +45,29 @@ function readVals(html, title, method, earliest) {
     const value=Number(score.slice(0,-1));
     check(value <= (rows.at(-1)?.value ?? 100));
     seen.add(name);
-    rows.push({name,score,value});
+    rows.push({name,score,value,position:cells[0]});
   }
   check(rows.length>=3);
-  // Do not truncate a tie at the edge of the preview.
-  return {date,rows:rows.filter(r=>r.value>=rows[2].value)};
+  return {date,rows};
+}
+
+function valsDate(date) {
+  return date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+}
+
+async function fetchVals(key,earliest) {
+  const [path,title,...methods]=valsBoards[key];
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try {
+    const response=await fetch('https://www.vals.ai/benchmarks/'+path,{
+      cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal
+    });
+    if(!response.ok || !response.headers.get('content-type')?.startsWith('text/html'))throw new Error();
+    return readVals(await response.text(),title,methods,earliest);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function liveTable(title,rows) {
@@ -77,23 +98,18 @@ function liveTable(title,rows) {
 for(const panel of document.querySelectorAll('.live[data-board]')) {
   const button=panel.querySelector('button'), status=panel.querySelector('[role=status]');
   const output=panel.querySelector('.live-table'), link=panel.querySelector('a');
-  const [path,title,method]=valsBoards[panel.dataset.board];
+  const [,title]=valsBoards[panel.dataset.board];
   const saved=Array.from(panel.parentElement.querySelectorAll(':scope > table tbody tr, :scope > .report table tbody tr'),
     row=>[row.cells[0].firstChild.textContent.trim(),row.cells[row.cells.length-1].textContent]);
   button.onclick=async()=>{
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),10000);
     button.disabled=true;
     status.textContent='Checking Vals AI…';
     output.replaceChildren();
     link.hidden=true;
     try {
-      const response=await fetch('https://www.vals.ai/benchmarks/'+path,{
-        cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal
-      });
-      if(!response.ok || !response.headers.get('content-type')?.startsWith('text/html'))throw new Error();
-      const {date,rows}=readVals(await response.text(),title,method,panel.dataset.updated);
-      const format=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+      const {date,rows:all}=await fetchVals(panel.dataset.board,panel.dataset.updated);
+      // Include ties at the edge of the three-row preview.
+      const rows=all.filter(r=>r.value>=all[2].value);
       const now=new Date();
       const setup=panel.dataset.board==='terminal-science'?' · Mini-SWE-agent':'';
       const unchanged=rows.every(({name,score},i)=>saved[i]?.[0]===name && saved[i][1]===score);
@@ -104,13 +120,12 @@ for(const panel of document.querySelectorAll('.live[data-board]')) {
         detail.append(summary,table);
         output.append(detail);
       } else output.append(table);
-      status.textContent='Vals AI · board dated '+format(date)+setup+'. Read '+format(now)+' at '+
+      status.textContent='Vals AI · board dated '+valsDate(date)+setup+'. Read '+valsDate(now)+' at '+
         now.toISOString().slice(11,16)+' UTC. '+(unchanged?
         'The first '+rows.length+' names and scores match the saved table.':'Latest rows from the publisher, pending review.');
     } catch {
       status.textContent='Could not verify the live table. The dated comparison is still available.';
     } finally {
-      clearTimeout(timer);
       button.disabled=false;
       link.hidden=false;
     }

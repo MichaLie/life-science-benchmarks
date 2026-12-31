@@ -331,7 +331,64 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
 .front-header { padding: clamp(24px,3vw,40px) 0 24px }
 .front-header h1 { margin: 8px 0 }
 .front-header>p { font-size: 18px; max-width: 74ch }
-.front-header .jump { gap: 5px 22px; margin-top: 16px }
+.report-links { gap: 5px 21px; padding: 18px 0; margin: 0 }
+.report-links b { font-size: 15px }
+/* The three graphs share a full percentage scale, including mobile and print. */
+#model-chart { --weight: #ac511d; --reference: #18697a; border-block: 1px solid var(--line); padding: 23px 0 0 }
+.graph-layout { display: grid; grid-template-columns: minmax(0,2.1fr) minmax(246px,1fr); gap: clamp(26px,4vw,65px) }
+.graph-layout fieldset { margin: 0 }
+.graph-switch { gap: 5px 6px }
+.graph-switch label { flex: 1 1 auto; padding: 9px 5px }
+.graph-switch figure { flex: 0 0 100%; min-width: 0; order: 1; display: none }
+.graph-switch input:checked+label+figure { display: block }
+.graph-switch figcaption { margin-top: 10px; font-size: 16px; line-height: 1.5 }
+.bar-plot { table-layout: fixed; font-size: 15px; margin: 12px 0 }
+.bar-plot :is(th,td) { border: 0; padding: 7px 0; background: none; line-height: 1.4 }
+.bar-plot th:first-child { width: 180px; padding-right: 10px; overflow-wrap: anywhere }
+.bar-plot thead th { font-size: 14px; color: var(--muted); font-weight: 500 }
+.bar-plot thead th:last-child { width: 76px }
+.bar-plot .track { padding: 0; border-inline: 1px solid #d5e0e5;
+  background: linear-gradient(to right,transparent calc(100% - 1px),#dce5ea 0) 0 0/25% 100% }
+.ticks { text-align: left; display: flex; justify-content: space-between }
+.ticks span { width: 0; display: flex; justify-content: center; white-space: nowrap }
+.bar-plot .track span { display: block; height: 17px; background: var(--bar,var(--reference)) }
+.bar-plot .chosen :is(th,td.value) { font-weight: 700; color: var(--bar,var(--reference)) }
+.bar-plot tfoot { --bar: #534778 }
+.bar-plot tfoot>* { border-top: 1px dashed #786f92 }
+.bar-plot tfoot th,.bar-plot tfoot td { color: var(--bar); font-weight: 650 }
+.open-model { --bar: var(--weight) }
+.plot-key,.plot-source { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 15px; align-items: baseline }
+.plot-key { justify-content: center; padding-top: 2px }
+.plot-key span::before { content: ''; display: inline-block; width: 16px; height: 10px; background: var(--bar,var(--reference)); margin-right: 7px }
+.plot-source { margin-top: 13px; padding-top: 9px; border-top: 1px solid var(--line); gap: 3px 14px }
+.plot-source button { min-height: 33px }
+.plot-source .check-chart { margin-left: auto }
+.plot-status,#lab-message,.plot-note,.graph-limit,.graph-method { font-size: 15px; line-height: 1.52 }
+.plot-status:not(:empty),#lab-message:not(:empty) { margin-top: 7px }
+.chart-due { color: var(--alert) }
+.graph-notes { border-left: 1px solid var(--line); padding-left: clamp(18px,2.6vw,36px); min-width: 0 }
+.graph-notes h2 { font-size: 21px; margin: 6px 0 18px }
+.graph-notes label { display: block; margin: 12px 0 4px; font-weight: 550; color: var(--ink); font-size: 15px }
+.graph-notes select,.lab-controls input { height: 41px; width: 100%; max-width: 100%; background: white; border: 1px solid #839ca8; padding: 0 8px; border-radius: 4px; font-size: 16px }
+#model-gap { display: block; font-size: 16px; line-height: 1.48; margin: 20px 0 9px; font-variant-numeric: tabular-nums }
+#model-gap strong { color: var(--ink); display: block; margin-bottom: 5px; font-size: 21px; line-height: 1.25; text-wrap: balance }
+.plot-note,.graph-limit { color: var(--muted) }
+.graph-notes details { margin-top: 15px }
+.graph-notes details[open] { padding-bottom: 4px }
+.graph-notes summary,.graph-method summary { padding: 11px 0; flex-wrap: nowrap; font-size: 15px }
+.lab-controls { display: flex; gap: 14px; margin-bottom: 10px }
+.lab-controls input { width: 9em }
+.graph-limit { margin: 13px 0 0 }
+.graph-method { border: 0; margin: 0; max-width: 85ch }
+.graph-method summary { width: fit-content }
+.graph-method .bridges,.graph-method small { margin-top: 10px }
+.score-cell { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-variant-numeric: tabular-nums }
+.score-cell>i { flex: 1; min-width: 41px; background: #e6edf0; display: block; max-width: 120px }
+.score-cell i i { height: 8px; display: block; background: #588998 }
+.leading .score-cell i i { background: var(--link) }
+.score-cell>span { min-width: 4.1em }
+.score-table caption { caption-side: bottom; text-align: left; font-size: 14px; color: var(--muted); margin-top: 9px }
+.score-table th:first-child { width: 55% }
 .focus-report { padding-top: 25px; border-top: 1px solid var(--line) }
 .focus-report>p,.other-reports details>p { margin: 10px 0 6px; max-width: 88ch }
 .twin { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px clamp(32px,5vw,85px); margin: 22px 0 12px }
@@ -382,7 +439,15 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .front-header { padding: 16px 0 }
   .front-header h1 { font-size: clamp(26px,7vw,32px); margin: 5px 0 }
   .front-header>p,.focus-report>p { font-size: 16px; line-height: 1.48 }
-  .front-header .jump { gap: 4px 16px; margin-top: 12px; font-size: 15px }
+  .frontier .report-links { gap: 4px 16px; font-size: 15px; margin: 0 }
+  #model-chart { padding-top: 15px }
+  .graph-layout { grid-template-columns: minmax(0,1fr); gap: 14px }
+  .graph-notes { border: 0; padding: 0 }
+  .graph-notes>div.with-js { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 10px }
+  .graph-notes :is(h2,output) { grid-column: 1/-1 }
+  .graph-notes label { grid-row: 2; margin: 0 }
+  .graph-notes h2 { margin: 0 0 5px; font-size: 19px }
+  #model-gap { margin-top: 10px }
   .focus-report { padding-top: 15px }
   .focus-report .twin { margin-top: 15px }
   .other-reports summary { grid-template-columns: 1fr auto; gap: 3px 12px }
@@ -390,6 +455,27 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .providers label { font-size: 14px }
   .report thead th:last-child { max-width: 8em }
   .report :is(th,td),.live :is(th,td) { padding: 8px 5px; font-size: 15px }
+}
+@media (max-width: 570px) {
+  .graph-switch { gap: 4px }
+  .switch.graph-switch label { padding: 6px 3px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere }
+  .graph-switch figcaption { font-size: 15px }
+  .bar-plot { font-size: 14px; margin-block: 9px }
+  .bar-plot th:first-child { width: 39%; padding-right: 8px }
+  .bar-plot thead th:last-child { width: 63px }
+  .bar-plot .track span { height: 13px }
+  .bar-plot :is(th,td) { padding-block: 6px }
+  .bar-plot .ticks span:nth-child(even) { visibility: hidden }
+  .plot-key,.plot-source { gap: 2px 10px; font-size: 14px }
+  .plot-source .check-chart { margin-left: 0 }
+  .graph-notes>div.with-js { grid-template-columns: minmax(0,1fr) }
+  .graph-notes label { grid-row: auto; margin: 4px 0 0 }
+  .score-table th:first-child { width: 54% }
+  .score-cell>i { min-width: 28px }
+}
+@media (max-width: 390px) {
+  .switch.graph-switch label { font-size: 13px }
+  .bar-plot th:first-child { width: 41% }
 }
 
 /* Testing directory */
@@ -572,11 +658,17 @@ legend { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12p
   .numbers tr.match,.stripe.match,.switch input:checked+label,.quick button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px }
   .stripe span { border: 1px solid CanvasText }
   .stripe i { background: Highlight; forced-color-adjust: none }
+  .bar-plot .track span,.plot-key span::before { background: CanvasText; forced-color-adjust: none }
+  .bar-plot .open-model .track span,.plot-key .open-model::before { background: Highlight }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto } }
 
 /* A4 handouts keep the worked values and space for discussion. */
 @media print {
+  .bar-plot,.graph-layout { break-inside: avoid }
+  .graph-layout { display: block }
+  .graph-notes { border: 0; padding: 0 }
+  .plot-source button { display: none }
   @page { size: A4 portrait; margin: 13mm }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
   body { zoom: .88; background: white; padding: 0 }

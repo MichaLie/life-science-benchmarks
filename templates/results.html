@@ -9,7 +9,9 @@
 <button type="button" class="text-btn" id="clear-lookup" hidden>Clear search ×</button>
 <p id="matches" role="status" aria-live="polite"></p>
 <div id="matching-boards"></div>
-<div id="matching-reports" hidden>Frontier models · {% for topic in frontier.values() %}
+<div id="matching-reports" hidden>Frontier models ·
+<a href="frontier.html#model-chart" data-names='{{charts[0].rows|map(attribute="name")|list|tojson}}'>Model graph</a>
+{% for topic in frontier.values() %}
 <a href="frontier.html#{{topic.id}}" data-names='{{topic.reports|map(attribute="rows")|sum(start=[])|map(attribute=0)|unique|list|tojson}}'>{{topic.name}}</a>
 {% endfor %}</div>
 </form>
@@ -47,6 +49,7 @@
 <div class="explain"><details><summary>How to read this comparison</summary><p>{{b.limit}}</p>
 {% if b.evidence is defined %}<p>{% for label,url in b.evidence %}<a href="{{url}}">{{label}} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</details>
 <div class="bridges"><a href="test.html#{{b.route}}">{{'Try scBench samples' if b.id=='biology' else 'Test one component' if b.id=='science' else labels[tests[b.route].access]}} →</a>
+{% if b.id in ('science','investigation') %}<a href="frontier.html?plot={{b.id}}#model-chart">Compare in graph →</a>{% endif %}
 {% if b.id=='imaging' %}<a href="test.html#cell-tracking">Practise on labelled videos →</a><a href="benchmarks/cell-tracking.html">2023 study →</a>{% elif b.id=='single-cell' %}<a href="benchmarks/open-problems.html">Label projection brief →</a><a href="reading.html#rare">Check a rare-cell claim →</a>{% elif b.id=='science' %}<a href="#investigation">See the biology result ↑</a>{% elif b.id=='investigation' %}<a href="#science">Compare the Science Index ↓</a>{% elif b.id=='biology' %}<a href="#long">Zoom in on single-cell agents ↓</a>{% else %}<a href="benchmarks/scbench-long.html">Read the original study guide →</a>{% endif %}</div></div>
 {% if b.coverage_check is defined %}
 {% set check=b.coverage_check %}{% set shared=shared_scores(b) %}
